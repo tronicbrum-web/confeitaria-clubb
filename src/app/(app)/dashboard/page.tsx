@@ -18,10 +18,10 @@ export type Content = {
 const content: Content[] = [
   { 
     id: '1', 
-    title: 'Meu Novo E-book de Confeitaria', 
-    description: 'Um guia completo com receitas e técnicas incríveis para você se destacar.',
+    title: 'E-book de Geladinho Gourmet', 
+    description: 'Aprenda a fazer geladinhos gourmet incríveis e lucrativos com receitas exclusivas.',
     link: 'https://drive.google.com/file/d/1T7g008lZoyVz_tfpkLjNzoyScFPen4js/view?usp=drivesdk',
-    imageId: 'exclusive-course' // Usando uma imagem de placeholder existente
+    imageId: 'geladinho-gourmet'
   },
 ];
 

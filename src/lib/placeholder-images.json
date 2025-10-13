@@ -77,6 +77,12 @@
       "description": "A chocolatier working on a piece of chocolate art.",
       "imageUrl": "https://picsum.photos/seed/chocoart/600/400",
       "imageHint": "chocolate art"
+    },
+    {
+      "id": "geladinho-gourmet",
+      "description": "Colorful and delicious gourmet ice pops.",
+      "imageUrl": "https://picsum.photos/seed/geladinho/600/400",
+      "imageHint": "gourmet icepops"
     }
   ]
 }
