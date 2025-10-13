@@ -2,8 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase/client';
-import { useAuth } from '@/hooks/useAuth';
+import { useAuth, useUser } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { LogOut, User as UserIcon, Loader2 } from 'lucide-react';
 import {
@@ -19,7 +18,8 @@ import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/shared/Logo';
 
 export function Header() {
-  const { user } = useAuth();
+  const { user } = useUser();
+  const auth = useAuth();
   const router = useRouter();
   const { toast } = useToast();
 

@@ -1,11 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { useAuth } from '@/hooks/useAuth';
-import { doc, getDoc, setDoc, DocumentData } from 'firebase/firestore';
-import { firestore } from '@/lib/firebase/client';
+import { useState, useEffect, useMemo } from 'react';
+import { useUser, useFirestore } from '@/firebase';
+import { doc, getDoc, setDoc, DocumentData, collection } from 'firebase/firestore';
 import { ModuleCard } from '@/components/dashboard/ModuleCard';
 import { Award, BookOpen, CakeSlice, ChefHat, ClipboardCheck, LucideIcon } from 'lucide-react';
+import { useCollection, useDoc, useMemoFirebase } from '@/firebase';
 
 export type Module = {
   id: string;
@@ -23,33 +23,19 @@ const modules: Module[] = [
 ];
 
 export default function DashboardPage() {
-  const { user } = useAuth();
-  const [progress, setProgress] = useState<DocumentData>({});
-  const [loading, setLoading] = useState(true);
+  const { user } = useUser();
+  const firestore = useFirestore();
 
-  useEffect(() => {
-    async function fetchProgress() {
-      if (user) {
-        setLoading(true);
-        const progressRef = doc(firestore, `users/${user.uid}/progress`, 'modules');
-        const docSnap = await getDoc(progressRef);
-        if (docSnap.exists()) {
-          setProgress(docSnap.data());
-        } else {
-          // Initialize progress if it doesn't exist
-          await setDoc(progressRef, {});
-        }
-        setLoading(false);
-      }
-    }
-    fetchProgress();
-  }, [user]);
+  const progressRef = useMemoFirebase(() => {
+    if (!user) return null;
+    return doc(firestore, `users/${user.uid}/progress`, 'modules');
+  }, [firestore, user]);
 
+  const { data: progress, isLoading: loading } = useDoc(progressRef);
+  
   const handleToggleComplete = async (moduleId: string) => {
-    if (user) {
-      const newProgress = { ...progress, [moduleId]: !progress[moduleId] };
-      setProgress(newProgress);
-      const progressRef = doc(firestore, `users/${user.uid}/progress`, 'modules');
+    if (user && progressRef) {
+      const newProgress = { ...progress, [moduleId]: !progress?.[moduleId] };
       await setDoc(progressRef, newProgress);
     }
   };
@@ -68,7 +54,7 @@ export default function DashboardPage() {
           <ModuleCard 
             key={module.id}
             module={module}
-            isCompleted={!!progress[module.id]}
+            isCompleted={!!progress?.[module.id]}
             onToggleComplete={handleToggleComplete}
             isLoading={loading}
           />
