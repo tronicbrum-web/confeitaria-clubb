@@ -18,7 +18,7 @@ export function ContentCard({ title, description, imageUrl, imageHint, link }: C
   return (
     <Card className="flex flex-col overflow-hidden bg-card/70 backdrop-blur-sm transition-all hover:bg-card/90 hover:scale-105 hover:shadow-2xl hover:shadow-primary/10">
       <CardHeader className="p-0">
-        <div className="relative aspect-video w-full">
+        <div className="relative aspect-square w-full">
           {imageUrl ? (
             <Image 
               src={imageUrl} 
