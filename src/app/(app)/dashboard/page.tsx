@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { doc, setDoc, deleteDoc, getDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, setDoc, deleteDoc, serverTimestamp, collection } from 'firebase/firestore';
 import { ModuleCard } from '@/components/dashboard/ModuleCard';
 import { Award, BookOpen, CakeSlice, ChefHat, ClipboardCheck, LucideIcon } from 'lucide-react';
 
