@@ -39,12 +39,12 @@ const coursesData = [
 ];
 
 const modules = [
-    { id: 'intro', title: 'Introdução', content: 'Bem-vindo ao curso! Aqui você aprenderá os fundamentos necessários para começar sua jornada na confeitaria.' },
-    { id: 'm1', title: 'Módulo 1', content: 'Conteúdo do Módulo 1. Foco em massas básicas e suas variações.' },
-    { id: 'm2', title: 'Módulo 2', content: 'Conteúdo do Módulo 2. Técnicas de cremes e recheios.' },
-    { id: 'm3', title: 'Módulo 3', content: 'Conteúdo do Módulo 3. A arte da montagem e estruturação de bolos.' },
-    { id: 'm4', title: 'Módulo 4', content: 'Conteúdo do Módulo 4. Decorações e finalizações que encantam.' },
-    { id: 'm5', title: 'Módulo 5', content: 'Conteúdo do Módulo 5. Projeto final e dicas para comercialização.' },
+    { id: 'intro', title: 'Introdução', content: 'Bem-vindo ao curso! Aqui você aprenderá os fundamentos necessários para começar sua jornada na confeitaria.', videoId: null },
+    { id: 'm1', title: 'Módulo 1: Massas Básicas', content: 'Neste módulo, você aprenderá as receitas e técnicas para as massas pão de ló, genoise e amanteigada, que são a base de muitos bolos.', videoId: '_8h4M0-P0c0' },
+    { id: 'm2', title: 'Módulo 2: Cremes e Recheios', content: 'Explore o mundo dos cremes de confeiteiro, mousses, ganaches e geleias para rechear e cobrir seus bolos.', videoId: 'sWqZ0g_lqI4' },
+    { id: 'm3', title: 'Módulo 3: Montagem e Estrutura', content: 'Aprenda a montar bolos de andar com segurança, usando as técnicas corretas de estruturação e nivelamento.', videoId: 't-493n2O2o8' },
+    { id: 'm4', title: 'Módulo 4: Decorações que Encantam', content: 'Técnicas de decoração com bicos de confeitar, espatulado, flores de açúcar e finalizações com frutas e chocolates.', videoId: 'uD-a3h6N88w' },
+    { id: 'm5', title: 'Módulo 5: Projeto Final', content: 'Coloque em prática tudo o que aprendeu! Crie seu próprio bolo de festa, desde a concepção até a entrega final.', videoId: 'Z_S8uVv2L9I' },
 ];
 
 
@@ -83,8 +83,19 @@ export default function CourseDetailPage({ params }: { params: { id: string } })
                 {modules.map((module) => (
                     <AccordionItem value={module.id} key={module.id}>
                         <AccordionTrigger className='text-lg hover:no-underline'>{module.title}</AccordionTrigger>
-                        <AccordionContent className='p-4 bg-muted/50 rounded-md'>
-                           {module.content}
+                        <AccordionContent className='p-4 bg-muted/50 rounded-md space-y-4'>
+                           <p>{module.content}</p>
+                           {module.videoId && (
+                            <div className="aspect-video w-full">
+                                <iframe
+                                    className="w-full h-full rounded-md"
+                                    src={`https://www.youtube.com/embed/${module.videoId}`}
+                                    title={`Vídeo do ${module.title}`}
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowFullScreen
+                                ></iframe>
+                            </div>
+                           )}
                         </AccordionContent>
                     </AccordionItem>
                 ))}
