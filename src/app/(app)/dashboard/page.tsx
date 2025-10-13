@@ -1,6 +1,5 @@
 'use client';
 
-import { useUser } from '@/firebase';
 import { ContentCard } from '@/components/dashboard/ContentCard';
 import { placeholderImages } from '@/lib/placeholder-images';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -49,14 +48,8 @@ const content: Content[] = [
 
 
 export default function DashboardPage() {
-  const { user } = useUser();
-  const userDisplayName = user?.displayName || user?.email?.split('@')[0] || 'Confeiteiro(a)';
-
   return (
     <div className="container py-8 pb-24">
-      <h1 className="text-3xl font-bold tracking-tight text-foreground">
-        Bem-vindo(a) de volta, <span className="text-primary">{userDisplayName}</span>!
-      </h1>
       <p className="mt-2 text-lg text-muted-foreground">Explore nossos livros de receitas.</p>
 
       <Alert className="mt-8 flex flex-col sm:flex-row items-center justify-between bg-card/70 backdrop-blur-sm border-primary/20">
