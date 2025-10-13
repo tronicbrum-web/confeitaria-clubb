@@ -16,28 +16,28 @@ const courses: Course[] = [
     id: '1',
     title: 'Confeitaria Fina para Iniciantes',
     description: 'Aprenda as bases da confeitaria fina, desde massas e cremes até a finalização.',
-    link: '#',
+    link: '/courses/1',
     imageId: 'fine-pastry'
   },
   {
     id: '2',
     title: 'Decoração de Bolos com Buttercream',
     description: 'Técnicas de alisamento, texturas e flores com o creme de manteiga mais versátil.',
-    link: '#',
+    link: '/courses/2',
     imageId: 'buttercream-cake'
   },
   {
     id: '3',
     title: 'Viennoiserie: Croissants e Pães Folhados',
     description: 'Domine a arte da laminação para criar croissants e folhados perfeitos.',
-    link: '#',
+    link: '/courses/3',
     imageId: 'croissants'
   },
   {
     id: '4',
     title: 'Chocolataria Master',
     description: 'Da temperagem à criação de bombons e esculturas de chocolate.',
-    link: '#',
+    link: '/courses/4',
     imageId: 'chocolate-art'
   },
 ];
