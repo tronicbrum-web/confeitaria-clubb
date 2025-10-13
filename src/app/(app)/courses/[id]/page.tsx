@@ -256,7 +256,7 @@ export default function CourseDetailPage() {
       </aside>
 
       {/* Conteúdo Principal */}
-      <main className="flex-1 p-4 md:p-8 flex flex-col">
+      <main className="flex-1 p-4 md:p-8 flex flex-col pb-24">
         <div className="max-w-4xl mx-auto flex-grow w-full">
           {selectedLesson ? (
             <>
