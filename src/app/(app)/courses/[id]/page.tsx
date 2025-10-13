@@ -1,5 +1,6 @@
 'use client';
 
+import * as React from 'react';
 import {
   Accordion,
   AccordionContent,
@@ -48,7 +49,8 @@ const modules = [
 
 
 export default function CourseDetailPage({ params }: { params: { id: string } }) {
-  const course = coursesData.find(c => c.id === params.id);
+  const resolvedParams = React.use(Promise.resolve(params));
+  const course = coursesData.find(c => c.id === resolvedParams.id);
   
   if (!course) {
     notFound();
