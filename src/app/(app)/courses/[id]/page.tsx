@@ -1,16 +1,27 @@
 'use client';
 
 import * as React from 'react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { placeholderImages } from '@/lib/placeholder-images';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
+import { Check, PlayCircle } from 'lucide-react';
 
+import { placeholderImages } from '@/lib/placeholder-images';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+// --- DADOS MOCKADOS ---
 const coursesData = [
   {
     id: '1',
@@ -38,70 +49,184 @@ const coursesData = [
   },
 ];
 
-const modules = [
-    { id: 'intro', title: 'Introdução', content: 'Bem-vindo ao curso! Aqui você aprenderá os fundamentos necessários para começar sua jornada na confeitaria.', videoId: null },
-    { id: 'm1', title: 'Módulo 1: Massas Básicas', content: 'Neste módulo, você aprenderá as receitas e técnicas para as massas pão de ló, genoise e amanteigada, que são a base de muitos bolos.', videoId: '_8h4M0-P0c0' },
-    { id: 'm2', title: 'Módulo 2: Cremes e Recheios', content: 'Explore o mundo dos cremes de confeiteiro, mousses, ganaches e geleias para rechear e cobrir seus bolos.', videoId: 'sWqZ0g_lqI4' },
-    { id: 'm3', title: 'Módulo 3: Montagem e Estrutura', content: 'Aprenda a montar bolos de andar com segurança, usando as técnicas corretas de estruturação e nivelamento.', videoId: 't-493n2O2o8' },
-    { id: 'm4', title: 'Módulo 4: Decorações que Encantam', content: 'Técnicas de decoração com bicos de confeitar, espatulado, flores de açúcar e finalizações com frutas e chocolates.', videoId: 'uD-a3h6N88w' },
-    { id: 'm5', title: 'Módulo 5: Projeto Final', content: 'Coloque em prática tudo o que aprendeu! Crie seu próprio bolo de festa, desde a concepção até a entrega final.', videoId: 'Z_S8uVv2L9I' },
-];
+const courseContent = {
+  welcomeVideoId: 'L-2kIay9yYk',
+  modules: [
+    {
+      id: 'm1',
+      title: 'Módulo 1: Massas Básicas',
+      lessons: [
+        { id: 'l1-1', title: 'Pão de Ló: O Clássico', videoId: '_8h4M0-P0c0', duration: '12:30' },
+        { id: 'l1-2', title: 'Genoise: A Base Europeia', videoId: 'sWqZ0g_lqI4', duration: '15:45' },
+        { id: 'l1-3', title: 'Massa Amanteigada: Estrutura e Sabor', videoId: 't-493n2O2o8', duration: '18:20' },
+      ],
+    },
+    {
+      id: 'm2',
+      title: 'Módulo 2: Cremes e Recheios',
+      lessons: [
+        { id: 'l2-1', title: 'Creme de Confeiteiro (Patissière)', videoId: 'uD-a3h6N88w', duration: '10:10' },
+        { id: 'l2-2', title: 'Ganaches: Versatilidade do Chocolate', videoId: 'Z_S8uVv2L9I', duration: '14:55' },
+        { id: 'l2-3', title: 'Mousses Leves e Aveludadas', videoId: '_8h4M0-P0c0', duration: '13:40' },
+      ],
+    },
+    {
+      id: 'm3',
+      title: 'Módulo 3: Montagem e Estrutura',
+       lessons: [
+        { id: 'l3-1', title: 'Nivelamento e Prensagem', videoId: 'sWqZ0g_lqI4', duration: '09:30' },
+        { id: 'l3-2', title: 'Estrutura para Bolos de Andar', videoId: 't-493n2O2o8', duration: '17:05' },
+      ],
+    },
+    {
+      id: 'm4',
+      title: 'Módulo 4: Decorações que Encantam',
+       lessons: [
+        { id: 'l4-1', title: 'Trabalhos com Bico de Confeitar', videoId: 'uD-a3h6N88w', duration: '22:15' },
+        { id: 'l4-2', title: 'Técnica de Espatulado Liso e Rústico', videoId: 'Z_S8uVv2L9I', duration: '11:50' },
+        { id: 'l4-3', title: 'Flores de Açúcar e Buttercream', videoId: '_8h4M0-P0c0', duration: '25:00' },
+      ],
+    },
+    {
+      id: 'm5',
+      title: 'Módulo 5: Projeto Final',
+       lessons: [
+        { id: 'l5-1', title: 'Conceito e Planejamento do Bolo', videoId: 'sWqZ0g_lqI4', duration: '08:45' },
+        { id: 'l5-2', title: 'Execução e Entrega Final', videoId: 't-493n2O2o8', duration: '19:30' },
+      ],
+    },
+  ],
+};
+// --- FIM DOS DADOS MOCKADOS ---
 
+type Lesson = { id: string; title: string; videoId: string; duration: string };
 
 export default function CourseDetailPage({ params }: { params: { id: string } }) {
   const resolvedParams = React.use(Promise.resolve(params));
   const course = coursesData.find(c => c.id === resolvedParams.id);
   
+  const [selectedLesson, setSelectedLesson] = React.useState<Lesson | null>(courseContent.modules[0].lessons[0]);
+  const [completedLessons, setCompletedLessons] = React.useState<Set<string>>(new Set());
+
   if (!course) {
     notFound();
   }
+  
+  const totalLessons = courseContent.modules.reduce((acc, module) => acc + module.lessons.length, 0);
+  const progress = totalLessons > 0 ? (completedLessons.size / totalLessons) * 100 : 0;
 
-  const image = placeholderImages.find(img => img.id === course.imageId);
+  const handleLessonClick = (lesson: Lesson) => {
+    setSelectedLesson(lesson);
+  };
+  
+  const toggleCompleteLesson = () => {
+    if (!selectedLesson) return;
+    
+    const newCompletedLessons = new Set(completedLessons);
+    if (newCompletedLessons.has(selectedLesson.id)) {
+      newCompletedLessons.delete(selectedLesson.id);
+    } else {
+      newCompletedLessons.add(selectedLesson.id);
+    }
+    setCompletedLessons(newCompletedLessons);
+  };
+
+  const isCurrentLessonCompleted = selectedLesson ? completedLessons.has(selectedLesson.id) : false;
 
   return (
-    <div className="container py-8 pb-24">
-       <div className="relative aspect-video w-full max-w-4xl mx-auto rounded-lg overflow-hidden mb-8 shadow-lg">
-          {image && (
-            <Image
-              src={image.imageUrl}
-              alt={course.title}
-              fill
-              className="object-cover"
-              data-ai-hint={image.imageHint}
-            />
+    <div className="flex h-full min-h-[calc(100vh-4rem)] bg-muted/40">
+      {/* Sidebar de Módulos */}
+      <aside className="hidden md:flex flex-col w-80 min-w-80 border-r bg-background">
+        <div className="p-4 border-b">
+          <h2 className="text-lg font-semibold truncate">{course.title}</h2>
+          <Progress value={progress} className="h-2 mt-2" />
+          <p className="text-sm text-muted-foreground mt-1">{Math.round(progress)}% completo</p>
+        </div>
+        <div className="flex-1 overflow-y-auto">
+          <div className="p-2">
+            {courseContent.modules.map((module) => (
+              <Collapsible key={module.id} defaultOpen className="mb-2">
+                <CollapsibleTrigger className="w-full text-left p-2 font-semibold text-sm hover:bg-muted rounded-md">
+                  {module.title}
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <ul className="pl-4 mt-1 space-y-1">
+                    {module.lessons.map((lesson) => {
+                       const isCompleted = completedLessons.has(lesson.id);
+                       const isSelected = selectedLesson?.id === lesson.id;
+                      return (
+                      <li key={lesson.id}>
+                        <button 
+                            onClick={() => handleLessonClick(lesson)}
+                            className={cn(
+                                "w-full text-left p-2 text-sm flex items-center justify-between rounded-md transition-colors",
+                                isSelected ? 'bg-primary/10 text-primary font-medium' : 'hover:bg-muted',
+                                isCompleted && !isSelected ? 'text-muted-foreground' : 'text-foreground'
+                            )}
+                        >
+                            <div className="flex items-center gap-2">
+                                <div className={cn(
+                                    "w-4 h-4 rounded-full border-2 flex items-center justify-center",
+                                    isCompleted ? "bg-primary border-primary" : "border-muted-foreground",
+                                )}>
+                                    {isCompleted && <Check className="w-3 h-3 text-primary-foreground" />}
+                                </div>
+                                <span className="truncate">{lesson.title}</span>
+                            </div>
+                           <span className="text-xs text-muted-foreground">{lesson.duration}</span>
+                        </button>
+                      </li>
+                    )})}
+                  </ul>
+                </CollapsibleContent>
+              </Collapsible>
+            ))}
+          </div>
+        </div>
+      </aside>
+
+      {/* Conteúdo Principal */}
+      <main className="flex-1 p-4 md:p-8">
+        <div className="max-w-4xl mx-auto">
+          {selectedLesson ? (
+            <>
+              <div className="aspect-video w-full bg-black rounded-lg overflow-hidden shadow-lg">
+                <iframe
+                    className="w-full h-full"
+                    src={`https://www.youtube.com/embed/${selectedLesson.videoId}?autoplay=1&modestbranding=1&rel=0`}
+                    title={`Vídeo da aula: ${selectedLesson.title}`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                ></iframe>
+              </div>
+              <div className="mt-6 flex flex-col md:flex-row justify-between items-start md:items-center">
+                  <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                    {selectedLesson.title}
+                  </h1>
+                   <Button onClick={toggleCompleteLesson} className="mt-4 md:mt-0 min-w-[180px]">
+                      {isCurrentLessonCompleted ? (
+                        <>
+                          <Check className="mr-2 h-4 w-4" />
+                          Aula Concluída
+                        </>
+                      ) : (
+                        'Marcar como concluída'
+                      )}
+                    </Button>
+              </div>
+               <div className="mt-6 prose prose-stone dark:prose-invert max-w-none text-muted-foreground">
+                <p>Este é o conteúdo da aula. Aqui você pode adicionar textos, links e materiais de apoio para complementar o vídeo.</p>
+              </div>
+            </>
+          ) : (
+             <div className="flex flex-col items-center justify-center h-full text-center">
+                <PlayCircle className="w-16 h-16 text-muted-foreground/50 mb-4" />
+                <h2 className="text-xl font-semibold">Selecione uma aula para começar</h2>
+                <p className="text-muted-foreground">Navegue pelos módulos na barra lateral para iniciar seus estudos.</p>
+            </div>
           )}
         </div>
-      <div className='max-w-4xl mx-auto'>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          {course.title}
-        </h1>
-        <p className="mt-2 text-lg text-muted-foreground">{course.description}</p>
-
-        <div className="mt-10">
-            <h2 className="text-2xl font-semibold mb-4">Módulos do Curso</h2>
-            <Accordion type="single" collapsible className="w-full">
-                {modules.map((module) => (
-                    <AccordionItem value={module.id} key={module.id}>
-                        <AccordionTrigger className='text-lg hover:no-underline'>{module.title}</AccordionTrigger>
-                        <AccordionContent className='p-4 bg-muted/50 rounded-md space-y-4'>
-                           <p>{module.content}</p>
-                           {module.videoId && (
-                            <div className="aspect-video w-full">
-                                <iframe
-                                    className="w-full h-full rounded-md"
-                                    src={`https://www.youtube.com/embed/${module.videoId}`}
-                                    title={`Vídeo do ${module.title}`}
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowFullScreen
-                                ></iframe>
-                            </div>
-                           )}
-                        </AccordionContent>
-                    </AccordionItem>
-                ))}
-            </Accordion>
-        </div>
-      </div>
+      </main>
     </div>
   );
 }
