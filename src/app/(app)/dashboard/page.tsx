@@ -18,31 +18,10 @@ export type Content = {
 const content: Content[] = [
   { 
     id: '1', 
-    title: 'Bolos de Festa Incríveis', 
-    description: 'Aprenda a criar bolos deslumbrantes para qualquer celebração.',
-    link: '#',
-    imageId: 'cake-decorated'
-  },
-  { 
-    id: '2', 
-    title: 'Macarons Perfeitos', 
-    description: 'Domine a arte de fazer macarons com recheios deliciosos.',
-    link: '#',
-    imageId: 'macarons-colorful'
-  },
-  { 
-    id: '3', 
-    title: 'Segredos do Brownie', 
-    description: 'Descubra como fazer brownies com a casquinha perfeita e super úmidos.',
-    link: '#',
-    imageId: 'brownie-stack'
-  },
-  { 
-    id: '4', 
-    title: 'Técnicas com Chocolate', 
-    description: 'Temperagem, ganaches e decorações com chocolate nobre.',
-    link: '#',
-    imageId: 'chocolate-truffles'
+    title: 'Meu Novo E-book de Confeitaria', 
+    description: 'Um guia completo com receitas e técnicas incríveis para você se destacar.',
+    link: 'https://drive.google.com/file/d/1T7g008lZoyVz_tfpkLjNzoyScFPen4js/view?usp=drivesdk',
+    imageId: 'exclusive-course' // Usando uma imagem de placeholder existente
   },
 ];
 
