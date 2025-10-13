@@ -49,11 +49,11 @@ export default function DashboardPage() {
   const userDisplayName = user?.displayName || user?.email?.split('@')[0] || 'Confeiteiro(a)';
 
   return (
-    <div className="container py-8">
+    <div className="container py-8 pb-24">
       <h1 className="text-3xl font-bold tracking-tight text-foreground">
         Bem-vindo(a) de volta, <span className="text-primary">{userDisplayName}</span>!
       </h1>
-      <p className="mt-2 text-lg text-muted-foreground">Continue sua jornada no mundo da confeitaria.</p>
+      <p className="mt-2 text-lg text-muted-foreground">Explore nossos livros de receitas.</p>
 
       <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {content.map((item) => {

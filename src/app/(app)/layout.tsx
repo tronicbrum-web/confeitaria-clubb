@@ -4,6 +4,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser } from '@/firebase';
 import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
 import { FullScreenLoader } from '@/components/shared/FullScreenLoader';
 
 export default function AppLayout({ children }: { children: ReactNode }) {
@@ -24,6 +25,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <Header />
       <main className="flex-1 animate-fade-in">{children}</main>
+      <Footer />
     </div>
   );
 }
