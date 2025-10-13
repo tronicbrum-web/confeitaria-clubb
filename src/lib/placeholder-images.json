@@ -53,6 +53,30 @@
       "description": "A bundle of premium baking ingredients.",
       "imageUrl": "https://picsum.photos/seed/ingredients/600/400",
       "imageHint": "baking ingredients"
+    },
+    {
+      "id": "fine-pastry",
+      "description": "Assortment of fine pastries on a display.",
+      "imageUrl": "https://picsum.photos/seed/finepastry/600/400",
+      "imageHint": "fine pastry"
+    },
+    {
+      "id": "buttercream-cake",
+      "description": "A cake being decorated with white buttercream frosting.",
+      "imageUrl": "https://picsum.photos/seed/buttercream/600/400",
+      "imageHint": "buttercream cake"
+    },
+    {
+      "id": "croissants",
+      "description": "Golden brown croissants on a baking tray.",
+      "imageUrl": "https://picsum.photos/seed/croissants/600/400",
+      "imageHint": "fresh croissants"
+    },
+    {
+      "id": "chocolate-art",
+      "description": "A chocolatier working on a piece of chocolate art.",
+      "imageUrl": "https://picsum.photos/seed/chocoart/600/400",
+      "imageHint": "chocolate art"
     }
   ]
 }
