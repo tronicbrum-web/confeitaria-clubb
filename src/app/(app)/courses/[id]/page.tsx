@@ -1,25 +1,19 @@
 'use client';
 
 import * as React from 'react';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
-import { Check, PlayCircle } from 'lucide-react';
+import { Check, PlayCircle, Loader2 } from 'lucide-react';
 
-import { placeholderImages } from '@/lib/placeholder-images';
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { FullScreenLoader } from '@/components/shared/FullScreenLoader';
 
 // --- DADOS MOCKADOS ---
 const coursesData = [
@@ -99,13 +93,29 @@ const courseContent = {
 };
 // --- FIM DOS DADOS MOCKADOS ---
 
+type Course = typeof coursesData[0];
 type Lesson = { id: string; title: string; videoId: string; duration: string };
 
-export default function CourseDetailPage({ params }: { params: { id: string } }) {
-  const course = coursesData.find(c => c.id === params.id);
+export default function CourseDetailPage() {
+  const params = useParams();
+  const id = params.id as string;
   
+  const [course, setCourse] = React.useState<Course | null>(null);
+  const [isLoading, setIsLoading] = React.useState(true);
   const [selectedLesson, setSelectedLesson] = React.useState<Lesson | null>(courseContent.modules[0].lessons[0]);
   const [completedLessons, setCompletedLessons] = React.useState<Set<string>>(new Set());
+
+  React.useEffect(() => {
+    const foundCourse = coursesData.find(c => c.id === id);
+    if (foundCourse) {
+      setCourse(foundCourse);
+    }
+    setIsLoading(false);
+  }, [id]);
+
+  if (isLoading) {
+    return <FullScreenLoader />;
+  }
 
   if (!course) {
     notFound();
