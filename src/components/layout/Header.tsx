@@ -40,9 +40,13 @@ export function Header() {
     }
   };
 
-  const getInitials = (email: string | null | undefined) => {
-    if (!email) return 'CC';
-    return email.substring(0, 2).toUpperCase();
+  const getInitials = (name: string | null | undefined) => {
+    if (!name) return 'CC';
+    const names = name.split(' ');
+    if (names.length > 1) {
+      return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
+    }
+    return name.substring(0, 2).toUpperCase();
   };
 
   return (
@@ -56,7 +60,7 @@ export function Header() {
                 <Avatar className="h-9 w-9">
                   <AvatarImage src={user.photoURL ?? ''} alt="User avatar" />
                   <AvatarFallback className="bg-primary text-primary-foreground">
-                    {getInitials(user.email)}
+                    {getInitials(user.displayName)}
                   </AvatarFallback>
                 </Avatar>
               </Button>
@@ -64,7 +68,7 @@ export function Header() {
             <DropdownMenuContent className="w-56" align="end" forceMount>
               <DropdownMenuLabel className="font-normal">
                 <div className="flex flex-col space-y-1">
-                  <p className="text-sm font-medium leading-none">Minha Conta</p>
+                  <p className="text-sm font-medium leading-none">{user.displayName || 'Minha Conta'}</p>
                   <p className="text-xs leading-none text-muted-foreground">
                     {user.email}
                   </p>

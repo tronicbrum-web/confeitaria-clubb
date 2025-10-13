@@ -10,6 +10,10 @@
           "type": "string",
           "description": "Unique identifier for the user entity."
         },
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
         "email": {
           "type": "string",
           "description": "Email address of the user.",
@@ -23,6 +27,7 @@
       },
       "required": [
         "id",
+        "name",
         "email",
         "registrationDate"
       ]

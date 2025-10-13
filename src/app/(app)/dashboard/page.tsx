@@ -60,7 +60,7 @@ export default function DashboardPage() {
     }
   };
   
-  const userDisplayName = user?.email?.split('@')[0] || 'Confeiteiro(a)';
+  const userDisplayName = user?.displayName || user?.email?.split('@')[0] || 'Confeiteiro(a)';
 
   return (
     <div className="container py-8">
