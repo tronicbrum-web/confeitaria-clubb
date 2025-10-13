@@ -19,27 +19,6 @@ const courses: Course[] = [
     link: '/courses/1',
     imageId: 'fine-pastry'
   },
-  {
-    id: '2',
-    title: 'Decoração de Bolos com Buttercream',
-    description: 'Técnicas de alisamento, texturas e flores com o creme de manteiga mais versátil.',
-    link: '/courses/2',
-    imageId: 'buttercream-cake'
-  },
-  {
-    id: '3',
-    title: 'Viennoiserie: Croissants e Pães Folhados',
-    description: 'Domine a arte da laminação para criar croissants e folhados perfeitos.',
-    link: '/courses/3',
-    imageId: 'croissants'
-  },
-  {
-    id: '4',
-    title: 'Chocolataria Master',
-    description: 'Da temperagem à criação de bombons e esculturas de chocolate.',
-    link: '/courses/4',
-    imageId: 'chocolate-art'
-  },
 ];
 
 export default function CoursesPage() {

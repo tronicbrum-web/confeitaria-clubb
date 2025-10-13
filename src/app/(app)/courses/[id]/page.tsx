@@ -23,24 +23,6 @@ const coursesData = [
     description: 'Aprenda as bases da confeitaria fina, desde massas e cremes até a finalização.',
     imageId: 'fine-pastry',
   },
-  {
-    id: '2',
-    title: 'Decoração de Bolos com Buttercream',
-    description: 'Técnicas de alisamento, texturas e flores com o creme de manteiga mais versátil.',
-    imageId: 'buttercream-cake',
-  },
-  {
-    id: '3',
-    title: 'Viennoiserie: Croissants e Pães Folhados',
-    description: 'Domine a arte da laminação para criar croissants e folhados perfeitos.',
-    imageId: 'croissants',
-  },
-  {
-    id: '4',
-    title: 'Chocolataria Master',
-    description: 'Da temperagem à criação de bombons e esculturas de chocolate.',
-    imageId: 'chocolate-art',
-  },
 ];
 
 const courseContent = {
