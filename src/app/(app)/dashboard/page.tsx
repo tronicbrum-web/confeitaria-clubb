@@ -1,11 +1,10 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
-import { useUser, useFirestore } from '@/firebase';
-import { doc, getDoc, setDoc, DocumentData, collection } from 'firebase/firestore';
+import { useState, useMemo } from 'react';
+import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { doc, setDoc, deleteDoc, getDoc, serverTimestamp } from 'firebase/firestore';
 import { ModuleCard } from '@/components/dashboard/ModuleCard';
 import { Award, BookOpen, CakeSlice, ChefHat, ClipboardCheck, LucideIcon } from 'lucide-react';
-import { useCollection, useDoc, useMemoFirebase } from '@/firebase';
 
 export type Module = {
   id: string;
@@ -26,17 +25,38 @@ export default function DashboardPage() {
   const { user } = useUser();
   const firestore = useFirestore();
 
-  const progressRef = useMemoFirebase(() => {
+  const moduleProgressCollectionRef = useMemoFirebase(() => {
     if (!user) return null;
-    return doc(firestore, `users/${user.uid}/progress`, 'modules');
+    return collection(firestore, `users/${user.uid}/moduleProgress`);
   }, [firestore, user]);
 
-  const { data: progress, isLoading: loading } = useDoc(progressRef);
-  
+  const { data: progressData, isLoading: loading } = useCollection(moduleProgressCollectionRef);
+
+  const progress = useMemo(() => {
+    if (!progressData) return {};
+    return progressData.reduce((acc, item) => {
+      acc[item.id] = item;
+      return acc;
+    }, {} as any);
+  }, [progressData]);
+
   const handleToggleComplete = async (moduleId: string) => {
-    if (user && progressRef) {
-      const newProgress = { ...progress, [moduleId]: !progress?.[moduleId] };
-      await setDoc(progressRef, newProgress);
+    if (user) {
+      const progressDocRef = doc(firestore, `users/${user.uid}/moduleProgress`, moduleId);
+      const isCompleted = !!progress[moduleId]?.isCompleted;
+      
+      if (isCompleted) {
+        // If it's already completed, we delete the document to mark it as not completed
+        await deleteDoc(progressDocRef);
+      } else {
+        // If it's not completed, we create/update the document
+        await setDoc(progressDocRef, { 
+          isCompleted: true,
+          lastAccessDate: serverTimestamp(),
+          moduleId: moduleId,
+          userId: user.uid,
+         });
+      }
     }
   };
   
@@ -54,7 +74,7 @@ export default function DashboardPage() {
           <ModuleCard 
             key={module.id}
             module={module}
-            isCompleted={!!progress?.[module.id]}
+            isCompleted={!!progress[module.id]?.isCompleted}
             onToggleComplete={handleToggleComplete}
             isLoading={loading}
           />
