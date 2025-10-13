@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { signOut } from 'firebase/auth';
 import { useAuth, useUser } from '@/firebase';
 import { useToast } from '@/hooks/use-toast';
-import { LogOut, User as UserIcon, Loader2 } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,9 +16,10 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/shared/Logo';
+import { FullScreenLoader } from '../shared/FullScreenLoader';
 
 export function Header() {
-  const { user } = useUser();
+  const { user, isUserLoading } = useUser();
   const auth = useAuth();
   const router = useRouter();
   const { toast } = useToast();
@@ -48,6 +49,16 @@ export function Header() {
     }
     return name.substring(0, 2).toUpperCase();
   };
+
+  if (isUserLoading) {
+    return (
+        <header className="fixed top-0 z-40 w-full border-b bg-background/80 backdrop-blur-lg">
+            <div className="container flex h-16 items-center justify-between">
+                <Logo />
+            </div>
+        </header>
+    );
+  }
 
   return (
     <header className="fixed top-0 z-40 w-full border-b bg-background/80 backdrop-blur-lg">
@@ -82,7 +93,7 @@ export function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
-          <Loader2 className="h-6 w-6 animate-spin" />
+            <div className='h-9 w-9' />
         )}
       </div>
     </header>
