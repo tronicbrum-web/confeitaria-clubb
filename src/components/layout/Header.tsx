@@ -16,7 +16,6 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/shared/Logo';
-import { FullScreenLoader } from '../shared/FullScreenLoader';
 
 export function Header() {
   const { user, isUserLoading } = useUser();
@@ -50,21 +49,11 @@ export function Header() {
     return name.substring(0, 2).toUpperCase();
   };
 
-  if (isUserLoading) {
-    return (
-        <header className="fixed top-0 z-40 w-full border-b bg-background/80 backdrop-blur-lg">
-            <div className="container flex h-16 items-center justify-between">
-                <Logo />
-            </div>
-        </header>
-    );
-  }
-
   return (
-    <header className="fixed top-0 z-40 w-full border-b bg-background/80 backdrop-blur-lg">
+    <header className="fixed top-0 left-0 right-0 z-40 border-b bg-background/80 backdrop-blur-lg">
       <div className="container flex h-16 items-center justify-between">
         <Logo />
-        {user ? (
+        {user && !isUserLoading ? (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-8 w-8 rounded-full">
