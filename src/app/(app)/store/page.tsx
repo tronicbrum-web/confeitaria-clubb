@@ -80,7 +80,7 @@ export default function StorePage() {
                       </div>
                       <div className='p-6 w-full'>
                           <h3 className="text-lg font-semibold">{product.title}</h3>
-                          <p className="text-sm text-muted-foreground mt-2 mb-4 h-10">{product.description}</p>
+                          <p className="text-sm text-muted-foreground mt-2 mb-6 h-10">{product.description}</p>
                           <Button className='w-full'>Ver produto</Button>
                       </div>
                     </CardContent>
