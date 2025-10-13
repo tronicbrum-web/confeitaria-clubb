@@ -1,17 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { Users, BookOpen, ShoppingBag, Gift, GraduationCap } from 'lucide-react';
+import { BookOpen, ShoppingBag, Gift, GraduationCap } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  {
-    href: 'https://chat.whatsapp.com/LcjhFegAOr44Fa20j7Euc9',
-    label: 'Comunidade',
-    icon: Users,
-    external: true,
-  },
   {
     href: '/dashboard',
     label: 'Livros',
