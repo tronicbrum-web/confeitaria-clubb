@@ -102,8 +102,7 @@ const courseContent = {
 type Lesson = { id: string; title: string; videoId: string; duration: string };
 
 export default function CourseDetailPage({ params }: { params: { id: string } }) {
-  const resolvedParams = React.use(Promise.resolve(params));
-  const course = coursesData.find(c => c.id === resolvedParams.id);
+  const course = coursesData.find(c => c.id === params.id);
   
   const [selectedLesson, setSelectedLesson] = React.useState<Lesson | null>(courseContent.modules[0].lessons[0]);
   const [completedLessons, setCompletedLessons] = React.useState<Set<string>>(new Set());
