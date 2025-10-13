@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { notFound, useParams } from 'next/navigation';
 import Image from 'next/image';
-import { Check, PlayCircle, Loader2 } from 'lucide-react';
+import { Check, PlayCircle, Loader2, ArrowLeft, ArrowRight } from 'lucide-react';
 
 import {
   Collapsible,
@@ -95,6 +95,7 @@ const courseContent = {
 
 type Course = typeof coursesData[0];
 type Lesson = { id: string; title: string; videoId: string; duration: string };
+type Module = typeof courseContent.modules[0];
 
 export default function CourseDetailPage() {
   const params = useParams();
@@ -102,26 +103,27 @@ export default function CourseDetailPage() {
   
   const [course, setCourse] = React.useState<Course | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
-  const [selectedLesson, setSelectedLesson] = React.useState<Lesson | null>(courseContent.modules[0].lessons[0]);
+  const [selectedLesson, setSelectedLesson] = React.useState<Lesson | null>(null);
   const [completedLessons, setCompletedLessons] = React.useState<Set<string>>(new Set());
 
   React.useEffect(() => {
     const foundCourse = coursesData.find(c => c.id === id);
     if (foundCourse) {
       setCourse(foundCourse);
+      // Define a primeira aula como selecionada ao carregar o curso
+      if (courseContent.modules.length > 0 && courseContent.modules[0].lessons.length > 0) {
+        setSelectedLesson(courseContent.modules[0].lessons[0]);
+      }
     }
     setIsLoading(false);
   }, [id]);
 
-  if (isLoading) {
-    return <FullScreenLoader />;
-  }
+  const allLessons: Lesson[] = React.useMemo(
+    () => courseContent.modules.flatMap(module => module.lessons),
+    []
+  );
 
-  if (!course) {
-    notFound();
-  }
-  
-  const totalLessons = courseContent.modules.reduce((acc, module) => acc + module.lessons.length, 0);
+  const totalLessons = allLessons.length;
   const progress = totalLessons > 0 ? (completedLessons.size / totalLessons) * 100 : 0;
 
   const handleLessonClick = (lesson: Lesson) => {
@@ -132,15 +134,92 @@ export default function CourseDetailPage() {
     if (!selectedLesson) return;
     
     const newCompletedLessons = new Set(completedLessons);
+    let shouldGoToNext = false;
     if (newCompletedLessons.has(selectedLesson.id)) {
       newCompletedLessons.delete(selectedLesson.id);
     } else {
       newCompletedLessons.add(selectedLesson.id);
+      shouldGoToNext = true;
     }
     setCompletedLessons(newCompletedLessons);
+
+    if (shouldGoToNext) {
+      goToNextLesson();
+    }
   };
 
+  const findLessonIndices = (lessonId: string) => {
+    for (let i = 0; i < courseContent.modules.length; i++) {
+        const lessonIndex = courseContent.modules[i].lessons.findIndex(l => l.id === lessonId);
+        if (lessonIndex !== -1) {
+            return { moduleIndex: i, lessonIndex };
+        }
+    }
+    return null;
+  };
+
+  const goToNextLesson = () => {
+    if (!selectedLesson) return;
+
+    const currentIndices = findLessonIndices(selectedLesson.id);
+    if (!currentIndices) return;
+
+    const { moduleIndex, lessonIndex } = currentIndices;
+    const currentModule = courseContent.modules[moduleIndex];
+
+    if (lessonIndex < currentModule.lessons.length - 1) {
+      // Próxima aula no mesmo módulo
+      setSelectedLesson(currentModule.lessons[lessonIndex + 1]);
+    } else if (moduleIndex < courseContent.modules.length - 1) {
+      // Primeira aula do próximo módulo
+      const nextModule = courseContent.modules[moduleIndex + 1];
+      if (nextModule.lessons.length > 0) {
+        setSelectedLesson(nextModule.lessons[0]);
+      }
+    }
+  };
+
+  const goToPreviousLesson = () => {
+    if (!selectedLesson) return;
+
+    const currentIndices = findLessonIndices(selectedLesson.id);
+    if (!currentIndices) return;
+
+    const { moduleIndex, lessonIndex } = currentIndices;
+
+    if (lessonIndex > 0) {
+      // Aula anterior no mesmo módulo
+      setSelectedLesson(courseContent.modules[moduleIndex].lessons[lessonIndex - 1]);
+    } else if (moduleIndex > 0) {
+      // Última aula do módulo anterior
+      const prevModule = courseContent.modules[moduleIndex - 1];
+      if (prevModule.lessons.length > 0) {
+        setSelectedLesson(prevModule.lessons[prevModule.lessons.length - 1]);
+      }
+    }
+  };
+
+  const { previousLesson, nextLesson } = React.useMemo(() => {
+    if (!selectedLesson) return { previousLesson: null, nextLesson: null };
+
+    const currentIndex = allLessons.findIndex(l => l.id === selectedLesson.id);
+    
+    return {
+      previousLesson: currentIndex > 0 ? allLessons[currentIndex - 1] : null,
+      nextLesson: currentIndex < allLessons.length - 1 ? allLessons[currentIndex + 1] : null,
+    };
+
+  }, [selectedLesson, allLessons]);
+
   const isCurrentLessonCompleted = selectedLesson ? completedLessons.has(selectedLesson.id) : false;
+
+  if (isLoading) {
+    return <FullScreenLoader />;
+  }
+
+  if (!course) {
+    notFound();
+  }
 
   return (
     <div className="flex h-full min-h-[calc(100vh-4rem)] bg-muted/40">
@@ -195,8 +274,8 @@ export default function CourseDetailPage() {
       </aside>
 
       {/* Conteúdo Principal */}
-      <main className="flex-1 p-4 md:p-8">
-        <div className="max-w-4xl mx-auto">
+      <main className="flex-1 p-4 md:p-8 flex flex-col">
+        <div className="max-w-4xl mx-auto flex-grow w-full">
           {selectedLesson ? (
             <>
               <div className="aspect-video w-full bg-black rounded-lg overflow-hidden shadow-lg">
@@ -212,19 +291,29 @@ export default function CourseDetailPage() {
                   <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
                     {selectedLesson.title}
                   </h1>
-                   <Button onClick={toggleCompleteLesson} className="mt-4 md:mt-0 min-w-[180px]">
+                   <Button onClick={toggleCompleteLesson} className="mt-4 md:mt-0 min-w-[220px]">
                       {isCurrentLessonCompleted ? (
                         <>
                           <Check className="mr-2 h-4 w-4" />
                           Aula Concluída
                         </>
                       ) : (
-                        'Marcar como concluída'
+                        'Marcar como concluída e avançar'
                       )}
                     </Button>
               </div>
                <div className="mt-6 prose prose-stone dark:prose-invert max-w-none text-muted-foreground">
                 <p>Este é o conteúdo da aula. Aqui você pode adicionar textos, links e materiais de apoio para complementar o vídeo.</p>
+              </div>
+              <div className="mt-8 pt-6 border-t flex justify-between items-center">
+                 <Button variant="outline" onClick={goToPreviousLesson} disabled={!previousLesson}>
+                   <ArrowLeft className="mr-2 h-4 w-4" />
+                   Aula Anterior
+                 </Button>
+                 <Button onClick={goToNextLesson} disabled={!nextLesson}>
+                   Próxima Aula
+                   <ArrowRight className="ml-2 h-4 w-4" />
+                 </Button>
               </div>
             </>
           ) : (
