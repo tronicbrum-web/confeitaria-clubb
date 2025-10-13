@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "cake-decorated",
+      "description": "A beautifully decorated cake with floral arrangements.",
+      "imageUrl": "https://picsum.photos/seed/cakedecorated/600/400",
+      "imageHint": "decorated cake"
+    },
+    {
+      "id": "macarons-colorful",
+      "description": "A variety of colorful macarons stacked neatly.",
+      "imageUrl": "https://picsum.photos/seed/macarons/600/400",
+      "imageHint": "colorful macarons"
+    },
+    {
+      "id": "brownie-stack",
+      "description": "A stack of rich, fudgy brownies with a glossy, cracked top.",
+      "imageUrl": "https://picsum.photos/seed/brownies/600/400",
+      "imageHint": "fudgy brownies"
+    },
+    {
+      "id": "chocolate-truffles",
+      "description": "A collection of gourmet chocolate truffles with various toppings.",
+      "imageUrl": "https://picsum.photos/seed/truffles/600/400",
+      "imageHint": "chocolate truffles"
+    }
+  ]
 }
