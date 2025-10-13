@@ -1,9 +1,10 @@
 // Replace this with your own Firebase configuration
 export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  projectId: "studio-3568735048-83207",
+  appId: "1:505421674861:web:d27101f231089f96b70264",
+  apiKey: "AIzaSyCSZQime83sgpEyd0dn2MIeTpzRJSSvWTk",
+  authDomain: "studio-3568735048-83207.firebaseapp.com",
+  measurementId: "",
+  storageBucket: "studio-3568735048-83207.appspot.com",
+  messagingSenderId: "505421674861",
 };
