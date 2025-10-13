@@ -41,7 +41,7 @@ export function Header() {
   };
 
   const getInitials = (name: string | null | undefined) => {
-    if (!name) return 'CC';
+    if (!name) return 'CP';
     const names = name.split(' ');
     if (names.length > 1) {
       return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
@@ -50,7 +50,7 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-background/80 backdrop-blur-lg">
+    <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-lg">
       <div className="container flex h-16 items-center justify-between">
         <Logo />
         {user ? (

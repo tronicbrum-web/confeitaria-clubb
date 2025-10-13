@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 222.2 47.4% 11.2%;
-    --foreground: 27 56% 88%;
-    --card: 222.2 47.4% 15.2%;
-    --card-foreground: 27 56% 88%;
-    --popover: 222.2 47.4% 11.2%;
-    --popover-foreground: 27 56% 88%;
-    --primary: 20 65% 57%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 37 51% 66%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 215 28% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 37 51% 66%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --background: 30 75% 96%;
+    --foreground: 25 25% 25%;
+    --card: 30 50% 92%;
+    --card-foreground: 25 25% 25%;
+    --popover: 30 50% 92%;
+    --popover-foreground: 25 25% 25%;
+    --primary: 18 70% 55%;
+    --primary-foreground: 20 0% 100%;
+    --secondary: 25 50% 88%;
+    --secondary-foreground: 25 25% 25%;
+    --muted: 30 40% 88%;
+    --muted-foreground: 25 25% 45%;
+    --accent: 18 70% 55%;
+    --accent-foreground: 20 0% 100%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
-    --border: 215 28% 17%;
-    --input: 215 28% 17%;
-    --ring: 20 65% 57%;
+    --border: 30 40% 80%;
+    --input: 30 40% 88%;
+    --ring: 18 70% 55%;
     --radius: 0.75rem;
   }
 
@@ -33,19 +33,19 @@
     --card-foreground: 27 56% 88%;
     --popover: 222.2 47.4% 11.2%;
     --popover-foreground: 27 56% 88%;
-    --primary: 20 65% 57%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 18 70% 55%;
+    --primary-foreground: 20 0% 100%;
     --secondary: 37 51% 66%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 215 28% 17%;
     --muted-foreground: 215 20% 65%;
-    --accent: 37 51% 66%;
+    --accent: 18 70% 55%;
     --accent-foreground: 222.2 47.4% 11.2%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
     --border: 215 28% 17%;
     --input: 215 28% 17%;
-    --ring: 20 65% 57%;
+    --ring: 18 70% 55%;
   }
 }
 
@@ -55,8 +55,5 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: radial-gradient(circle at top right, hsl(var(--primary) / 0.1), transparent 40%),
-                      radial-gradient(circle at bottom left, hsl(var(--accent) / 0.1), transparent 40%);
-    min-height: 100vh;
   }
 }

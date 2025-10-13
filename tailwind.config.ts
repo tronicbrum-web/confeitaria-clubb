@@ -18,8 +18,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Poppins', 'sans-serif'],
-        headline: ['Poppins', 'sans-serif'],
-        code: ['monospace'],
+        logo: ['Lilita One', 'sans-serif'],
       },
       colors: {
         background: 'hsl(var(--background))',

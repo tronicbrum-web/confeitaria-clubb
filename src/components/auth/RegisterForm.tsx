@@ -30,17 +30,11 @@ import {
 } from '@/components/ui/form';
 import { Loader2 } from 'lucide-react';
 
-const formSchema = z
-  .object({
-    name: z.string().min(2, { message: 'O nome deve ter pelo menos 2 caracteres.' }),
-    email: z.string().email({ message: 'Por favor, insira um email válido.' }),
-    password: z.string().min(6, { message: 'A senha deve ter pelo menos 6 caracteres.' }),
-    confirmPassword: z.string(),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'As senhas não coincidem.',
-    path: ['confirmPassword'],
-  });
+const formSchema = z.object({
+  name: z.string().min(2, { message: 'O nome deve ter pelo menos 2 caracteres.' }),
+  email: z.string().email({ message: 'Por favor, insira um email válido.' }),
+  password: z.string().min(6, { message: 'A senha deve ter pelo menos 6 caracteres.' }),
+});
 
 export function RegisterForm() {
   const router = useRouter();
@@ -54,7 +48,6 @@ export function RegisterForm() {
       name: '',
       email: '',
       password: '',
-      confirmPassword: '',
     },
   });
 
@@ -62,9 +55,11 @@ export function RegisterForm() {
     setIsLoading(true);
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, values.email, values.password);
-      await updateProfile(userCredential.user, {
-        displayName: values.name,
-      });
+      if (userCredential.user) {
+        await updateProfile(userCredential.user, {
+          displayName: values.name,
+        });
+      }
 
       toast({
         title: 'Sucesso!',
@@ -134,19 +129,6 @@ export function RegisterForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Senha</FormLabel>
-                  <FormControl>
-                    <Input type="password" placeholder="••••••••" {...field} disabled={isLoading} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="confirmPassword"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Confirmar Senha</FormLabel>
                   <FormControl>
                     <Input type="password" placeholder="••••••••" {...field} disabled={isLoading} />
                   </FormControl>

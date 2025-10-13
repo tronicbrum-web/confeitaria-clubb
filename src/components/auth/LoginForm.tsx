@@ -68,10 +68,10 @@ export function LoginForm() {
 
   return (
     <Card className="border-none bg-transparent shadow-none">
-      <CardHeader>
-        <CardTitle className="text-2xl font-bold">Acesse sua conta</CardTitle>
+      <CardHeader className="text-center">
+        <CardTitle className="text-xl">Acesse sua conta</CardTitle>
         <CardDescription>
-          Bem-vindo(a) de volta! Insira seus dados para continuar.
+          para um mundo de doçuras.
         </CardDescription>
       </CardHeader>
       <Form {...form}>
@@ -95,15 +95,7 @@ export function LoginForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <div className="flex items-center justify-between">
                     <FormLabel>Senha</FormLabel>
-                    <Link
-                      href="/recover-password"
-                      className="text-sm text-primary/80 hover:text-primary"
-                    >
-                      Esqueceu a senha?
-                    </Link>
-                  </div>
                   <FormControl>
                     <Input type="password" placeholder="••••••••" {...field} disabled={isLoading}/>
                   </FormControl>
@@ -117,12 +109,17 @@ export function LoginForm() {
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Entrar
             </Button>
-            <p className="text-center text-sm text-muted-foreground">
-              Não tem uma conta?{' '}
+            <div className="flex justify-between text-sm w-full text-muted-foreground">
               <Link href="/register" className="font-semibold text-primary hover:underline">
                 Cadastre-se
               </Link>
-            </p>
+              <Link
+                href="/recover-password"
+                className="text-sm hover:underline"
+              >
+                Esqueceu a senha?
+              </Link>
+            </div>
           </CardFooter>
         </form>
       </Form>
