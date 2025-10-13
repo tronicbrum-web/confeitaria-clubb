@@ -1,0 +1,97 @@
+/**
+ * @file Firebase Security Rules for Confeitaria Club.
+ *
+ * @core_philosophy This ruleset enforces a strict user-ownership model for user profiles and module progress,
+ * ensuring that only authenticated users can access their own data. Modules themselves are publicly readable.
+ *
+ * @data_structure
+ * - /users/{userId}: Stores individual user profiles, accessible only to the user themselves.
+ * - /modules/{moduleId}: Stores public information about available modules.
+ * - /users/{userId}/moduleProgress/{moduleId}: Stores user-specific module progress, accessible only to the user.
+ *
+ * @key_security_decisions
+ * - User listing is disabled for privacy.
+ * - Modules are publicly readable to allow discovery.
+ * - Strict ownership is enforced for all user-related data.
+ *
+ * @denormalization_for_authorization Path-based authorization is used for user-specific data, avoiding the need for
+ * additional reads to determine ownership.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Allows users to read and write their own user profile data.
+     * @path /users/{userId}
+     * @allow (create) User with ID 'user123' can create their profile. (auth.uid == 'user123')
+     * @allow (get) User with ID 'user123' can read their profile. (auth.uid == 'user123')
+     * @allow (update) User with ID 'user123' can update their profile. (auth.uid == 'user123')
+     * @allow (delete) User with ID 'user123' can delete their profile. (auth.uid == 'user123')
+     * @deny (create) User with ID 'user456' cannot create a profile for 'user123'. (auth.uid == 'user456', path = '/users/user123')
+     * @deny (get) User with ID 'user456' cannot read the profile of 'user123'. (auth.uid == 'user456', path = '/users/user123')
+     * @deny (update) User with ID 'user456' cannot update the profile of 'user123'. (auth.uid == 'user456', path = '/users/user123')
+     * @deny (delete) User with ID 'user456' cannot delete the profile of 'user123'. (auth.uid == 'user456', path = '/users/user123')
+     * @principle Enforces document ownership for all operations on user profiles.
+     */
+    match /users/{userId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false; // User listing is not allowed for privacy.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id; //Enforce immutable userId
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allows anyone to read module information. Write operations are not allowed in this prototype.
+     * @path /modules/{moduleId}
+     * @allow (get) Any user can read module information.
+     * @allow (list) Any user can list modules.
+     * @deny (create) No one can create modules through client-side rules.
+     * @deny (update) No one can update modules through client-side rules.
+     * @deny (delete) No one can delete modules through client-side rules.
+     * @principle Allows public read access for module information.
+     */
+    match /modules/{moduleId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Allows users to read and write their own module progress data.
+     * @path /users/{userId}/moduleProgress/{moduleId}
+     * @allow (create) User with ID 'user123' can create module progress data for themselves. (auth.uid == 'user123')
+     * @allow (get) User with ID 'user123' can read their own module progress data. (auth.uid == 'user123')
+     * @allow (update) User with ID 'user123' can update their own module progress data. (auth.uid == 'user123')
+     * @allow (delete) User with ID 'user123' can delete their own module progress data. (auth.uid == 'user123')
+     * @deny (create) User with ID 'user456' cannot create module progress data for 'user123'. (auth.uid == 'user456', path = '/users/user123/moduleProgress/module456')
+     * @deny (get) User with ID 'user456' cannot read the module progress data of 'user123'. (auth.uid == 'user456', path = '/users/user123/moduleProgress/module456')
+     * @deny (update) User with ID 'user456' cannot update the module progress data of 'user123'. (auth.uid == 'user456', path = '/users/user123/moduleProgress/module456')
+     * @deny (delete) User with ID 'user456' cannot delete the module progress data of 'user123'. (auth.uid == 'user456', path = '/users/user123/moduleProgress/module456')
+     * @principle Enforces document ownership for all operations on user module progress.
+     */
+    match /users/{userId}/moduleProgress/{moduleId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId; //Enforce immutable userId
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}

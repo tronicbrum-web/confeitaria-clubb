@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user in the Confeitaria Club application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "registrationDate": {
+          "type": "string",
+          "description": "Date and time when the user registered.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "registrationDate"
+      ]
+    },
+    "Module": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Module",
+      "type": "object",
+      "description": "Represents a module within the Confeitaria Club application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the module entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the module."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the module."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "UserModuleProgress": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserModuleProgress",
+      "type": "object",
+      "description": "Represents the progress of a user in a specific module.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user module progress entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User. (Relationship: User 1:N UserModuleProgress)"
+        },
+        "moduleId": {
+          "type": "string",
+          "description": "Reference to the Module. (Relationship: Module 1:N UserModuleProgress)"
+        },
+        "isCompleted": {
+          "type": "boolean",
+          "description": "Indicates whether the module is completed by the user."
+        },
+        "lastAccessDate": {
+          "type": "string",
+          "description": "The last time the user accessed this module.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "moduleId",
+        "isCompleted"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Uses path-based ownership for private user data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user, matching the Firebase Auth UID."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/modules/{moduleId}",
+        "definition": {
+          "entityName": "Module",
+          "schema": {
+            "$ref": "#/backend/entities/Module"
+          },
+          "description": "Stores information about available modules.",
+          "params": [
+            {
+              "name": "moduleId",
+              "description": "The unique ID of the module."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/moduleProgress/{moduleId}",
+        "definition": {
+          "entityName": "UserModuleProgress",
+          "schema": {
+            "$ref": "#/backend/entities/UserModuleProgress"
+          },
+          "description": "Stores the progress of each user in each module. Uses path-based ownership.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique ID of the user, matching the Firebase Auth UID."
+            },
+            {
+              "name": "moduleId",
+              "description": "The unique ID of the module."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to be secure, scalable, and easily debuggable, following the core design principles and strategy mandates. It uses denormalization for authorization independence, structural segregation for homogeneous security posture, and access modeling for standardization. The structure also enforces data clarity and predictability.\n\n*   **Authorization Independence:** The `UserModuleProgress` collection is located under the `/users/{userId}` collection, making use of path-based authorization. This inherently ties the document's access to the authenticated user's ID, avoiding the need for complex `get()` calls in security rules.\n*   **Structural Segregation:** Each collection serves a distinct purpose, ensuring that documents within a collection share the same security requirements. For instance, user profiles are stored separately from module progress, avoiding mixed access needs within the same collection.\n*   **Access Modeling:** Path-based ownership (`/users/{userId}/moduleProgress/{moduleId}`) is used for `UserModuleProgress` which naturally enforces that only the authenticated user can read/write their progress.\n*   **QAPs Support:** The structure supports secure list operations due to the path-based ownership. Rules can easily restrict list access based on the `request.auth.uid` matching the `userId` in the path.\n*   **Invariants:** The structure helps maintain data integrity. Ownership is clear via the path. Timestamps (`lastAccessDate`) are co-located with the data they describe."
+  }
+}
