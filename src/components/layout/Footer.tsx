@@ -18,12 +18,12 @@ const navItems = [
     icon: BookOpen,
   },
   {
-    href: '#',
+    href: '/store',
     label: 'Loja',
     icon: ShoppingBag,
   },
   {
-    href: '#',
+    href: '/offers',
     label: 'Ofertas',
     icon: Gift,
   },
