@@ -33,7 +33,7 @@ export let ebooksData: Ebook[] = [
     id: '3',
     title: 'Donuts Magnífico',
     description: 'Descubra os segredos para fazer donuts perfeitos, fofinhos e deliciosos.',
-    imageUrl: 'https://imgur.com/4ICYISi',
+    imageUrl: 'https://i.imgur.com/4ICYISi.jpg',
     driveUrl: 'https://drive.google.com/file/d/1dfI4ioQJDeOB-oW-3TFg44fcW5dflAQE/view?usp=drivesdk',
     imageId: 'donuts'
   },
@@ -150,6 +150,7 @@ export type Offer = {
   imageId: string;
   link: string;
   imageUrl?: string;
+  courseId?: string;
 };
 
 export let offersData: Offer[] = [
@@ -161,6 +162,7 @@ export let offersData: Offer[] = [
     salePrice: 47.0,
     imageId: 'exclusive-course',
     link: '#',
+    courseId: '2',
   },
   {
     id: '2',
