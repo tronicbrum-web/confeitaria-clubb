@@ -162,7 +162,7 @@ export default function ManageModulesPage() {
       <div className="container py-8 text-center">
         <p>Curso não encontrado.</p>
         <Button asChild variant="link">
-          <Link href="/admin/courses">Voltar aos Cursos</Link>
+          <Link href="/admin">Voltar aos Cursos</Link>
         </Button>
       </div>
     );
@@ -172,7 +172,7 @@ export default function ManageModulesPage() {
     <div className="container py-8 pb-24">
       <div className="mb-8">
         <Button variant="ghost" asChild className="mb-4">
-            <Link href="/admin/courses">
+            <Link href="/admin">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Voltar para Cursos
             </Link>
