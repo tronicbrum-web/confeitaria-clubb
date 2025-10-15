@@ -11,6 +11,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { DownloadUsersCsv } from '@/components/admin/DownloadUsersCsv';
 import { ManageEbooks } from '@/components/admin/ManageEbooks';
 import { ManageCourses } from '@/components/admin/ManageCourses';
+import { ManageStore } from '@/components/admin/ManageStore';
 
 const ADMIN_EMAIL = 'adminpremio@email.com';
 
@@ -79,17 +80,7 @@ export default function AdminPage() {
            <ManageCourses />
         </TabsContent>
         <TabsContent value="store">
-           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <ShoppingBag className="h-5 w-5 text-primary" />
-                Gerenciar Loja
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">Área para adicionar e editar os produtos da loja.</p>
-            </CardContent>
-          </Card>
+           <ManageStore />
         </TabsContent>
         <TabsContent value="offers">
            <Card>
