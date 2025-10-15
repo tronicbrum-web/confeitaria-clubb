@@ -41,7 +41,7 @@ export default function AdminPage() {
 
       <Tabs defaultValue="metrics" className="w-full">
         <ScrollArea className="w-full whitespace-nowrap rounded-lg">
-          <TabsList className="mb-8 w-max">
+          <TabsList className="mb-8 w-max space-x-0">
             <TabsTrigger value="metrics">Métricas</TabsTrigger>
             <TabsTrigger value="ebooks">Livros</TabsTrigger>
             <TabsTrigger value="courses">Cursos</TabsTrigger>
