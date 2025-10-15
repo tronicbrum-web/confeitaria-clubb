@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { notFound, useParams } from 'next/navigation';
-import { Check, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Check, ArrowLeft, ArrowRight, Video } from 'lucide-react';
 import { coursesData, courseContent, type Lesson } from '@/lib/course-data';
 
 import {
@@ -25,6 +25,7 @@ export default function CourseDetailPage() {
   const [course, setCourse] = React.useState<Course | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
   const [selectedLesson, setSelectedLesson] = React.useState<Lesson | null>(null);
+  const [activeModuleId, setActiveModuleId] = React.useState<string | null>(null);
   const [completedLessons, setCompletedLessons] = React.useState<Set<string>>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem(`completedLessons_${id}`);
@@ -39,7 +40,9 @@ export default function CourseDetailPage() {
       setCourse(foundCourse);
       // Define a primeira aula como selecionada ao carregar o curso
       if (courseContent.modules.length > 0 && courseContent.modules[0].lessons.length > 0) {
-        setSelectedLesson(courseContent.modules[0].lessons[0]);
+        const firstLesson = courseContent.modules[0].lessons[0];
+        setSelectedLesson(firstLesson);
+        setActiveModuleId(courseContent.modules[0].id);
       }
     }
     setIsLoading(false);
@@ -59,15 +62,21 @@ export default function CourseDetailPage() {
   const totalLessons = allLessons.length;
   const progress = totalLessons > 0 ? (completedLessons.size / totalLessons) * 100 : 0;
 
-  const handleLessonClick = (lesson: Lesson) => {
+  const handleLessonClick = (lesson: Lesson, moduleId: string) => {
     setSelectedLesson(lesson);
+    setActiveModuleId(moduleId);
   };
   
   const goToNextLesson = () => {
     if (!selectedLesson) return;
     const currentIndex = allLessons.findIndex(l => l.id === selectedLesson.id);
     if (currentIndex < allLessons.length - 1) {
-      setSelectedLesson(allLessons[currentIndex + 1]);
+      const nextLesson = allLessons[currentIndex + 1];
+      const nextModule = courseContent.modules.find(m => m.lessons.some(l => l.id === nextLesson.id));
+      setSelectedLesson(nextLesson);
+      if (nextModule) {
+        setActiveModuleId(nextModule.id);
+      }
     }
   };
 
@@ -75,7 +84,12 @@ export default function CourseDetailPage() {
     if (!selectedLesson) return;
     const currentIndex = allLessons.findIndex(l => l.id === selectedLesson.id);
     if (currentIndex > 0) {
-      setSelectedLesson(allLessons[currentIndex - 1]);
+       const prevLesson = allLessons[currentIndex - 1];
+       const prevModule = courseContent.modules.find(m => m.lessons.some(l => l.id === prevLesson.id));
+       setSelectedLesson(prevLesson);
+       if (prevModule) {
+        setActiveModuleId(prevModule.id);
+       }
     }
   };
   
@@ -126,7 +140,10 @@ export default function CourseDetailPage() {
           <div className="p-2">
             {courseContent.modules.map((module) => (
               <Collapsible key={module.id} defaultOpen className="mb-2">
-                <CollapsibleTrigger className="w-full text-left p-2 font-semibold text-sm hover:bg-muted rounded-md">
+                <CollapsibleTrigger className={cn(
+                    "w-full text-left p-2 font-semibold text-sm hover:bg-muted rounded-md",
+                    activeModuleId === module.id && "bg-primary/10 text-primary"
+                )}>
                   {module.title}
                 </CollapsibleTrigger>
                 <CollapsibleContent>
@@ -137,10 +154,10 @@ export default function CourseDetailPage() {
                       return (
                       <li key={lesson.id}>
                         <button 
-                            onClick={() => handleLessonClick(lesson)}
+                            onClick={() => handleLessonClick(lesson, module.id)}
                             className={cn(
                                 "w-full text-left p-2 text-sm flex items-center justify-between rounded-md transition-colors",
-                                isSelected ? 'bg-primary/10 text-primary font-medium' : 'hover:bg-muted',
+                                isSelected ? 'bg-primary/20 text-primary font-medium' : 'hover:bg-muted',
                                 isCompleted && !isSelected ? 'text-muted-foreground' : 'text-foreground'
                             )}
                         >
