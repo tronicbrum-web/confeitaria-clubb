@@ -1,0 +1,121 @@
+// --- MOCK DATA ---
+// This file acts as a temporary, shared database for course content.
+
+// Ebooks
+export type Ebook = {
+  id: string;
+  title: string;
+  description: string;
+  imageUrl: string;
+  driveUrl: string;
+  imageId: string;
+};
+
+export const ebooksData: Ebook[] = [
+  {
+    id: '1',
+    title: 'E-book de Geladinho Gourmet',
+    description: 'Aprenda a fazer geladinhos gourmet incríveis e lucrativos com receitas exclusivas.',
+    imageUrl: 'https://i.imgur.com/yadEvkt.jpg',
+    driveUrl: 'https://drive.google.com/file/d/1T7g008lZoyVz_tfpkLjNzoyScFPen4js/view?usp=drivesdk',
+    imageId: 'geladinho-gourmet'
+  },
+];
+
+
+// Courses
+export type Lesson = { id: string; title: string; videoId: string; duration: string; };
+export type Module = { id: string; title: string; lessons: Lesson[] };
+export type CourseDetails = {
+  courseId: string;
+  welcomeVideoId: string;
+  modules: Module[];
+};
+
+export type Course = {
+  id: string;
+  title: string;
+  description: string;
+  imageId: string;
+  imageUrl?: string; // Make imageUrl optional as it can come from placeholder
+  link: string;
+};
+
+
+export const coursesData: Course[] = [
+  {
+    id: '1',
+    title: 'Confeitaria Fina para Iniciantes',
+    description: 'Aprenda as bases da confeitaria fina, desde massas e cremes até a finalização.',
+    imageId: 'fine-pastry',
+    link: '/courses/1'
+  },
+];
+
+export const courseContent: CourseDetails = {
+  courseId: '1',
+  welcomeVideoId: 'L-2kIay9yYk',
+  modules: [
+    {
+      id: 'm1',
+      title: 'Módulo 1: Massas Básicas',
+      lessons: [
+        { id: 'l1-1', title: 'Pão de Ló: O Clássico', videoId: '_8h4M0-P0c0', duration: '12:30' },
+        { id: 'l1-2', title: 'Genoise: A Base Europeia', videoId: 'sWqZ0g_lqI4', duration: '15:45' },
+        { id: 'l1-3', title: 'Massa Amanteigada: Estrutura e Sabor', videoId: 't-493n2O2o8', duration: '18:20' },
+      ],
+    },
+    {
+      id: 'm2',
+      title: 'Módulo 2: Cremes e Recheios',
+      lessons: [
+        { id: 'l2-1', title: 'Creme de Confeiteiro (Patissière)', videoId: 'uD-a3h6N88w', duration: '10:10' },
+        { id: 'l2-2', title: 'Ganaches: Versatilidade do Chocolate', videoId: 'Z_S8uVv2L9I', duration: '14:55' },
+        { id: 'l2-3', title: 'Mousses Leves e Aveludadas', videoId: '_8h4M0-P0c0', duration: '13:40' },
+      ],
+    },
+    {
+      id: 'm3',
+      title: 'Módulo 3: Montagem e Estrutura',
+       lessons: [
+        { id: 'l3-1', title: 'Nivelamento e Prensagem', videoId: 'sWqZ0g_lqI4', duration: '09:30' },
+        { id: 'l3-2', title: 'Estrutura para Bolos de Andar', videoId: 't-493n2O2o8', duration: '17:05' },
+      ],
+    },
+  ],
+};
+
+
+// Store Products
+export type Product = {
+  id: string;
+  title: string;
+  description: string;
+  imageId: string;
+  link: string;
+  imageUrl?: string;
+};
+
+export const productsData: Product[] = [
+  {
+    id: '1',
+    title: 'Batedeira Planetária SuperChef',
+    description: 'A batedeira ideal para massas pesadas e delicadas. Potência e design no seu balcão.',
+    imageId: 'planetary-mixer',
+    link: '#',
+  },
+  {
+    id: '2',
+    title: 'Kit Confeiteiro Essencial',
+    description: 'Tudo que você precisa para começar: espátulas, bicos, sacos de confeitar e mais.',
+    imageId: 'baking-kit',
+    link: '#',
+  },
+  {
+    id: '3',
+    title: 'Formas de Silicone Premium',
+    description: 'Crie sobremesas com formatos perfeitos. Flexíveis, antiaderentes e fáceis de limpar.',
+    imageId: 'silicone-molds',
+    link: '#',
+  },
+];

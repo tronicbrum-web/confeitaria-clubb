@@ -9,40 +9,10 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { productsData } from '@/lib/data';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-
-type Product = {
-  id: string;
-  title: string;
-  description: string;
-  imageId: string;
-  link: string;
-};
-
-const products: Product[] = [
-  {
-    id: '1',
-    title: 'Batedeira Planetária SuperChef',
-    description: 'A batedeira ideal para massas pesadas e delicadas. Potência e design no seu balcão.',
-    imageId: 'planetary-mixer',
-    link: '#',
-  },
-  {
-    id: '2',
-    title: 'Kit Confeiteiro Essencial',
-    description: 'Tudo que você precisa para começar: espátulas, bicos, sacos de confeitar e mais.',
-    imageId: 'baking-kit',
-    link: '#',
-  },
-  {
-    id: '3',
-    title: 'Formas de Silicone Premium',
-    description: 'Crie sobremesas com formatos perfeitos. Flexíveis, antiaderentes e fáceis de limpar.',
-    imageId: 'silicone-molds',
-    link: '#',
-  },
-];
+import Link from 'next/link';
 
 export default function StorePage() {
   return (
@@ -57,12 +27,12 @@ export default function StorePage() {
       <Carousel
         opts={{
           align: 'start',
-          loop: true,
+          loop: productsData.length > 2,
         }}
         className="w-full"
       >
         <CarouselContent>
-          {products.map((product) => {
+          {productsData.map((product) => {
             const image = placeholderImages.find(img => img.id === product.imageId);
             return (
               <CarouselItem key={product.id} className="md:basis-1/2 lg:basis-1/3">
@@ -71,7 +41,7 @@ export default function StorePage() {
                     <CardContent className="flex flex-col items-center justify-center p-0">
                       <div className="relative aspect-video w-full">
                         <Image
-                          src={image?.imageUrl || ''}
+                          src={product.imageUrl || image?.imageUrl || ''}
                           alt={product.title}
                           fill
                           className="object-cover"
@@ -81,7 +51,11 @@ export default function StorePage() {
                       <div className='p-6 w-full'>
                           <h3 className="text-lg font-semibold">{product.title}</h3>
                           <p className="text-sm text-muted-foreground mt-2 mb-6 h-10">{product.description}</p>
-                          <Button className='w-full'>Ver produto</Button>
+                          <Button asChild className='w-full'>
+                            <Link href={product.link} target='_blank'>
+                              Ver produto
+                            </Link>
+                          </Button>
                       </div>
                     </CardContent>
                   </Card>

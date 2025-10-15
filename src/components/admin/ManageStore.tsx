@@ -7,35 +7,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PlusCircle, Edit, Trash, ShoppingBag } from 'lucide-react';
 import Image from 'next/image';
-
-type Product = {
-  id: string;
-  title: string;
-  description: string;
-  imageUrl: string;
-  link: string;
-};
-
-// Mock data, to be replaced with Firestore data
-const initialProducts: Product[] = [
-  {
-    id: '1',
-    title: 'Batedeira Planetária SuperChef',
-    description: 'A batedeira ideal para massas pesadas e delicadas. Potência e design no seu balcão.',
-    imageUrl: 'https://picsum.photos/seed/mixer/300/200',
-    link: '#',
-  },
-   {
-    id: '2',
-    title: 'Kit Confeiteiro Essencial',
-    description: 'Tudo que você precisa para começar: espátulas, bicos, sacos de confeitar e mais.',
-    imageUrl: 'https://picsum.photos/seed/bakingkit/300/200',
-    link: '#',
-  },
-];
+import { productsData, type Product } from '@/lib/data';
 
 export function ManageStore() {
-  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [products, setProducts] = useState<Product[]>(productsData);
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [formData, setFormData] = useState({
@@ -54,7 +29,7 @@ export function ManageStore() {
     setEditingProduct(product);
     setFormData(
       product
-        ? { title: product.title, description: product.description, imageUrl: product.imageUrl, link: product.link }
+        ? { title: product.title, description: product.description, imageUrl: product.imageUrl || '', link: product.link }
         : { title: '', description: '', imageUrl: '', link: '' }
     );
     setIsFormVisible(true);
@@ -66,19 +41,33 @@ export function ManageStore() {
   };
 
   const handleSave = () => {
-    // In a real app, this would save to Firestore
     if (editingProduct) {
-      setProducts(products.map((p) => (p.id === editingProduct.id ? { ...p, ...formData } : p)));
+      const updatedProducts = products.map((p) =>
+        p.id === editingProduct.id ? { ...editingProduct, ...formData, imageId: editingProduct.imageId } : p
+      );
+      setProducts(updatedProducts);
+      productsData.length = 0;
+      Array.prototype.push.apply(productsData, updatedProducts);
     } else {
-      const newProduct: Product = { id: Date.now().toString(), ...formData };
-      setProducts([...products, newProduct]);
+      const newProduct: Product = {
+        id: Date.now().toString(),
+        imageId: 'placeholder',
+        ...formData,
+      };
+      const updatedProducts = [...products, newProduct]
+      setProducts(updatedProducts);
+      productsData.push(newProduct);
     }
     hideForm();
   };
 
   const handleDelete = (id: string) => {
-    // In a real app, this would delete from Firestore
-    setProducts(products.filter((p) => p.id !== id));
+    const updatedProducts = products.filter((p) => p.id !== id);
+    setProducts(updatedProducts);
+    const indexToDelete = productsData.findIndex(p => p.id === id);
+    if (indexToDelete !== -1) {
+        productsData.splice(indexToDelete, 1);
+    }
   };
 
   return (
@@ -140,7 +129,7 @@ export function ManageStore() {
                 <Card key={product.id} className="flex flex-col sm:flex-row items-start gap-4 p-4">
                   <div className="relative w-full sm:w-32 h-32 flex-shrink-0">
                     <Image
-                      src={product.imageUrl}
+                      src={product.imageUrl || 'https://picsum.photos/seed/placeholder/300/200'}
                       alt={product.title}
                       fill
                       className="rounded-md object-cover"

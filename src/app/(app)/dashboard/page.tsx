@@ -2,33 +2,18 @@
 
 import { ContentCard } from '@/components/dashboard/ContentCard';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { ebooksData } from '@/lib/data';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Users, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
-export type Content = {
-  id: string;
-  title: string;
-  description: string;
-  link: string;
-  imageId: string;
-};
-
-const content: Content[] = [
-  { 
-    id: '1', 
-    title: 'E-book de Geladinho Gourmet', 
-    description: 'Aprenda a fazer geladinhos gourmet incríveis e lucrativos com receitas exclusivas.',
-    link: 'https://drive.google.com/file/d/1T7g008lZoyVz_tfpkLjNzoyScFPen4js/view?usp=drivesdk',
-    imageId: 'geladinho-gourmet'
-  },
-];
-
-
 export default function DashboardPage() {
   return (
     <div className="container py-8 pb-24">
+      <h1 className="text-3xl font-bold tracking-tight text-foreground">
+        Área de Membros
+      </h1>
       <p className="mt-2 text-lg text-muted-foreground">Explore nossos livros de receitas.</p>
 
       <Alert className="mt-8 flex flex-col sm:flex-row items-center justify-between bg-card/70 backdrop-blur-sm border-primary/20">
@@ -50,16 +35,16 @@ export default function DashboardPage() {
       </Alert>
 
       <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {content.map((item) => {
+        {ebooksData.map((item) => {
           const image = placeholderImages.find(img => img.id === item.imageId);
           return (
             <ContentCard 
               key={item.id}
               title={item.title}
               description={item.description}
-              imageUrl={image?.imageUrl || ''}
+              imageUrl={item.imageUrl || ''}
               imageHint={image?.imageHint || ''}
-              link={item.link}
+              link={item.driveUrl}
             />
           )
         })}

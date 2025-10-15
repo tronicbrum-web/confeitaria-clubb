@@ -8,26 +8,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PlusCircle, Edit, Trash, GraduationCap, Settings } from 'lucide-react';
 import Image from 'next/image';
-
-type Course = {
-  id: string;
-  title: string;
-  description: string;
-  imageUrl: string;
-};
-
-// Mock data, to be replaced with Firestore data
-const initialCourses: Course[] = [
-  {
-    id: '1',
-    title: 'Confeitaria Fina para Iniciantes',
-    description: 'Aprenda as bases da confeitaria fina, desde massas e cremes até a finalização.',
-    imageUrl: 'https://picsum.photos/seed/finepastry/300/200',
-  },
-];
+import { coursesData, type Course } from '@/lib/data';
 
 export function ManageCourses() {
-  const [courses, setCourses] = useState<Course[]>(initialCourses);
+  const [courses, setCourses] = useState<Course[]>(coursesData);
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [editingCourse, setEditingCourse] = useState<Course | null>(null);
   const [formData, setFormData] = useState({
@@ -47,7 +31,7 @@ export function ManageCourses() {
     setEditingCourse(course);
     setFormData(
       course
-        ? { title: course.title, description: course.description, imageUrl: course.imageUrl }
+        ? { title: course.title, description: course.description, imageUrl: course.imageUrl || 'https://picsum.photos/seed/placeholder/300/200' }
         : { title: '', description: '', imageUrl: '' }
     );
     setIsFormVisible(true);
@@ -61,17 +45,34 @@ export function ManageCourses() {
   const handleSave = () => {
     // In a real app, this would save to Firestore
     if (editingCourse) {
-      setCourses(courses.map((c) => (c.id === editingCourse.id ? { ...c, ...formData } : c)));
+      const updatedCourses = courses.map((c) =>
+        c.id === editingCourse.id ? { ...editingCourse, ...formData, imageId: editingCourse.imageId } : c
+      );
+      setCourses(updatedCourses);
+      coursesData.length = 0;
+      Array.prototype.push.apply(coursesData, updatedCourses);
+
     } else {
-      const newCourse: Course = { id: Date.now().toString(), ...formData };
-      setCourses([...courses, newCourse]);
+      const newCourse: Course = { 
+        id: Date.now().toString(), 
+        ...formData, 
+        imageId: 'placeholder',
+        link: `/courses/${Date.now().toString()}`
+      };
+      const updatedCourses = [...courses, newCourse];
+      setCourses(updatedCourses);
+      coursesData.push(newCourse);
     }
     hideForm();
   };
 
   const handleDelete = (id: string) => {
-    // In a real app, this would delete from Firestore
-    setCourses(courses.filter((c) => c.id !== id));
+    const updatedCourses = courses.filter((c) => c.id !== id);
+    setCourses(updatedCourses);
+    const indexToDelete = coursesData.findIndex(c => c.id === id);
+    if (indexToDelete !== -1) {
+        coursesData.splice(indexToDelete, 1);
+    }
   };
   
   const handleManageModules = (courseId: string) => {
@@ -133,7 +134,7 @@ export function ManageCourses() {
                 <Card key={course.id} className="flex flex-col sm:flex-row items-start gap-4 p-4">
                   <div className="relative w-full sm:w-32 h-32 flex-shrink-0">
                     <Image
-                      src={course.imageUrl}
+                      src={course.imageUrl || 'https://picsum.photos/seed/placeholder/300/200'}
                       alt={course.title}
                       fill
                       className="rounded-md object-cover"

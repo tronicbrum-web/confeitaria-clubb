@@ -2,24 +2,7 @@
 
 import { ContentCard } from '@/components/dashboard/ContentCard';
 import { placeholderImages } from '@/lib/placeholder-images';
-
-export type Course = {
-  id: string;
-  title: string;
-  description: string;
-  link: string;
-  imageId: string;
-};
-
-const courses: Course[] = [
-  {
-    id: '1',
-    title: 'Confeitaria Fina para Iniciantes',
-    description: 'Aprenda as bases da confeitaria fina, desde massas e cremes até a finalização.',
-    link: '/courses/1',
-    imageId: 'fine-pastry'
-  },
-];
+import { coursesData, type Course } from '@/lib/data';
 
 export default function CoursesPage() {
   return (
@@ -30,14 +13,14 @@ export default function CoursesPage() {
       <p className="mt-2 text-lg text-muted-foreground">Aprimore suas habilidades e encante seus clientes.</p>
 
       <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {courses.map((item) => {
+        {coursesData.map((item) => {
           const image = placeholderImages.find(img => img.id === item.imageId);
           return (
             <ContentCard
               key={item.id}
               title={item.title}
               description={item.description}
-              imageUrl={image?.imageUrl || ''}
+              imageUrl={item.imageUrl || image?.imageUrl || ''}
               imageHint={image?.imageHint || ''}
               link={item.link}
             />

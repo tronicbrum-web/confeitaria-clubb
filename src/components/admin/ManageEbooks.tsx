@@ -7,28 +7,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { PlusCircle, Edit, Trash, BookOpen } from 'lucide-react';
 import Image from 'next/image';
-
-type Ebook = {
-  id: string;
-  title: string;
-  description: string;
-  imageUrl: string;
-  driveUrl: string;
-};
-
-// Mock data, to be replaced with Firestore data
-const initialEbooks: Ebook[] = [
-  {
-    id: '1',
-    title: 'E-book de Geladinho Gourmet',
-    description: 'Aprenda a fazer geladinhos gourmet incríveis e lucrativos com receitas exclusivas.',
-    imageUrl: 'https://i.imgur.com/yadEvkt.jpg',
-    driveUrl: 'https://drive.google.com/file/d/1T7g008lZoyVz_tfpkLjNzoyScFPen4js/view?usp=drivesdk',
-  },
-];
+import { ebooksData, type Ebook } from '@/lib/data';
 
 export function ManageEbooks() {
-  const [ebooks, setEbooks] = useState<Ebook[]>(initialEbooks);
+  const [ebooks, setEbooks] = useState<Ebook[]>(ebooksData);
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [editingEbook, setEditingEbook] = useState<Ebook | null>(null);
   const [formData, setFormData] = useState({
@@ -59,19 +41,33 @@ export function ManageEbooks() {
   };
 
   const handleSave = () => {
-    // In a real app, this would save to Firestore
     if (editingEbook) {
-      setEbooks(ebooks.map((e) => (e.id === editingEbook.id ? { ...e, ...formData } : e)));
+      const updatedEbooks = ebooks.map((e) =>
+        e.id === editingEbook.id ? { ...editingEbook, ...formData, imageId: editingEbook.imageId } : e
+      );
+      setEbooks(updatedEbooks);
+      ebooksData.length = 0; 
+      Array.prototype.push.apply(ebooksData, updatedEbooks);
     } else {
-      const newEbook: Ebook = { id: Date.now().toString(), ...formData };
-      setEbooks([...ebooks, newEbook]);
+      const newEbook: Ebook = {
+        id: Date.now().toString(),
+        imageId: 'placeholder',
+        ...formData
+      };
+      const updatedEbooks = [...ebooks, newEbook];
+      setEbooks(updatedEbooks);
+      ebooksData.push(newEbook);
     }
     hideForm();
   };
 
   const handleDelete = (id: string) => {
-    // In a real app, this would delete from Firestore
-    setEbooks(ebooks.filter((e) => e.id !== id));
+    const updatedEbooks = ebooks.filter((e) => e.id !== id);
+    setEbooks(updatedEbooks);
+    const indexToDelete = ebooksData.findIndex(e => e.id === id);
+    if (indexToDelete !== -1) {
+        ebooksData.splice(indexToDelete, 1);
+    }
   };
 
   return (
