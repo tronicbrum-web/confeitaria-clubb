@@ -46,7 +46,7 @@ export const courseContent: CourseDetails = {
       title: 'Módulo 3: Montagem e Estrutura',
        lessons: [
         { id: 'l3-1', title: 'Nivelamento e Prensagem', videoId: 'sWqZ0g_lqI4', duration: '09:30' },
-        { id 'l3-2', title: 'Estrutura para Bolos de Andar', videoId: 't-493n2O2o8', duration: '17:05' },
+        { id: 'l3-2', title: 'Estrutura para Bolos de Andar', videoId: 't-493n2O2o8', duration: '17:05' },
       ],
     },
   ],
