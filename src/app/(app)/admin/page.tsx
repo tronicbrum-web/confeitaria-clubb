@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser } from '@/firebase';
 import { FullScreenLoader } from '@/components/shared/FullScreenLoader';
@@ -41,7 +41,7 @@ export default function AdminPage() {
 
       <Tabs defaultValue="metrics" className="w-full">
         <ScrollArea className="w-full whitespace-nowrap rounded-lg">
-          <TabsList className="mb-8 w-max space-x-0">
+          <TabsList className="mb-8">
             <TabsTrigger value="metrics">Métricas</TabsTrigger>
             <TabsTrigger value="ebooks">Livros</TabsTrigger>
             <TabsTrigger value="courses">Cursos</TabsTrigger>
