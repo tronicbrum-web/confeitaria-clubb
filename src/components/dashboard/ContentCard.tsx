@@ -24,7 +24,7 @@ export function ContentCard({ title, description, imageUrl, imageHint, link }: C
               src={imageUrl} 
               alt={description} 
               fill 
-              className="object-cover"
+              className="object-contain"
               data-ai-hint={imageHint}
             />
           ) : (
