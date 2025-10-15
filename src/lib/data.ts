@@ -51,7 +51,7 @@ export let ebooksData: Ebook[] = [
 
 // Courses
 export type Lesson = { id: string; title: string; videoId: string; duration: string; };
-export type Module = { id: string; title: string; lessons: Lesson[] };
+export type Module = { id:string; title: string; lessons: Lesson[] };
 export type CourseDetails = {
   courseId: string;
   welcomeVideoId: string;
@@ -72,9 +72,10 @@ export type Course = {
 export let coursesData: Course[] = [
   {
     id: '1',
-    title: 'Confeitaria Fina para Iniciantes',
-    description: 'Aprenda as bases da confeitaria fina, desde massas e cremes até a finalização.',
-    imageId: 'fine-pastry',
+    title: 'Curso de Geladinho Gourmet',
+    description: 'Aprenda as técnicas para fazer geladinhos cremosos, saborosos e lucrativos.',
+    imageId: 'geladinho-gourmet',
+    imageUrl: 'https://i.imgur.com/yadEvkt.jpg',
     link: '/courses/1'
   },
 ];
@@ -82,32 +83,42 @@ export let coursesData: Course[] = [
 // Use 'let' to make the array mutable across modules
 export let courseContent: CourseDetails = {
   courseId: '1',
-  welcomeVideoId: 'L-2kIay9yYk',
+  welcomeVideoId: 'L-2kIay9yYk', // Placeholder video
   modules: [
     {
       id: 'm1',
-      title: 'Módulo 1: Massas Básicas',
+      title: 'Módulo 1: Bases e Caldas',
       lessons: [
-        { id: 'l1-1', title: 'Pão de Ló: O Clássico', videoId: '_8h4M0-P0c0', duration: '12:30' },
-        { id: 'l1-2', title: 'Genoise: A Base Europeia', videoId: 'sWqZ0g_lqI4', duration: '15:45' },
-        { id: 'l1-3', title: 'Massa Amanteigada: Estrutura e Sabor', videoId: 't-493n2O2o8', duration: '18:20' },
+        { id: 'l1-1', title: 'Introdução aos Ingredientes', videoId: '_8h4M0-P0c0', duration: '10:15' },
+        { id: 'l1-2', title: 'Calda Base (Receita Universal)', videoId: 'sWqZ0g_lqI4', duration: '14:30' },
+        { id: 'l1-3', title: 'Técnicas de Balanceamento', videoId: 't-493n2O2o8', duration: '11:50' },
       ],
     },
     {
       id: 'm2',
-      title: 'Módulo 2: Cremes e Recheios',
+      title: 'Módulo 2: Receitas de Frutas',
       lessons: [
-        { id: 'l2-1', title: 'Creme de Confeiteiro (Patissière)', videoId: 'uD-a3h6N88w', duration: '10:10' },
-        { id: 'l2-2', title: 'Ganaches: Versatilidade do Chocolate', videoId: 'Z_S8uVv2L9I', duration: '14:55' },
-        { id: 'l2-3', title: 'Mousses Leves e Aveludadas', videoId: '_8h4M0-P0c0', duration: '13:40' },
+        { id: 'l2-1', title: 'Geladinho de Morango Cremoso', videoId: 'uD-a3h6N88w', duration: '08:45' },
+        { id: 'l2-2', title: 'Geladinho de Maracujá com Semente', videoId: 'Z_S8uVv2L9I', duration: '11:20' },
+        { id: 'l2-3', title: 'Geladinho Detox (Abacaxi e Hortelã)', videoId: '_8h4M0-P0c0', duration: '09:55' },
       ],
     },
     {
       id: 'm3',
-      title: 'Módulo 3: Montagem e Estrutura',
-       lessons: [
-        { id: 'l3-1', title: 'Nivelamento e Prensagem', videoId: 'sWqZ0g_lqI4', duration: '09:30' },
-        { id: 'l3-2', title: 'Estrutura para Bolos de Andar', videoId: 't-493n2O2o8', duration: '17:05' },
+      title: 'Módulo 3: Receitas Cremosas e Especiais',
+      lessons: [
+        { id: 'l3-1', title: 'Ninho com Nutella', videoId: 'sWqZ0g_lqI4', duration: '15:00' },
+        { id: 'l3-2', title: 'Oreo (Sensação do Momento)', videoId: 't-493n2O2o8', duration: '12:10' },
+        { id: 'l3-3', title: 'Romeu e Julieta', videoId: 'uD-a3h6N88w', duration: '10:30' },
+      ],
+    },
+     {
+      id: 'm4',
+      title: 'Módulo 4: Embalagem e Vendas',
+      lessons: [
+        { id: 'l4-1', title: 'Como Embalar Corretamente', videoId: 'Z_S8uVv2L9I', duration: '07:25' },
+        { id: 'l4-2', title: 'Precificação e Margem de Lucro', videoId: '_8h4M0-P0c0', duration: '16:40' },
+        { id: 'l4-3', title: 'Dicas de Divulgação e Vendas', videoId: 'sWqZ0g_lqI4', duration: '13:00' },
       ],
     },
   ],
