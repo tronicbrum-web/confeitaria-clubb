@@ -21,6 +21,14 @@ export let ebooksData: Ebook[] = [
     driveUrl: 'https://drive.google.com/file/d/1T7g008lZoyVz_tfpkLjNzoyScFPen4js/view?usp=drivesdk',
     imageId: 'geladinho-gourmet'
   },
+  {
+    id: '2',
+    title: 'Receitas de Sorvete',
+    description: 'Deliciosas e refrescantes receitas de sorvete para todos os gostos.',
+    imageUrl: 'https://i.imgur.com/MY0xW6K.jpg',
+    driveUrl: 'https://drive.google.com/file/d/1gA67ftoxOpWDrnSDTiOD3hFMLMA22glD/view?usp=drivesdk',
+    imageId: 'ice-cream-recipes'
+  },
 ];
 
 

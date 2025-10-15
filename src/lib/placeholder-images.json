@@ -83,6 +83,12 @@
       "description": "Colorful and delicious gourmet ice pops.",
       "imageUrl": "https://i.imgur.com/yadEvkt.jpg",
       "imageHint": "gourmet icepops"
+    },
+    {
+      "id": "ice-cream-recipes",
+      "description": "Scoops of delicious ice cream.",
+      "imageUrl": "https://i.imgur.com/MY0xW6K.jpg",
+      "imageHint": "ice cream"
     }
   ]
 }
