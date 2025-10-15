@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -76,17 +76,24 @@ export function ManageEbooks() {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle className="flex items-center gap-2">
-          <BookOpen className="h-5 w-5 text-primary" />
-          Gerenciar Livros (E-books)
-        </CardTitle>
-        {!isFormVisible && (
-          <Button onClick={() => showForm()}>
-            <PlusCircle className="mr-2 h-4 w-4" />
-            Adicionar E-book
-          </Button>
-        )}
+      <CardHeader>
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
+            <div>
+                 <CardTitle className="flex items-center gap-2 mb-1">
+                    <BookOpen className="h-5 w-5 text-primary" />
+                    Gerenciar Livros (E-books)
+                </CardTitle>
+                <CardDescription>
+                    Adicione, edite ou remova os e-books da plataforma.
+                </CardDescription>
+            </div>
+            {!isFormVisible && (
+            <Button onClick={() => showForm()} className="w-full sm:w-auto">
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Adicionar E-book
+            </Button>
+            )}
+        </div>
       </CardHeader>
       <CardContent>
         {isFormVisible ? (
