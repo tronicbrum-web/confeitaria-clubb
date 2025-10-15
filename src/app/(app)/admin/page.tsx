@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Users, BookOpen, GraduationCap, ShoppingBag, Gift } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { DownloadUsersCsv } from '@/components/admin/DownloadUsersCsv';
 
 const ADMIN_EMAIL = 'adminpremio@email.com';
 
@@ -66,7 +67,7 @@ export default function AdminPage() {
                 </p>
               </CardContent>
             </Card>
-            {/* Outros cards de métricas podem ser adicionados aqui */}
+            <DownloadUsersCsv />
           </div>
         </TabsContent>
         <TabsContent value="ebooks">
