@@ -54,7 +54,7 @@ export default function ManageModulesPage() {
   // State for the modal
   const [isModalOpen, setIsModalOpen] = React.useState(false);
   const [modalType, setModalType] = React.useState<'module' | 'lesson' | null>(null);
-  const [editingItem, setEditingItem] = React.useState<Module | Lesson | null>(null);
+  const [editingItem, setEditingItem]_useState<Module | Lesson | null>(null);
   const [parentModuleId, setParentModuleId] = React.useState<string | null>(null);
   const [formData, setFormData] = React.useState({ title: '', videoId: '', duration: '' });
 
@@ -171,9 +171,11 @@ export default function ManageModulesPage() {
   return (
     <div className="container py-8 pb-24">
       <div className="mb-8">
-        <Button variant="ghost" onClick={() => router.back()} className="mb-4">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Voltar para Cursos
+        <Button variant="ghost" asChild className="mb-4">
+            <Link href="/admin">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Voltar para Cursos
+            </Link>
         </Button>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">
           Gerenciar Conteúdo do Curso
