@@ -37,6 +37,14 @@ export let ebooksData: Ebook[] = [
     driveUrl: 'https://drive.google.com/file/d/1dfI4ioQJDeOB-oW-3TFg44fcW5dflAQE/view?usp=drivesdk',
     imageId: 'donuts'
   },
+  {
+    id: '4',
+    title: 'Trufas Lucrativas',
+    description: 'Aprenda a fazer trufas deliciosas e aumente sua renda com receitas fáceis.',
+    imageUrl: 'https://i.imgur.com/g0oydSw.jpg',
+    driveUrl: 'https://drive.google.com/file/d/1fIfJlKrIJEyDhDkERi0xa6blswguqnzV/view?usp=drivesdk',
+    imageId: 'chocolate-truffles'
+  },
 ];
 
 
