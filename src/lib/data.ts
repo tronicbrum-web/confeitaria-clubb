@@ -29,6 +29,14 @@ export let ebooksData: Ebook[] = [
     driveUrl: 'https://drive.google.com/file/d/1gA67ftoxOpWDrnSDTiOD3hFMLMA22glD/view?usp=drivesdk',
     imageId: 'ice-cream-recipes'
   },
+  {
+    id: '3',
+    title: 'Donuts Magnífico',
+    description: 'Descubra os segredos para fazer donuts perfeitos, fofinhos e deliciosos.',
+    imageUrl: 'https://imgur.com/4ICYISi',
+    driveUrl: 'https://drive.google.com/file/d/1dfI4ioQJDeOB-oW-3TFg44fcW5dflAQE/view?usp=drivesdk',
+    imageId: 'donuts'
+  },
 ];
 
 
