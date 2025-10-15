@@ -212,7 +212,22 @@ export default function CourseDetailPage() {
                     </Button>
               </div>
                <div className="mt-6 prose prose-stone dark:prose-invert max-w-none text-muted-foreground">
-                <p>Este é o conteúdo da aula. Aqui você pode adicionar textos, links e materiais de apoio para complementar o vídeo.</p>
+                <p className="font-semibold">Seja bem-vindo(a) ao incrível universo do Geladinhos Gourmet Lucrativos! Estamos empolgados em tê-lo(a) a bordo, pronto(a) para explorar e aprimorar suas habilidades culinárias de maneira deliciosa e lucrativa.</p>
+                <h3 className="text-foreground">Descubra seu Potencial Empreendedor: Geladinhos que Encantam e Lucram!</h3>
+                <p>Este curso foi cuidadosamente elaborado para transformar sua paixão por geladinhos em uma jornada de sucesso. Seja você um entusiasta da culinária ou um empreendedor em busca de uma nova oportunidade, o Geladinho Gourmet é uma escolha incrível.</p>
+                <h3 className="text-foreground">Possibilidades Ilimitadas para Renda Extra ou Principal</h3>
+                <p>Você já imaginou transformar sua paixão por fazer geladinhos em uma fonte de renda extra ou mesmo torná-la sua atividade principal? Com as habilidades que você desenvolverá ao longo deste curso, as possibilidades são verdadeiramente ilimitadas.</p>
+                <h3 className="text-foreground">O Que Você Encontrará no Curso:</h3>
+                <ul>
+                  <li><strong>Receitas Exclusivas:</strong> Desde os clássicos até versões especiais como alcoólicas, diet, low carb e sem lactose, você aprenderá receitas que encantarão todos os gostos.</li>
+                  <li><strong>Técnicas Avançadas:</strong> Dominar as técnicas certas é crucial no mundo dos geladinhos gourmet. Vamos guiá-lo(a) por cada passo, garantindo que seus produtos se destaquem.</li>
+                  <li><strong>Dicas de Negócio:</strong> Descubra estratégias para iniciar seu próprio negócio de geladinhos, desde a produção até a comercialização. Transforme sua paixão em lucro!</li>
+                </ul>
+                <h3 className="text-foreground">Seu Sucesso Começa Agora!</h3>
+                <p>Estamos animados para acompanhar sua jornada e ver o crescimento do seu negócio. Lembre-se, cada geladinho é uma oportunidade de encantar seus clientes e impulsionar sua renda.</p>
+                <p>Vamos começar essa jornada de sabor, empreendedorismo e sucesso juntos!</p>
+                <p><strong>Seja bem-vindo(a) ao Curso de Geladinho Gourmet Lucrativos.</strong></p>
+                <p><em>Atenciosamente,<br/>Equipe Geladinhos Gourmet.</em></p>
               </div>
               <div className="mt-8 pt-6 border-t flex justify-between items-center">
                  <Button variant="outline" onClick={goToPreviousLesson} disabled={!previousLesson}>
