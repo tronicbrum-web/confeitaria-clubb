@@ -60,7 +60,7 @@ export default function AdminPage() {
                 <Users className="h-5 w-5 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <div className="text-3xl font-bold">1.234</div>
+                <div className="text-3xl font-bold">0</div>
                 <p className="text-xs text-muted-foreground">
                   Total de usuários na plataforma.
                 </p>
