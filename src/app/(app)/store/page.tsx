@@ -18,10 +18,10 @@ export default function StorePage() {
   return (
     <div className="container py-8 pb-24">
       <h1 className="text-3xl font-bold tracking-tight text-foreground mb-2">
-        Nossa Loja
+        Achadinhos
       </h1>
       <p className="text-lg text-muted-foreground mb-10">
-        Equipamentos e utensílios selecionados para você.
+        Produtos e utensílios incríveis selecionados para você.
       </p>
 
       <Carousel
