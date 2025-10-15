@@ -226,6 +226,7 @@ export default function CourseDetailPage() {
                       </Button>
                    )}
               </div>
+              {isWelcome && (
                <div className="mt-6 prose prose-stone dark:prose-invert max-w-none text-muted-foreground">
                 <p className="font-semibold">Seja bem-vindo(a) ao incrível universo do Geladinhos Gourmet Lucrativos! Estamos empolgados em tê-lo(a) a bordo, pronto(a) para explorar e aprimorar suas habilidades culinárias de maneira deliciosa e lucrativa.</p>
                 <h3 className="text-foreground">Descubra seu Potencial Empreendedor: Geladinhos que Encantam e Lucram!</h3>
@@ -244,6 +245,7 @@ export default function CourseDetailPage() {
                 <p><strong>Seja bem-vindo(a) ao Curso de Geladinho Gourmet Lucrativos.</strong></p>
                 <p><em>Atenciosamente,<br/>Equipe Geladinhos Gourmet.</em></p>
               </div>
+              )}
               {!isWelcome && (
                 <div className="mt-8 pt-6 border-t flex justify-between items-center">
                     <Button variant="outline" onClick={goToPreviousLesson} disabled={!previousLesson}>

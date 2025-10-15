@@ -43,7 +43,7 @@ export let ebooksData: Ebook[] = [
     title: 'Trufas Lucrativas',
     description: 'Aprenda a fazer trufas deliciosas e aumente sua renda com receitas fáceis.',
     imageUrl: 'https://i.imgur.com/g0oydSw.jpg',
-    driveUrl: '#',
+    driveUrl: 'https://drive.google.com/file/d/1fIfJlKrIJEyDhDkERi0xa6blswguqnzV/view?usp=drivesdk',
     imageId: 'chocolate-truffles'
   },
 ];
@@ -84,7 +84,15 @@ export let coursesData: Course[] = [
 export let courseContent: CourseDetails = {
   courseId: '1',
   welcomeVideoId: 'L-2kIay9yYk', // Placeholder video
-  modules: [],
+  modules: [
+    {
+        id: 'm1',
+        title: 'Módulo 1: Começando do Zero',
+        lessons: [
+            { id: 'l1-1', title: 'Calda Base (Receita Universal)', videoId: '_8h4M0-P0c0', duration: '10:35' },
+        ]
+    }
+  ],
 };
 
 
