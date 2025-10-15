@@ -1,12 +1,12 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { PlusCircle, Edit, Trash, Gift } from 'lucide-react';
+import { PlusCircle, Edit, Trash, Gift, Percent } from 'lucide-react';
 import Image from 'next/image';
 import { offersData, type Offer } from '@/lib/data';
 
@@ -20,9 +20,37 @@ export function ManageOffers() {
     description: '',
     originalPrice: '',
     salePrice: '',
+    discount: '',
     imageUrl: '',
     link: '',
   });
+
+  // Effect to calculate salePrice when originalPrice or discount changes
+  useEffect(() => {
+    const original = parseFloat(formData.originalPrice);
+    const disc = parseFloat(formData.discount);
+
+    if (!isNaN(original) && !isNaN(disc) && disc >= 0 && disc <= 100) {
+      const sale = original * (1 - disc / 100);
+      setFormData(prev => ({ ...prev, salePrice: sale.toFixed(2) }));
+    }
+  }, [formData.originalPrice, formData.discount]);
+
+  // Effect to calculate discount when originalPrice or salePrice changes
+  useEffect(() => {
+    const original = parseFloat(formData.originalPrice);
+    const sale = parseFloat(formData.salePrice);
+
+    if (!isNaN(original) && !isNaN(sale) && original > 0) {
+      const disc = ((original - sale) / original) * 100;
+      if (disc >= 0 && disc <= 100) {
+        setFormData(prev => ({ ...prev, discount: disc.toFixed(0) }));
+      } else {
+        setFormData(prev => ({ ...prev, discount: '' }));
+      }
+    }
+  }, [formData.originalPrice, formData.salePrice]);
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -31,17 +59,29 @@ export function ManageOffers() {
 
   const showForm = (offer: Offer | null = null) => {
     setEditingOffer(offer);
+    const originalPrice = offer?.originalPrice.toString() || '';
+    const salePrice = offer?.salePrice.toString() || '';
+    let discount = '';
+    if (originalPrice && salePrice) {
+        const original = parseFloat(originalPrice);
+        const sale = parseFloat(salePrice);
+        if(original > 0) {
+            discount = (((original - sale) / original) * 100).toFixed(0);
+        }
+    }
+
     setFormData(
       offer
         ? { 
             title: offer.title, 
             description: offer.description, 
-            originalPrice: offer.originalPrice.toString(),
-            salePrice: offer.salePrice.toString(),
+            originalPrice,
+            salePrice,
+            discount,
             imageUrl: offer.imageUrl || '', 
             link: offer.link 
           }
-        : { title: '', description: '', originalPrice: '', salePrice: '', imageUrl: '', link: '' }
+        : { title: '', description: '', originalPrice: '', salePrice: '', discount: '', imageUrl: '', link: '' }
     );
     setIsFormVisible(true);
   };
@@ -57,7 +97,10 @@ export function ManageOffers() {
       if (index !== -1) {
         offersData[index] = { 
           ...editingOffer, 
-          ...formData,
+          title: formData.title,
+          description: formData.description,
+          imageUrl: formData.imageUrl,
+          link: formData.link,
           originalPrice: parseFloat(formData.originalPrice),
           salePrice: parseFloat(formData.salePrice),
         };
@@ -66,7 +109,10 @@ export function ManageOffers() {
       const newOffer: Offer = {
         id: Date.now().toString(),
         imageId: 'placeholder',
-        ...formData,
+        title: formData.title,
+        description: formData.description,
+        imageUrl: formData.imageUrl,
+        link: formData.link,
         originalPrice: parseFloat(formData.originalPrice),
         salePrice: parseFloat(formData.salePrice),
       };
@@ -121,10 +167,25 @@ export function ManageOffers() {
                   <Label htmlFor="description">Descrição</Label>
                   <Input id="description" name="description" value={formData.description} onChange={handleInputChange} placeholder="Descrição curta da oferta"/>
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="originalPrice">Preço Original</Label>
                       <Input id="originalPrice" name="originalPrice" type="number" value={formData.originalPrice} onChange={handleInputChange} placeholder="Ex: 199.90"/>
+                    </div>
+                     <div className="space-y-2">
+                      <Label htmlFor="discount">Desconto (%)</Label>
+                       <div className="relative">
+                        <Input
+                          id="discount"
+                          name="discount"
+                          type="number"
+                          value={formData.discount}
+                          onChange={handleInputChange}
+                          placeholder="Ex: 50"
+                          className="pr-8"
+                        />
+                        <Percent className="absolute right-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                      </div>
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="salePrice">Preço com Desconto</Label>
