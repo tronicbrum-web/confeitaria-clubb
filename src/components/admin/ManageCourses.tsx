@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -34,6 +35,8 @@ export function ManageCourses() {
     description: '',
     imageUrl: '',
   });
+  const router = useRouter();
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -72,7 +75,7 @@ export function ManageCourses() {
   };
   
   const handleManageModules = (courseId: string) => {
-    alert(`Gerenciar módulos do curso ${courseId} (funcionalidade a ser implementada)`);
+    router.push(`/admin/courses/${courseId}/modules`);
   };
 
   return (
