@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 import { notFound, useParams } from 'next/navigation';
-import Image from 'next/image';
-import { Check, PlayCircle, Loader2, ArrowLeft, ArrowRight } from 'lucide-react';
+import { Check, ArrowLeft, ArrowRight } from 'lucide-react';
+import { coursesData, courseContent, type Lesson } from '@/lib/course-data';
 
 import {
   Collapsible,
@@ -15,69 +15,8 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { FullScreenLoader } from '@/components/shared/FullScreenLoader';
 
-// --- DADOS MOCKADOS ---
-const coursesData = [
-  {
-    id: '1',
-    title: 'Confeitaria Fina para Iniciantes',
-    description: 'Aprenda as bases da confeitaria fina, desde massas e cremes até a finalização.',
-    imageId: 'fine-pastry',
-  },
-];
-
-const courseContent = {
-  welcomeVideoId: 'L-2kIay9yYk',
-  modules: [
-    {
-      id: 'm1',
-      title: 'Módulo 1: Massas Básicas',
-      lessons: [
-        { id: 'l1-1', title: 'Pão de Ló: O Clássico', videoId: '_8h4M0-P0c0', duration: '12:30' },
-        { id: 'l1-2', title: 'Genoise: A Base Europeia', videoId: 'sWqZ0g_lqI4', duration: '15:45' },
-        { id: 'l1-3', title: 'Massa Amanteigada: Estrutura e Sabor', videoId: 't-493n2O2o8', duration: '18:20' },
-      ],
-    },
-    {
-      id: 'm2',
-      title: 'Módulo 2: Cremes e Recheios',
-      lessons: [
-        { id: 'l2-1', title: 'Creme de Confeiteiro (Patissière)', videoId: 'uD-a3h6N88w', duration: '10:10' },
-        { id: 'l2-2', title: 'Ganaches: Versatilidade do Chocolate', videoId: 'Z_S8uVv2L9I', duration: '14:55' },
-        { id: 'l2-3', title: 'Mousses Leves e Aveludadas', videoId: '_8h4M0-P0c0', duration: '13:40' },
-      ],
-    },
-    {
-      id: 'm3',
-      title: 'Módulo 3: Montagem e Estrutura',
-       lessons: [
-        { id: 'l3-1', title: 'Nivelamento e Prensagem', videoId: 'sWqZ0g_lqI4', duration: '09:30' },
-        { id: 'l3-2', title: 'Estrutura para Bolos de Andar', videoId: 't-493n2O2o8', duration: '17:05' },
-      ],
-    },
-    {
-      id: 'm4',
-      title: 'Módulo 4: Decorações que Encantam',
-       lessons: [
-        { id: 'l4-1', title: 'Trabalhos com Bico de Confeitar', videoId: 'uD-a3h6N88w', duration: '22:15' },
-        { id: 'l4-2', title: 'Técnica de Espatulado Liso e Rústico', videoId: 'Z_S8uVv2L9I', duration: '11:50' },
-        { id: 'l4-3', title: 'Flores de Açúcar e Buttercream', videoId: '_8h4M0-P0c0', duration: '25:00' },
-      ],
-    },
-    {
-      id: 'm5',
-      title: 'Módulo 5: Projeto Final',
-       lessons: [
-        { id: 'l5-1', title: 'Conceito e Planejamento do Bolo', videoId: 'sWqZ0g_lqI4', duration: '08:45' },
-        { id: 'l5-2', title: 'Execução e Entrega Final', videoId: 't-493n2O2o8', duration: '19:30' },
-      ],
-    },
-  ],
-};
-// --- FIM DOS DADOS MOCKADOS ---
-
+// --- Dados agora são importados de @/lib/course-data ---
 type Course = typeof coursesData[0];
-type Lesson = { id: string; title: string; videoId: string; duration: string };
-type Module = typeof courseContent.modules[0];
 
 export default function CourseDetailPage() {
   const params = useParams();
@@ -86,11 +25,17 @@ export default function CourseDetailPage() {
   const [course, setCourse] = React.useState<Course | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
   const [selectedLesson, setSelectedLesson] = React.useState<Lesson | null>(null);
-  const [completedLessons, setCompletedLessons] = React.useState<Set<string>>(new Set());
+  const [completedLessons, setCompletedLessons] = React.useState<Set<string>>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem(`completedLessons_${id}`);
+      return saved ? new Set(JSON.parse(saved)) : new Set();
+    }
+    return new Set();
+  });
 
   React.useEffect(() => {
     const foundCourse = coursesData.find(c => c.id === id);
-    if (foundCourse) {
+    if (foundCourse && courseContent.courseId === id) {
       setCourse(foundCourse);
       // Define a primeira aula como selecionada ao carregar o curso
       if (courseContent.modules.length > 0 && courseContent.modules[0].lessons.length > 0) {
@@ -99,6 +44,12 @@ export default function CourseDetailPage() {
     }
     setIsLoading(false);
   }, [id]);
+  
+  React.useEffect(() => {
+     if (typeof window !== 'undefined') {
+        localStorage.setItem(`completedLessons_${id}`, JSON.stringify(Array.from(completedLessons)));
+     }
+  }, [completedLessons, id]);
 
   const allLessons: Lesson[] = React.useMemo(
     () => courseContent.modules.flatMap(module => module.lessons),
@@ -112,85 +63,44 @@ export default function CourseDetailPage() {
     setSelectedLesson(lesson);
   };
   
-  const toggleCompleteLesson = () => {
-    if (!selectedLesson) return;
-    
-    const newCompletedLessons = new Set(completedLessons);
-    let shouldGoToNext = false;
-    if (newCompletedLessons.has(selectedLesson.id)) {
-      newCompletedLessons.delete(selectedLesson.id);
-    } else {
-      newCompletedLessons.add(selectedLesson.id);
-      shouldGoToNext = true;
-    }
-    setCompletedLessons(newCompletedLessons);
-
-    if (shouldGoToNext) {
-      goToNextLesson();
-    }
-  };
-
-  const findLessonIndices = (lessonId: string) => {
-    for (let i = 0; i < courseContent.modules.length; i++) {
-        const lessonIndex = courseContent.modules[i].lessons.findIndex(l => l.id === lessonId);
-        if (lessonIndex !== -1) {
-            return { moduleIndex: i, lessonIndex };
-        }
-    }
-    return null;
-  };
-
   const goToNextLesson = () => {
     if (!selectedLesson) return;
-
-    const currentIndices = findLessonIndices(selectedLesson.id);
-    if (!currentIndices) return;
-
-    const { moduleIndex, lessonIndex } = currentIndices;
-    const currentModule = courseContent.modules[moduleIndex];
-
-    if (lessonIndex < currentModule.lessons.length - 1) {
-      // Próxima aula no mesmo módulo
-      setSelectedLesson(currentModule.lessons[lessonIndex + 1]);
-    } else if (moduleIndex < courseContent.modules.length - 1) {
-      // Primeira aula do próximo módulo
-      const nextModule = courseContent.modules[moduleIndex + 1];
-      if (nextModule.lessons.length > 0) {
-        setSelectedLesson(nextModule.lessons[0]);
-      }
+    const currentIndex = allLessons.findIndex(l => l.id === selectedLesson.id);
+    if (currentIndex < allLessons.length - 1) {
+      setSelectedLesson(allLessons[currentIndex + 1]);
     }
   };
 
   const goToPreviousLesson = () => {
     if (!selectedLesson) return;
-
-    const currentIndices = findLessonIndices(selectedLesson.id);
-    if (!currentIndices) return;
-
-    const { moduleIndex, lessonIndex } = currentIndices;
-
-    if (lessonIndex > 0) {
-      // Aula anterior no mesmo módulo
-      setSelectedLesson(courseContent.modules[moduleIndex].lessons[lessonIndex - 1]);
-    } else if (moduleIndex > 0) {
-      // Última aula do módulo anterior
-      const prevModule = courseContent.modules[moduleIndex - 1];
-      if (prevModule.lessons.length > 0) {
-        setSelectedLesson(prevModule.lessons[prevModule.lessons.length - 1]);
-      }
+    const currentIndex = allLessons.findIndex(l => l.id === selectedLesson.id);
+    if (currentIndex > 0) {
+      setSelectedLesson(allLessons[currentIndex - 1]);
     }
   };
+  
+  const toggleCompleteLesson = () => {
+    if (!selectedLesson) return;
+    
+    const newCompletedLessons = new Set(completedLessons);
+    if (newCompletedLessons.has(selectedLesson.id)) {
+      newCompletedLessons.delete(selectedLesson.id);
+    } else {
+      newCompletedLessons.add(selectedLesson.id);
+       // Auto-avança para a próxima lição ao completar
+      goToNextLesson();
+    }
+    setCompletedLessons(newCompletedLessons);
+  };
+
 
   const { previousLesson, nextLesson } = React.useMemo(() => {
     if (!selectedLesson) return { previousLesson: null, nextLesson: null };
-
     const currentIndex = allLessons.findIndex(l => l.id === selectedLesson.id);
-    
     return {
       previousLesson: currentIndex > 0 ? allLessons[currentIndex - 1] : null,
       nextLesson: currentIndex < allLessons.length - 1 ? allLessons[currentIndex + 1] : null,
     };
-
   }, [selectedLesson, allLessons]);
 
   const isCurrentLessonCompleted = selectedLesson ? completedLessons.has(selectedLesson.id) : false;
@@ -280,7 +190,7 @@ export default function CourseDetailPage() {
                           Aula Concluída
                         </>
                       ) : (
-                        'Marcar como concluída e avançar'
+                        'Marcar como concluída'
                       )}
                     </Button>
               </div>
@@ -300,7 +210,7 @@ export default function CourseDetailPage() {
             </>
           ) : (
              <div className="flex flex-col items-center justify-center h-full text-center">
-                <PlayCircle className="w-16 h-16 text-muted-foreground/50 mb-4" />
+                <Video className="w-16 h-16 text-muted-foreground/50 mb-4" />
                 <h2 className="text-xl font-semibold">Selecione uma aula para começar</h2>
                 <p className="text-muted-foreground">Navegue pelos módulos na barra lateral para iniciar seus estudos.</p>
             </div>
