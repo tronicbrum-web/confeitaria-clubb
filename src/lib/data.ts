@@ -18,7 +18,7 @@ export let ebooksData: Ebook[] = [
     title: 'E-book de Geladinho Gourmet',
     description: 'Aprenda a fazer geladinhos gourmet incríveis e lucrativos com receitas exclusivas.',
     imageUrl: 'https://i.imgur.com/yadEvkt.jpg',
-    driveUrl: 'https://drive.google.com/file/d/1T7g008lZoyVz_tfpkLjNzoyScFPen4js/view?usp=drivesdk',
+    driveUrl: '#',
     imageId: 'geladinho-gourmet'
   },
   {
@@ -26,7 +26,7 @@ export let ebooksData: Ebook[] = [
     title: 'Receitas de Sorvete',
     description: 'Deliciosas e refrescantes receitas de sorvete para todos os gostos.',
     imageUrl: 'https://i.imgur.com/MY0xW6K.jpg',
-    driveUrl: 'https://drive.google.com/file/d/1gA67ftoxOpWDrnSDTiOD3hFMLMA22glD/view?usp=drivesdk',
+    driveUrl: '#',
     imageId: 'ice-cream-recipes'
   },
   {
@@ -34,7 +34,7 @@ export let ebooksData: Ebook[] = [
     title: 'Donuts Magnífico',
     description: 'Descubra os segredos para fazer donuts perfeitos, fofinhos e deliciosos.',
     imageUrl: 'https://i.imgur.com/4ICYISi.jpg',
-    driveUrl: 'https://drive.google.com/file/d/1dfI4ioQJDeOB-oW-3TFg44fcW5dflAQE/view?usp=drivesdk',
+    driveUrl: '#',
     imageId: 'donuts'
   },
   {
@@ -42,7 +42,7 @@ export let ebooksData: Ebook[] = [
     title: 'Trufas Lucrativas',
     description: 'Aprenda a fazer trufas deliciosas e aumente sua renda com receitas fáceis.',
     imageUrl: 'https://i.imgur.com/g0oydSw.jpg',
-    driveUrl: 'https://drive.google.com/file/d/1fIfJlKrIJEyDhDkERi0xa6blswguqnzV/view?usp=drivesdk',
+    driveUrl: '#',
     imageId: 'chocolate-truffles'
   },
 ];
