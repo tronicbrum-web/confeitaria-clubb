@@ -11,7 +11,8 @@ export type Ebook = {
   imageId: string;
 };
 
-export const ebooksData: Ebook[] = [
+// Use 'let' to make the array mutable across modules
+export let ebooksData: Ebook[] = [
   {
     id: '1',
     title: 'E-book de Geladinho Gourmet',
@@ -42,7 +43,8 @@ export type Course = {
 };
 
 
-export const coursesData: Course[] = [
+// Use 'let' to make the array mutable across modules
+export let coursesData: Course[] = [
   {
     id: '1',
     title: 'Confeitaria Fina para Iniciantes',
@@ -52,7 +54,8 @@ export const coursesData: Course[] = [
   },
 ];
 
-export const courseContent: CourseDetails = {
+// Use 'let' to make the array mutable across modules
+export let courseContent: CourseDetails = {
   courseId: '1',
   welcomeVideoId: 'L-2kIay9yYk',
   modules: [
@@ -96,7 +99,8 @@ export type Product = {
   imageUrl?: string;
 };
 
-export const productsData: Product[] = [
+// Use 'let' to make the array mutable across modules
+export let productsData: Product[] = [
   {
     id: '1',
     title: 'Batedeira Planetária SuperChef',

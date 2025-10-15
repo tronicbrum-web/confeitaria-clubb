@@ -10,7 +10,9 @@ import Image from 'next/image';
 import { productsData, type Product } from '@/lib/data';
 
 export function ManageStore() {
-  const [products, setProducts] = useState<Product[]>(productsData);
+  // This state is just to trigger re-renders. The source of truth is productsData.
+  const [_, setVersion] = useState(0); 
+
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [formData, setFormData] = useState({
@@ -42,32 +44,28 @@ export function ManageStore() {
 
   const handleSave = () => {
     if (editingProduct) {
-      const updatedProducts = products.map((p) =>
-        p.id === editingProduct.id ? { ...editingProduct, ...formData, imageId: editingProduct.imageId } : p
-      );
-      setProducts(updatedProducts);
-      productsData.length = 0;
-      Array.prototype.push.apply(productsData, updatedProducts);
+      const index = productsData.findIndex(p => p.id === editingProduct.id);
+      if (index !== -1) {
+        productsData[index] = { ...editingProduct, ...formData };
+      }
     } else {
       const newProduct: Product = {
         id: Date.now().toString(),
         imageId: 'placeholder',
         ...formData,
       };
-      const updatedProducts = [...products, newProduct]
-      setProducts(updatedProducts);
       productsData.push(newProduct);
     }
+    setVersion(v => v + 1); // Trigger re-render
     hideForm();
   };
 
   const handleDelete = (id: string) => {
-    const updatedProducts = products.filter((p) => p.id !== id);
-    setProducts(updatedProducts);
     const indexToDelete = productsData.findIndex(p => p.id === id);
     if (indexToDelete !== -1) {
         productsData.splice(indexToDelete, 1);
     }
+    setVersion(v => v + 1); // Trigger re-render
   };
 
   return (
@@ -124,8 +122,8 @@ export function ManageStore() {
           </div>
         ) : (
           <div className="space-y-4">
-            {products.length > 0 ? (
-              products.map((product) => (
+            {productsData.length > 0 ? (
+              productsData.map((product) => (
                 <Card key={product.id} className="flex flex-col sm:flex-row items-start gap-4 p-4">
                   <div className="relative w-full sm:w-32 h-32 flex-shrink-0">
                     <Image
