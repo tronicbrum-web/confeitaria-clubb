@@ -7,6 +7,7 @@ import { FullScreenLoader } from '@/components/shared/FullScreenLoader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Users, BookOpen, GraduationCap, ShoppingBag, Gift } from 'lucide-react';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const ADMIN_EMAIL = 'adminpremio@email.com';
 
@@ -39,13 +40,15 @@ export default function AdminPage() {
       </div>
 
       <Tabs defaultValue="metrics" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5 mb-8">
-          <TabsTrigger value="metrics">Métricas</TabsTrigger>
-          <TabsTrigger value="ebooks">Livros</TabsTrigger>
-          <TabsTrigger value="courses">Cursos</TabsTrigger>
-          <TabsTrigger value="store">Loja</TabsTrigger>
-          <TabsTrigger value="offers">Ofertas</TabsTrigger>
-        </TabsList>
+        <ScrollArea className="w-full whitespace-nowrap rounded-lg">
+          <TabsList className="mb-8 w-max">
+            <TabsTrigger value="metrics">Métricas</TabsTrigger>
+            <TabsTrigger value="ebooks">Livros</TabsTrigger>
+            <TabsTrigger value="courses">Cursos</TabsTrigger>
+            <TabsTrigger value="store">Loja</TabsTrigger>
+            <TabsTrigger value="offers">Ofertas</TabsTrigger>
+          </TabsList>
+        </ScrollArea>
 
         <TabsContent value="metrics">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
