@@ -18,13 +18,13 @@ export function ContentCard({ title, description, imageUrl, imageHint, link }: C
   return (
     <Card className="flex flex-col overflow-hidden bg-card/70 backdrop-blur-sm transition-all hover:bg-card/90 hover:scale-105 hover:shadow-2xl hover:shadow-primary/10">
       <CardHeader className="p-0">
-        <div className="relative aspect-square w-full">
+        <div className="relative aspect-square w-full bg-muted/20">
           {imageUrl ? (
             <Image 
               src={imageUrl} 
               alt={description} 
               fill 
-              className="object-cover"
+              className="object-contain p-4"
               data-ai-hint={imageHint}
             />
           ) : (
