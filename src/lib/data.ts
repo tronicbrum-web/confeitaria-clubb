@@ -1,3 +1,4 @@
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -131,20 +132,7 @@ export let productsData: Product[] = [
     description: 'A batedeira ideal para massas pesadas e delicadas. Potência e design no seu balcão.',
     imageId: 'planetary-mixer',
     link: '#',
-  },
-  {
-    id: '2',
-    title: 'Kit Confeiteiro Essencial',
-    description: 'Tudo que você precisa para começar: espátulas, bicos, sacos de confeitar e mais.',
-    imageId: 'baking-kit',
-    link: '#',
-  },
-  {
-    id: '3',
-    title: 'Formas de Silicone Premium',
-    description: 'Crie sobremesas com formatos perfeitos. Flexíveis, antiaderentes e fáceis de limpar.',
-    imageId: 'silicone-molds',
-    link: '#',
+    imageUrl: 'https://i.imgur.com/jOdRmVe.jpg',
   },
 ];
 
