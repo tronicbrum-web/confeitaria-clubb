@@ -10,6 +10,7 @@ import { Users, BookOpen, GraduationCap, ShoppingBag, Gift } from 'lucide-react'
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { DownloadUsersCsv } from '@/components/admin/DownloadUsersCsv';
 import { ManageEbooks } from '@/components/admin/ManageEbooks';
+import { ManageCourses } from '@/components/admin/ManageCourses';
 
 const ADMIN_EMAIL = 'adminpremio@email.com';
 
@@ -75,17 +76,7 @@ export default function AdminPage() {
           <ManageEbooks />
         </TabsContent>
         <TabsContent value="courses">
-           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <GraduationCap className="h-5 w-5 text-primary" />
-                Gerenciar Cursos
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">Área para gerenciar os módulos e aulas dos cursos.</p>
-            </CardContent>
-          </Card>
+           <ManageCourses />
         </TabsContent>
         <TabsContent value="store">
            <Card>
