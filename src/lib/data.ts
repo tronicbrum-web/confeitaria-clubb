@@ -84,44 +84,7 @@ export let coursesData: Course[] = [
 export let courseContent: CourseDetails = {
   courseId: '1',
   welcomeVideoId: 'L-2kIay9yYk', // Placeholder video
-  modules: [
-    {
-      id: 'm1',
-      title: 'Módulo 1: Bases e Caldas',
-      lessons: [
-        { id: 'l1-1', title: 'Introdução aos Ingredientes', videoId: '_8h4M0-P0c0', duration: '10:15' },
-        { id: 'l1-2', title: 'Calda Base (Receita Universal)', videoId: 'sWqZ0g_lqI4', duration: '14:30' },
-        { id: 'l1-3', title: 'Técnicas de Balanceamento', videoId: 't-493n2O2o8', duration: '11:50' },
-      ],
-    },
-    {
-      id: 'm2',
-      title: 'Módulo 2: Receitas de Frutas',
-      lessons: [
-        { id: 'l2-1', title: 'Geladinho de Morango Cremoso', videoId: 'uD-a3h6N88w', duration: '08:45' },
-        { id: 'l2-2', title: 'Geladinho de Maracujá com Semente', videoId: 'Z_S8uVv2L9I', duration: '11:20' },
-        { id: 'l2-3', title: 'Geladinho Detox (Abacaxi e Hortelã)', videoId: '_8h4M0-P0c0', duration: '09:55' },
-      ],
-    },
-    {
-      id: 'm3',
-      title: 'Módulo 3: Receitas Cremosas e Especiais',
-      lessons: [
-        { id: 'l3-1', title: 'Ninho com Nutella', videoId: 'sWqZ0g_lqI4', duration: '15:00' },
-        { id: 'l3-2', title: 'Oreo (Sensação do Momento)', videoId: 't-493n2O2o8', duration: '12:10' },
-        { id: 'l3-3', title: 'Romeu e Julieta', videoId: 'uD-a3h6N88w', duration: '10:30' },
-      ],
-    },
-     {
-      id: 'm4',
-      title: 'Módulo 4: Embalagem e Vendas',
-      lessons: [
-        { id: 'l4-1', title: 'Como Embalar Corretamente', videoId: 'Z_S8uVv2L9I', duration: '07:25' },
-        { id: 'l4-2', title: 'Precificação e Margem de Lucro', videoId: '_8h4M0-P0c0', duration: '16:40' },
-        { id: 'l4-3', title: 'Dicas de Divulgação e Vendas', videoId: 'sWqZ0g_lqI4', duration: '13:00' },
-      ],
-    },
-  ],
+  modules: [],
 };
 
 
