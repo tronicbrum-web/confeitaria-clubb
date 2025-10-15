@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser } from '@/firebase';
-import { Loader2 } from 'lucide-react';
+import { FullScreenLoader } from '@/components/shared/FullScreenLoader';
 
 export default function Home() {
   const { user, isUserLoading } = useUser();
@@ -11,13 +11,13 @@ export default function Home() {
 
   useEffect(() => {
     if (!isUserLoading) {
-      router.replace(user ? '/dashboard' : '/login');
+      if (user) {
+        router.replace('/dashboard');
+      } else {
+        router.replace('/login');
+      }
     }
   }, [user, isUserLoading, router]);
 
-  return (
-    <div className="flex h-screen w-full items-center justify-center bg-background">
-      <Loader2 className="h-12 w-12 animate-spin text-primary" />
-    </div>
-  );
+  return <FullScreenLoader />;
 }
