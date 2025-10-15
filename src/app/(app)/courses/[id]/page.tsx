@@ -25,6 +25,7 @@ export default function CourseDetailPage() {
   const [course, setCourse] = React.useState<Course | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
   const [selectedLesson, setSelectedLesson] = React.useState<Lesson | null>(null);
+  const [isWelcome, setIsWelcome] = React.useState(true); // Estado para controlar a tela de boas-vindas
   const [activeModuleId, setActiveModuleId] = React.useState<string | null>(null);
   const [completedLessons, setCompletedLessons] = React.useState<Set<string>>(() => {
     if (typeof window !== 'undefined') {
@@ -38,12 +39,7 @@ export default function CourseDetailPage() {
     const foundCourse = coursesData.find(c => c.id === id);
     if (foundCourse && courseContent.courseId === id) {
       setCourse(foundCourse);
-      // Define a primeira aula como selecionada ao carregar o curso
-      if (courseContent.modules.length > 0 && courseContent.modules[0].lessons.length > 0) {
-        const firstLesson = courseContent.modules[0].lessons[0];
-        setSelectedLesson(firstLesson);
-        setActiveModuleId(courseContent.modules[0].id);
-      }
+      // A página agora começa na tela de boas-vindas por padrão (isWelcome = true)
     }
     setIsLoading(false);
   }, [id]);
@@ -65,6 +61,7 @@ export default function CourseDetailPage() {
   const handleLessonClick = (lesson: Lesson, moduleId: string) => {
     setSelectedLesson(lesson);
     setActiveModuleId(moduleId);
+    setIsWelcome(false); // Sai da tela de boas-vindas ao selecionar uma aula
   };
   
   const goToNextLesson = () => {
@@ -119,6 +116,13 @@ export default function CourseDetailPage() {
 
   const isCurrentLessonCompleted = selectedLesson ? completedLessons.has(selectedLesson.id) : false;
 
+  const startCourse = () => {
+    if (courseContent.modules.length > 0 && courseContent.modules[0].lessons.length > 0) {
+      const firstLesson = courseContent.modules[0].lessons[0];
+      handleLessonClick(firstLesson, courseContent.modules[0].id);
+    }
+  }
+
   if (isLoading) {
     return <FullScreenLoader />;
   }
@@ -126,6 +130,9 @@ export default function CourseDetailPage() {
   if (!course) {
     notFound();
   }
+
+  const displayedVideoId = isWelcome ? courseContent.welcomeVideoId : selectedLesson?.videoId;
+  const displayedTitle = isWelcome ? 'Bem-vindo(a)!' : selectedLesson?.title;
 
   return (
     <div className="flex h-full min-h-[calc(100vh-4rem)] bg-muted/40">
@@ -185,21 +192,22 @@ export default function CourseDetailPage() {
       {/* Conteúdo Principal */}
       <main className="flex-1 p-4 md:p-8 flex flex-col pb-24">
         <div className="max-w-4xl mx-auto flex-grow w-full">
-          {selectedLesson ? (
+          {displayedVideoId ? (
             <>
               <div className="aspect-video w-full bg-black rounded-lg overflow-hidden shadow-lg">
                 <iframe
                     className="w-full h-full"
-                    src={`https://www.youtube.com/embed/${selectedLesson.videoId}?autoplay=1&modestbranding=1&rel=0`}
-                    title={`Vídeo da aula: ${selectedLesson.title}`}
+                    src={`https://www.youtube.com/embed/${displayedVideoId}?autoplay=1&modestbranding=1&rel=0`}
+                    title={`Vídeo da aula: ${displayedTitle}`}
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                 ></iframe>
               </div>
               <div className="mt-6 flex flex-col md:flex-row justify-between items-start md:items-center">
                   <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-                    {selectedLesson.title}
+                    {displayedTitle}
                   </h1>
+                  {!isWelcome && selectedLesson && (
                    <Button onClick={toggleCompleteLesson} className="mt-4 md:mt-0 min-w-[220px]">
                       {isCurrentLessonCompleted ? (
                         <>
@@ -210,6 +218,13 @@ export default function CourseDetailPage() {
                         'Marcar como concluída'
                       )}
                     </Button>
+                   )}
+                   {isWelcome && (
+                      <Button onClick={startCourse} className="mt-4 md:mt-0">
+                        Começar Curso
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Button>
+                   )}
               </div>
                <div className="mt-6 prose prose-stone dark:prose-invert max-w-none text-muted-foreground">
                 <p className="font-semibold">Seja bem-vindo(a) ao incrível universo do Geladinhos Gourmet Lucrativos! Estamos empolgados em tê-lo(a) a bordo, pronto(a) para explorar e aprimorar suas habilidades culinárias de maneira deliciosa e lucrativa.</p>
@@ -229,16 +244,18 @@ export default function CourseDetailPage() {
                 <p><strong>Seja bem-vindo(a) ao Curso de Geladinho Gourmet Lucrativos.</strong></p>
                 <p><em>Atenciosamente,<br/>Equipe Geladinhos Gourmet.</em></p>
               </div>
-              <div className="mt-8 pt-6 border-t flex justify-between items-center">
-                 <Button variant="outline" onClick={goToPreviousLesson} disabled={!previousLesson}>
-                   <ArrowLeft className="mr-2 h-4 w-4" />
-                   Aula Anterior
-                 </Button>
-                 <Button onClick={goToNextLesson} disabled={!nextLesson}>
-                   Próxima Aula
-                   <ArrowRight className="ml-2 h-4 w-4" />
-                 </Button>
-              </div>
+              {!isWelcome && (
+                <div className="mt-8 pt-6 border-t flex justify-between items-center">
+                    <Button variant="outline" onClick={goToPreviousLesson} disabled={!previousLesson}>
+                    <ArrowLeft className="mr-2 h-4 w-4" />
+                    Aula Anterior
+                    </Button>
+                    <Button onClick={goToNextLesson} disabled={!nextLesson}>
+                    Próxima Aula
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                </div>
+              )}
             </>
           ) : (
              <div className="flex flex-col items-center justify-center h-full text-center">
