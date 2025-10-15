@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Users, BookOpen, GraduationCap, ShoppingBag, Gift } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { DownloadUsersCsv } from '@/components/admin/DownloadUsersCsv';
+import { ManageEbooks } from '@/components/admin/ManageEbooks';
 
 const ADMIN_EMAIL = 'adminpremio@email.com';
 
@@ -71,17 +72,7 @@ export default function AdminPage() {
           </div>
         </TabsContent>
         <TabsContent value="ebooks">
-           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <BookOpen className="h-5 w-5 text-primary" />
-                Gerenciar Livros (E-books)
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">Área para adicionar, editar ou remover os e-books disponíveis na plataforma.</p>
-            </CardContent>
-          </Card>
+          <ManageEbooks />
         </TabsContent>
         <TabsContent value="courses">
            <Card>
