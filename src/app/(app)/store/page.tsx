@@ -34,19 +34,27 @@ export default function StorePage() {
         <CarouselContent>
           {productsData.map((product) => {
             const image = placeholderImages.find(img => img.id === product.imageId);
+            const imageUrl = product.imageUrl || image?.imageUrl;
+
             return (
               <CarouselItem key={product.id} className="md:basis-1/2 lg:basis-1/3">
                 <div className="p-1">
                   <Card className="overflow-hidden">
                     <CardContent className="flex flex-col items-center justify-center p-0">
                       <div className="relative aspect-video w-full">
-                        <Image
-                          src={product.imageUrl || image?.imageUrl || ''}
-                          alt={product.title}
-                          fill
-                          className="object-cover"
-                          data-ai-hint={image?.imageHint || ''}
-                        />
+                        {imageUrl ? (
+                          <Image
+                            src={imageUrl}
+                            alt={product.title}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={image?.imageHint || ''}
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center bg-muted">
+                            <span className="text-sm text-muted-foreground">Sem Imagem</span>
+                          </div>
+                        )}
                       </div>
                       <div className='p-6 w-full'>
                           <h3 className="text-lg font-semibold">{product.title}</h3>
