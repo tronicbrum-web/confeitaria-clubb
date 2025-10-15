@@ -12,6 +12,7 @@ import { DownloadUsersCsv } from '@/components/admin/DownloadUsersCsv';
 import { ManageEbooks } from '@/components/admin/ManageEbooks';
 import { ManageCourses } from '@/components/admin/ManageCourses';
 import { ManageStore } from '@/components/admin/ManageStore';
+import { ManageOffers } from '@/components/admin/ManageOffers';
 
 const ADMIN_EMAIL = 'adminpremio@email.com';
 
@@ -83,17 +84,7 @@ export default function AdminPage() {
            <ManageStore />
         </TabsContent>
         <TabsContent value="offers">
-           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Gift className="h-5 w-5 text-primary" />
-                Gerenciar Ofertas
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground">Área para criar e gerenciar as ofertas especiais.</p>
-            </CardContent>
-          </Card>
+          <ManageOffers />
         </TabsContent>
       </Tabs>
     </div>

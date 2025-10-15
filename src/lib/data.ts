@@ -123,3 +123,45 @@ export let productsData: Product[] = [
     link: '#',
   },
 ];
+
+// Offers
+export type Offer = {
+  id: string;
+  title: string;
+  description: string;
+  originalPrice: number;
+  salePrice: number;
+  imageId: string;
+  link: string;
+  imageUrl?: string;
+};
+
+export let offersData: Offer[] = [
+  {
+    id: '1',
+    title: 'Curso de Páscoa 2024',
+    description: 'Aprenda a fazer os ovos de colher que são tendência e fature alto.',
+    originalPrice: 147.0,
+    salePrice: 47.0,
+    imageId: 'exclusive-course',
+    link: '#',
+  },
+  {
+    id: '2',
+    title: 'Kit Ingredientes Premium',
+    description: 'Chocolate belga, favas de baunilha e mais para receitas inesquecíveis.',
+    originalPrice: 299.0,
+    salePrice: 199.0,
+    imageId: 'premium-ingredients',
+    link: '#',
+  },
+  {
+    id: '3',
+    title: 'Apostila Bolos Caseiros',
+    description: 'As melhores receitas de bolos fofinhos para o café da tarde.',
+    originalPrice: 97.0,
+    salePrice: 27.0,
+    imageId: 'cake-decorated',
+    link: '#',
+  },
+];

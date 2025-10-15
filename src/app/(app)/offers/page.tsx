@@ -9,49 +9,12 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import { placeholderImages } from '@/lib/placeholder-images';
+import { offersData } from '@/lib/data';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 
-type Offer = {
-  id: string;
-  title: string;
-  description: string;
-  originalPrice: number;
-  salePrice: number;
-  imageId: string;
-  link: string;
-};
-
-const offers: Offer[] = [
-  {
-    id: '1',
-    title: 'Curso de Páscoa 2024',
-    description: 'Aprenda a fazer os ovos de colher que são tendência e fature alto.',
-    originalPrice: 147.0,
-    salePrice: 47.0,
-    imageId: 'exclusive-course',
-    link: '#',
-  },
-  {
-    id: '2',
-    title: 'Kit Ingredientes Premium',
-    description: 'Chocolate belga, favas de baunilha e mais para receitas inesquecíveis.',
-    originalPrice: 299.0,
-    salePrice: 199.0,
-    imageId: 'premium-ingredients',
-    link: '#',
-  },
-  {
-    id: '3',
-    title: 'Apostila Bolos Caseiros',
-    description: 'As melhores receitas de bolos fofinhos para o café da tarde.',
-    originalPrice: 97.0,
-    salePrice: 27.0,
-    imageId: 'cake-decorated',
-    link: '#',
-  },
-];
 
 const formatPrice = (price: number) => {
   return price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -70,13 +33,14 @@ export default function OffersPage() {
       <Carousel
         opts={{
           align: 'start',
-          loop: true,
+          loop: offersData.length > 2,
         }}
         className="w-full"
       >
         <CarouselContent>
-          {offers.map((offer) => {
+          {offersData.map((offer) => {
             const image = placeholderImages.find(img => img.id === offer.imageId);
+            const imageUrl = offer.imageUrl || image?.imageUrl;
             const discount = Math.round(((offer.originalPrice - offer.salePrice) / offer.originalPrice) * 100);
             return (
               <CarouselItem key={offer.id} className="md:basis-1/2 lg:basis-1/3">
@@ -87,13 +51,19 @@ export default function OffersPage() {
                         {discount}% OFF
                       </Badge>
                       <div className="relative aspect-video w-full">
-                        <Image
-                          src={image?.imageUrl || ''}
-                          alt={offer.title}
-                          fill
-                          className="object-cover"
-                          data-ai-hint={image?.imageHint || ''}
-                        />
+                        {imageUrl ? (
+                          <Image
+                            src={imageUrl}
+                            alt={offer.title}
+                            fill
+                            className="object-cover"
+                            data-ai-hint={image?.imageHint || ''}
+                          />
+                        ) : (
+                           <div className="flex h-full w-full items-center justify-center bg-muted">
+                            <span className="text-sm text-muted-foreground">Sem Imagem</span>
+                          </div>
+                        )}
                       </div>
                       <div className='p-6 w-full'>
                           <h3 className="text-lg font-semibold">{offer.title}</h3>
@@ -102,7 +72,11 @@ export default function OffersPage() {
                             <span className="text-xl font-bold text-primary">{formatPrice(offer.salePrice)}</span>
                             <span className="text-sm text-muted-foreground line-through">{formatPrice(offer.originalPrice)}</span>
                           </div>
-                          <Button className='w-full'>Aproveitar oferta</Button>
+                          <Button asChild className='w-full'>
+                            <Link href={offer.link} target='_blank'>
+                              Aproveitar oferta
+                            </Link>
+                          </Button>
                       </div>
                     </CardContent>
                   </Card>
