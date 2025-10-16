@@ -3,6 +3,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -73,6 +74,14 @@ export let ebooksData: Ebook[] = [
     imageUrl: 'https://i.imgur.com/SuWdSJn.jpg',
     driveUrl: '#',
     imageId: 'cupcakes-3'
+  },
+  {
+    id: '8',
+    title: 'Tortas Geladas',
+    description: 'Deliciosas receitas de tortas geladas para encantar a todos.',
+    imageUrl: 'https://i.imgur.com/6BesUXT.jpg',
+    driveUrl: '#',
+    imageId: 'tortas-geladas'
   }
 ];
 
