@@ -85,6 +85,14 @@ export let ebooksData: Ebook[] = [
     imageUrl: 'https://i.imgur.com/Vwj6q2Y.jpg',
     driveUrl: '#',
     imageId: 'bolo-vulcao'
+  },
+  {
+    id: '10',
+    title: 'Bônus Bolo no Palito',
+    description: 'Uma forma criativa e deliciosa de apresentar bolos em festas.',
+    imageUrl: 'https://i.imgur.com/3TJ0ReV.jpg',
+    driveUrl: '#',
+    imageId: 'bolo-no-palito'
   }
 ];
 
