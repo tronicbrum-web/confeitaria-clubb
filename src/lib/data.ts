@@ -50,7 +50,7 @@ export let ebooksData: Ebook[] = [
 
 
 // Courses
-export type Lesson = { id: string; title: string; videoId: string; duration: string; };
+export type Lesson = { id: string; title: string; videoId?: string; duration?: string; };
 export type Module = { id:string; title: string; lessons: Lesson[] };
 export type CourseDetails = {
   courseId: string;

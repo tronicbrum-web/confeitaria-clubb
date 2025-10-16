@@ -53,11 +53,12 @@ export function ManageCourses() {
       Array.prototype.push.apply(coursesData, updatedCourses);
 
     } else {
+      const newCourseId = Date.now().toString();
       const newCourse: Course = { 
-        id: Date.now().toString(), 
+        id: newCourseId, 
         ...formData, 
         imageId: 'placeholder',
-        link: `/courses/${Date.now().toString()}`
+        link: `/courses/${newCourseId}`
       };
       const updatedCourses = [...courses, newCourse];
       setCourses(updatedCourses);
