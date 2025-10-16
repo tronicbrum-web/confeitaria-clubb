@@ -95,6 +95,48 @@
       "description": "A variety of colorful and delicious donuts.",
       "imageUrl": "https://imgur.com/4ICYISi",
       "imageHint": "donuts"
+    },
+    {
+      "id": "recheios-secretos",
+      "description": "A jar of delicious secret filling.",
+      "imageUrl": "https://i.imgur.com/ujt6ZcE.jpg",
+      "imageHint": "secret filling"
+    },
+    {
+      "id": "brigadeiros-magnifico",
+      "description": "Gourmet brigadeiros, a Brazilian delicacy.",
+      "imageUrl": "https://i.imgur.com/wka2wdL.jpg",
+      "imageHint": "gourmet brigadeiro"
+    },
+    {
+      "id": "cupcakes-3",
+      "description": "A variety of delicious cupcakes.",
+      "imageUrl": "https://i.imgur.com/SuWdSJn.jpg",
+      "imageHint": "delicious cupcakes"
+    },
+    {
+      "id": "tortas-geladas",
+      "description": "A delicious cold pie.",
+      "imageUrl": "https://i.imgur.com/6BesUXT.jpg",
+      "imageHint": "cold pie"
+    },
+    {
+      "id": "bolo-vulcao",
+      "description": "A delicious volcano cake.",
+      "imageUrl": "https://i.imgur.com/Vwj6q2Y.jpg",
+      "imageHint": "volcano cake"
+    },
+    {
+      "id": "bolo-no-palito",
+      "description": "A delicious cake on a stick.",
+      "imageUrl": "https://i.imgur.com/3TJ0ReV.jpg",
+      "imageHint": "cake on a stick"
+    },
+    {
+      "id": "mini-pudim",
+      "description": "A delicious mini pudding.",
+      "imageUrl": "https://i.imgur.com/pSxkQNY.jpg",
+      "imageHint": "mini pudding"
     }
   ]
 }

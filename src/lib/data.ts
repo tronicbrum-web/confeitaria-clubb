@@ -93,6 +93,14 @@ export let ebooksData: Ebook[] = [
     imageUrl: 'https://i.imgur.com/3TJ0ReV.jpg',
     driveUrl: '#',
     imageId: 'bolo-no-palito'
+  },
+  {
+    id: '11',
+    title: 'Bônus Mini Pudim',
+    description: 'Aprenda a fazer mini pudins deliciosos e perfeitos para vender.',
+    imageUrl: 'https://i.imgur.com/pSxkQNY.jpg',
+    driveUrl: '#',
+    imageId: 'mini-pudim'
   }
 ];
 
