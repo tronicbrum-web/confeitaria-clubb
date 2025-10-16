@@ -31,6 +31,12 @@
       "imageHint": "kitchen mixer"
     },
     {
+      "id": "geladinho-filler",
+      "description": "A machine to easily fill ice pop bags.",
+      "imageUrl": "https://picsum.photos/seed/filler/600/600",
+      "imageHint": "liquid filler"
+    },
+    {
       "id": "baking-kit",
       "description": "A complete kit for beginner bakers.",
       "imageUrl": "https://picsum.photos/seed/bakingkit/600/600",

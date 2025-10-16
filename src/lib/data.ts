@@ -180,6 +180,14 @@ export let productsData: Product[] = [
     link: '#',
     imageUrl: 'https://i.imgur.com/jOdRmVe.jpg',
   },
+  {
+    id: '2',
+    title: 'Envasadora de Geladinho Gourmet',
+    description: 'Encha seus saquinhos de geladinho de forma rápida, prática e sem sujeira.',
+    imageId: 'geladinho-filler',
+    link: '#',
+    imageUrl: 'https://i.imgur.com/qJJ4pJI.jpg',
+  }
 ];
 
 // Offers
