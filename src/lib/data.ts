@@ -46,6 +46,14 @@ export let ebooksData: Ebook[] = [
     driveUrl: 'https://drive.google.com/file/d/1fIfJlKrIJEyDhDkERi0xa6blswguqnzV/view?usp=drivesdk',
     imageId: 'chocolate-truffles'
   },
+  {
+    id: '5',
+    title: 'Recheios Secretos',
+    description: 'Descubra os recheios que vão transformar seus bolos e doces.',
+    imageUrl: 'https://i.imgur.com/MY0xW6K.jpg',
+    driveUrl: '#',
+    imageId: 'recheios-secretos'
+  },
 ];
 
 
