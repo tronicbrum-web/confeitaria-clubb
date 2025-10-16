@@ -77,6 +77,14 @@ export let ebooksData: Ebook[] = [
     imageUrl: 'https://i.imgur.com/6BesUXT.jpg',
     driveUrl: '#',
     imageId: 'tortas-geladas'
+  },
+  {
+    id: '9',
+    title: 'Bônus Bolo Vulcão',
+    description: 'Receitas irresistíveis de bolo vulcão para surpreender.',
+    imageUrl: 'https://i.imgur.com/Vwj6q2Y.jpg',
+    driveUrl: '#',
+    imageId: 'bolo-vulcao'
   }
 ];
 
