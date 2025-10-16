@@ -110,6 +110,14 @@ export let coursesData: Course[] = [
     imageUrl: 'https://i.imgur.com/yadEvkt.jpg',
     link: '/courses/1'
   },
+  {
+    id: '2',
+    title: 'Recheios que não vão ao fogo',
+    description: 'Aprenda a fazer recheios deliciosos e práticos que não precisam ir ao fogo.',
+    imageId: 'buttercream-cake',
+    imageUrl: 'https://picsum.photos/seed/buttercream/600/600',
+    link: '/courses/2'
+  }
 ];
 
 // Use 'let' to make the array mutable across modules
