@@ -51,7 +51,7 @@ export let ebooksData: Ebook[] = [
     id: '5',
     title: 'Recheios Secretos',
     description: 'Descubra os recheios que vão transformar seus bolos e doces.',
-    imageUrl: 'https://i.imgur.com/g0oydSw.jpg', // Corrected Image
+    imageUrl: 'https://i.imgur.com/ujt6ZcE.jpg',
     driveUrl: '#',
     imageId: 'recheios-secretos'
   },
