@@ -114,8 +114,8 @@ export let coursesData: Course[] = [
     id: '2',
     title: 'Recheios que não vão ao fogo',
     description: 'Aprenda a fazer recheios deliciosos e práticos que não precisam ir ao fogo.',
-    imageId: 'buttercream-cake',
-    imageUrl: 'https://picsum.photos/seed/buttercream/600/600',
+    imageId: 'recheios-secretos',
+    imageUrl: 'https://i.imgur.com/ujt6ZcE.jpg',
     link: '/courses/2'
   }
 ];
