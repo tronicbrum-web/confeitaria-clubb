@@ -44,7 +44,7 @@ export default function DashboardPage() {
               description={item.description}
               imageUrl={item.imageUrl || ''}
               imageHint={image?.imageHint || ''}
-              link={'#'}
+              link={item.driveUrl}
             />
           )
         })}
