@@ -1,5 +1,6 @@
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -54,6 +55,14 @@ export let ebooksData: Ebook[] = [
     imageUrl: 'https://i.imgur.com/ujt6ZcE.jpg',
     driveUrl: '#',
     imageId: 'recheios-secretos'
+  },
+  {
+    id: '6',
+    title: 'Brigadeiros Magnífico',
+    description: 'Aprenda a fazer brigadeiros gourmet que são pura arte e sabor.',
+    imageUrl: 'https://i.imgur.com/wka2wdL.jpg',
+    driveUrl: '#',
+    imageId: 'brigadeiros-magnifico'
   },
 ];
 
