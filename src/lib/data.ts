@@ -187,6 +187,14 @@ export let productsData: Product[] = [
     imageId: 'geladinho-filler',
     link: '#',
     imageUrl: 'https://i.imgur.com/qJJ4pJI.jpg',
+  },
+  {
+    id: '3',
+    title: 'Placa Porcionadora de Doces',
+    description: 'Placa para porcionar doces e brigadeiros. 45 furos de 13g.',
+    imageId: 'baking-tools',
+    link: '#',
+    imageUrl: 'https://picsum.photos/seed/doceplaca/600/400',
   }
 ];
 
