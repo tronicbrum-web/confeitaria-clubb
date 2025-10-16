@@ -1,9 +1,4 @@
 
-
-
-
-
-
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -70,7 +65,7 @@ export let ebooksData: Ebook[] = [
   {
     id: '7',
     title: 'Cupcakes Gourmet',
-    description: 'Aprenda a fazer cupcakes incríveis com este terceiro volume de receitas.',
+    description: 'Desvende os segredos dos cupcakes gourmet e crie pequenas obras de arte comestíveis.',
     imageUrl: 'https://i.imgur.com/SuWdSJn.jpg',
     driveUrl: '#',
     imageId: 'cupcakes-3'
