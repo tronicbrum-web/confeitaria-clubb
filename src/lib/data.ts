@@ -15,6 +15,14 @@ export type Ebook = {
 // Use 'let' to make the array mutable across modules
 export let ebooksData: Ebook[] = [
   {
+    id: '5',
+    title: 'Recheios Secretos',
+    description: 'Descubra os recheios que vão transformar seus bolos e doces.',
+    imageUrl: 'https://i.imgur.com/ujt6ZcE.jpg',
+    driveUrl: '#',
+    imageId: 'recheios-secretos'
+  },
+  {
     id: '1',
     title: 'E-book de Geladinho Gourmet',
     description: 'Aprenda a fazer geladinhos gourmet incríveis e lucrativos com receitas exclusivas.',
@@ -45,14 +53,6 @@ export let ebooksData: Ebook[] = [
     imageUrl: 'https://i.imgur.com/g0oydSw.jpg',
     driveUrl: 'https://drive.google.com/file/d/1fIfJlKrIJEyDhDkERi0xa6blswguqnzV/view?usp=drivesdk',
     imageId: 'chocolate-truffles'
-  },
-  {
-    id: '5',
-    title: 'Recheios Secretos',
-    description: 'Descubra os recheios que vão transformar seus bolos e doces.',
-    imageUrl: 'https://i.imgur.com/ujt6ZcE.jpg',
-    driveUrl: '#',
-    imageId: 'recheios-secretos'
   },
   {
     id: '6',
@@ -190,7 +190,7 @@ export let productsData: Product[] = [
   },
   {
     id: '3',
-    title: 'Placa Porcionadora de Doces',
+    title: 'PLACA PORCIONADORA DE DOCES E BRIGADEIRO',
     description: 'Placa para porcionar doces e brigadeiros. 45 furos de 13g.',
     imageId: 'baking-tools',
     link: '#',
