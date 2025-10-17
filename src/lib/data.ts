@@ -1,11 +1,4 @@
 
-
-
-
-
-
-
-
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -205,8 +198,8 @@ export let allCourseContent: CourseDetails[] = [
             id: 'm2-1',
             title: 'Módulo 1: Introdução',
             lessons: [
-                { id: 'l2-2', title: 'Introdução', videoId: 'eARk67BNF4w', duration: '05:00' },
-                { id: 'l2-1', title: 'Chantininho de Chocolate', videoId: 'eARk67BNF4w', duration: '05:00' },
+                { id: 'l2-1', title: 'Introdução', videoId: 'eARk67BNF4w', duration: '05:00' },
+                { id: 'l2-2', title: 'Chantininho de Chocolate', videoId: 'eARk67BNF4w', duration: '05:00' },
             ]
         }
     ],

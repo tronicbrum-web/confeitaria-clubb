@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { notFound, useParams } from 'next/navigation';
-import { Check, ArrowLeft, ArrowRight, Video } from 'lucide-react';
+import { Check, ArrowLeft, ArrowRight, Video, FileText } from 'lucide-react';
 import { coursesData, allCourseContent, type Lesson, type CourseDetails } from '@/lib/data';
 
 import {
@@ -192,65 +192,82 @@ export default function CourseDetailPage() {
       <main className="flex-1 p-4 md:p-8 flex flex-col pb-24">
         <div className="max-w-4xl mx-auto flex-grow w-full">
           {displayedVideoId ? (
-            <>
-              <div className="aspect-video w-full bg-black rounded-lg overflow-hidden shadow-lg">
-                <iframe
-                    className="w-full h-full"
-                    src={`https://www.youtube.com/embed/${displayedVideoId}?autoplay=1&modestbranding=1&rel=0`}
-                    title={`Vídeo da aula: ${displayedTitle}`}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                ></iframe>
-              </div>
-              <div className="mt-6 flex flex-col md:flex-row justify-between items-start md:items-center">
-                  <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+            <div className="aspect-video w-full bg-black rounded-lg overflow-hidden shadow-lg">
+              <iframe
+                  className="w-full h-full"
+                  src={`https://www.youtube.com/embed/${displayedVideoId}?autoplay=1&modestbranding=1&rel=0`}
+                  title={`Vídeo da aula: ${displayedTitle}`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+              ></iframe>
+            </div>
+          ) : (
+            isWelcome && (
+              <div className="bg-background p-6 rounded-lg shadow-sm">
+                 <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground mb-4">
                     {displayedTitle}
                   </h1>
-                  {!isWelcome && selectedLesson && (
-                   <Button onClick={toggleCompleteLesson} className="mt-4 md:mt-0 min-w-[220px]">
-                      {isCurrentLessonCompleted ? (
-                        <>
-                          <Check className="mr-2 h-4 w-4" />
-                          Aula Concluída
-                        </>
-                      ) : (
-                        'Marcar como concluída'
-                      )}
-                    </Button>
-                   )}
-                   {isWelcome && (
-                      <Button onClick={startCourse} className="mt-4 md:mt-0">
-                        Começar Curso
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </Button>
-                   )}
-              </div>
-              {isWelcome && (
-               <div
-                  className="mt-6 prose prose-stone dark:prose-invert max-w-none text-muted-foreground"
+                <div
+                  className="prose prose-stone dark:prose-invert max-w-none text-muted-foreground"
                   dangerouslySetInnerHTML={{ __html: content.welcomeText }}
                 />
-              )}
-              {!isWelcome && (
-                <div className="mt-8 pt-6 border-t flex justify-between items-center">
-                    <Button variant="outline" onClick={goToPreviousLesson} disabled={!previousLesson}>
-                    <ArrowLeft className="mr-2 h-4 w-4" />
-                    Aula Anterior
-                    </Button>
-                    <Button onClick={goToNextLesson} disabled={!nextLesson}>
-                    Próxima Aula
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
+              </div>
+            )
+          )}
+          
+          {!isWelcome && selectedLesson && !selectedLesson.videoId && (
+               <div className="flex flex-col items-center justify-center h-full text-center bg-background p-6 rounded-lg shadow-sm">
+                    <FileText className="w-12 h-12 text-muted-foreground/50 mb-4" />
+                    <h2 className="text-xl font-semibold">Conteúdo em Texto</h2>
+                    <p className="text-muted-foreground mt-2">Esta aula contém apenas material de leitura.</p>
                 </div>
+          )}
+
+          <div className="mt-6 flex flex-col md:flex-row justify-between items-start md:items-center">
+              {!isWelcome && selectedLesson ? (
+                <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                    {displayedTitle}
+                </h1>
+              ): null}
+
+              {!isWelcome && selectedLesson && (
+                <Button onClick={toggleCompleteLesson} className="mt-4 md:mt-0 min-w-[220px]">
+                  {isCurrentLessonCompleted ? (
+                    <>
+                      <Check className="mr-2 h-4 w-4" />
+                      Aula Concluída
+                    </>
+                  ) : (
+                    'Marcar como concluída'
+                  )}
+                </Button>
               )}
-            </>
-          ) : (
-             <div className="flex flex-col items-center justify-center h-full text-center">
+              {isWelcome && (
+                  <Button onClick={startCourse} className="mt-4 w-full">
+                    Começar Curso
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+              )}
+          </div>
+          
+          {!isWelcome && selectedLesson ? (
+            <div className="mt-8 pt-6 border-t flex justify-between items-center">
+                <Button variant="outline" onClick={goToPreviousLesson} disabled={!previousLesson}>
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Aula Anterior
+                </Button>
+                <Button onClick={goToNextLesson} disabled={!nextLesson}>
+                Próxima Aula
+                <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+            </div>
+          ) : !displayedVideoId && !isWelcome ? (
+             <div className="flex flex-col items-center justify-center h-full text-center mt-8">
                 <Video className="w-16 h-16 text-muted-foreground/50 mb-4" />
                 <h2 className="text-xl font-semibold">Selecione uma aula para começar</h2>
                 <p className="text-muted-foreground">Navegue pelos módulos na barra lateral para iniciar seus estudos.</p>
             </div>
-          )}
+          ) : null}
         </div>
       </main>
     </div>
