@@ -9,7 +9,7 @@ import {
   DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { type ReactNode } from 'react';
 
 type PdfViewerProps = {
@@ -31,20 +31,19 @@ export function PdfViewer({ driveUrl, title, children }: PdfViewerProps) {
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="max-w-4xl h-[90vh] flex flex-col p-0">
-        <DialogHeader className="p-4 border-b flex-row flex justify-between items-center">
-          <DialogTitle>{title}</DialogTitle>
-          <DialogClose asChild>
-            <Button variant="ghost" size="icon">
-              <X className="h-4 w-4" />
-            </Button>
-          </DialogClose>
-        </DialogHeader>
-        <div className="flex-1 w-full h-full">
+      <DialogContent className="max-w-full w-full h-full max-h-full flex flex-col p-0 sm:p-4">
+        <DialogClose asChild>
+          <Button variant="ghost" size="icon" className="absolute top-2 right-2 z-50 bg-background/50 hover:bg-background rounded-full">
+            <X className="h-5 w-5" />
+            <span className="sr-only">Fechar</span>
+          </Button>
+        </DialogClose>
+        <div className="flex-1 w-full h-full pt-8 sm:pt-0 sm:rounded-lg overflow-hidden">
           <iframe
             src={driveUrl}
             className="w-full h-full border-0"
             allow="autoplay"
+            title={`Visualizador de PDF: ${title}`}
           ></iframe>
         </div>
       </DialogContent>
