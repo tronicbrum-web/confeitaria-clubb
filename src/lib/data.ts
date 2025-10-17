@@ -1,5 +1,6 @@
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -20,7 +21,7 @@ export let ebooksData: Ebook[] = [
     title: 'Recheios Secretos',
     description: 'Descubra os recheios que vão transformar seus bolos e doces.',
     imageUrl: 'https://i.imgur.com/ujt6ZcE.jpg',
-    driveUrl: '#',
+    driveUrl: 'https://drive.google.com/file/d/195zilbvoxUSudXblc23sbijxT58YzVtm/preview',
     imageId: 'recheios-secretos'
   },
   {
