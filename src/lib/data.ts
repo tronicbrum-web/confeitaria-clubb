@@ -27,7 +27,7 @@ export let ebooksData: Ebook[] = [
     title: 'E-book de Geladinho Gourmet',
     description: 'Aprenda a fazer geladinhos gourmet incríveis e lucrativos com receitas exclusivas.',
     imageUrl: 'https://i.imgur.com/yadEvkt.jpg',
-    driveUrl: '#',
+    driveUrl: 'https://drive.google.com/file/d/1GaNlA32gV8Lb8r2YbpIzehtjBCde7o-A/preview',
     imageId: 'geladinho-gourmet'
   },
   {

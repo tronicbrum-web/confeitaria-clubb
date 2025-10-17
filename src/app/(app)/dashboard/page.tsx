@@ -7,6 +7,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Users, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { PdfViewer } from '@/components/dashboard/PdfViewer';
 
 export default function DashboardPage() {
   return (
@@ -45,6 +46,7 @@ export default function DashboardPage() {
               imageUrl={item.imageUrl || ''}
               imageHint={image?.imageHint || ''}
               link={item.driveUrl}
+              isPdf={true}
             />
           )
         })}

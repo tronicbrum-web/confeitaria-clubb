@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { PdfViewer } from './PdfViewer';
 
 type ContentCardProps = {
   title: string;
@@ -12,20 +13,21 @@ type ContentCardProps = {
   imageUrl: string;
   imageHint: string;
   link: string;
+  isPdf?: boolean;
 };
 
-export function ContentCard({ title, description, imageUrl, imageHint, link }: ContentCardProps) {
-  return (
+export function ContentCard({ title, description, imageUrl, imageHint, link, isPdf = false }: ContentCardProps) {
+  
+  const cardContent = (
     <Card className="flex flex-col overflow-hidden bg-card/70 backdrop-blur-sm transition-all hover:bg-card/90 hover:scale-105 hover:shadow-2xl hover:shadow-primary/10">
       <CardHeader className="p-0">
-        <div className="relative w-full rounded-t-lg">
+        <div className="relative w-full aspect-[3/2]">
           {imageUrl ? (
             <Image 
               src={imageUrl} 
-              alt={description} 
-              width={600}
-              height={400}
-              className="object-contain rounded-t-lg w-full h-auto"
+              alt={title}
+              fill
+              className="object-cover rounded-t-lg"
               data-ai-hint={imageHint}
             />
           ) : (
@@ -40,13 +42,25 @@ export function ContentCard({ title, description, imageUrl, imageHint, link }: C
         <p className="text-sm text-muted-foreground">{description}</p>
       </CardContent>
       <CardFooter className="p-4 pt-0">
-        <Button asChild className="w-full">
-          <Link href={link}>
-            Ver Conteúdo
-            <ArrowRight className="ml-2" />
-          </Link>
+        <Button className="w-full">
+          Ver Conteúdo
+          <ArrowRight className="ml-2" />
         </Button>
       </CardFooter>
     </Card>
+  );
+
+  if (isPdf) {
+    return (
+        <PdfViewer driveUrl={link} title={title}>
+            {cardContent}
+        </PdfViewer>
+    )
+  }
+
+  return (
+    <Link href={link} passHref>
+      {cardContent}
+    </Link>
   );
 }
