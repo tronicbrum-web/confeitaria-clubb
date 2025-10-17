@@ -59,7 +59,7 @@ export let ebooksData: Ebook[] = [
     title: 'Brigadeiros Magnífico',
     description: 'Aprenda a fazer brigadeiros gourmet que são pura arte e sabor.',
     imageUrl: 'https://i.imgur.com/wka2wdL.jpg',
-    driveUrl: '#',
+    driveUrl: 'https://drive.google.com/file/d/1-kpvFVnrYTwanPZ6Y68qUnmGhzbls5pT/preview',
     imageId: 'brigadeiros-magnifico'
   },
   {
