@@ -67,7 +67,7 @@ export let ebooksData: Ebook[] = [
     title: 'Cupcakes Gourmet',
     description: 'Desvende os segredos dos cupcakes gourmet e crie pequenas obras de arte comestíveis.',
     imageUrl: 'https://i.imgur.com/SuWdSJn.jpg',
-    driveUrl: '#',
+    driveUrl: 'https://drive.google.com/file/d/1FFbvA2MZip5oDReL3o8mnaGlKnYcICNS/preview',
     imageId: 'cupcakes-3'
   },
   {
