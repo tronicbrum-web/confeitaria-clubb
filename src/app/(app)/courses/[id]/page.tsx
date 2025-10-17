@@ -211,6 +211,10 @@ export default function CourseDetailPage() {
                   className="prose prose-stone dark:prose-invert max-w-none text-muted-foreground"
                   dangerouslySetInnerHTML={{ __html: content.welcomeText }}
                 />
+                 <Button onClick={startCourse} className="mt-6 w-full md:w-auto">
+                    Começar Curso
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
               </div>
             )
           )}
@@ -242,7 +246,7 @@ export default function CourseDetailPage() {
                   )}
                 </Button>
               )}
-              {isWelcome && (
+              {isWelcome && displayedVideoId && (
                   <Button onClick={startCourse} className="mt-4 w-full">
                     Começar Curso
                     <ArrowRight className="ml-2 h-4 w-4" />
