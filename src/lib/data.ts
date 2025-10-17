@@ -35,7 +35,7 @@ export let ebooksData: Ebook[] = [
     title: 'Receitas de Sorvete',
     description: 'Deliciosas e refrescantes receitas de sorvete para todos os gostos.',
     imageUrl: 'https://i.imgur.com/MY0xW6K.jpg',
-    driveUrl: '#',
+    driveUrl: 'https://drive.google.com/file/d/1Lwif4AzKIaf5THhJSoDhhBIoy_HWUNrq/preview',
     imageId: 'ice-cream-recipes'
   },
   {
