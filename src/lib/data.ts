@@ -5,6 +5,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -20,14 +21,6 @@ export type Ebook = {
 
 // Use 'let' to make the array mutable across modules
 export let ebooksData: Ebook[] = [
-  {
-    id: '5',
-    title: 'Recheios Secretos',
-    description: 'Descubra os recheios que vão transformar seus bolos e doces.',
-    imageUrl: 'https://i.imgur.com/ujt6ZcE.jpg',
-    driveUrl: 'https://drive.google.com/file/d/195zilbvoxUSudXblc23sbijxT58YzVtm/preview',
-    imageId: 'recheios-secretos'
-  },
   {
     id: '1',
     title: 'E-book de Geladinho Gourmet',
@@ -59,6 +52,14 @@ export let ebooksData: Ebook[] = [
     imageUrl: 'https://i.imgur.com/g0oydSw.jpg',
     driveUrl: 'https://drive.google.com/file/d/1vTOM6z3xQrHuWUAAflaj_qu-NaS41TvI/preview',
     imageId: 'chocolate-truffles'
+  },
+  {
+    id: '5',
+    title: 'Recheios Secretos',
+    description: 'Descubra os recheios que vão transformar seus bolos e doces.',
+    imageUrl: 'https://i.imgur.com/ujt6ZcE.jpg',
+    driveUrl: 'https://drive.google.com/file/d/195zilbvoxUSudXblc23sbijxT58YzVtm/preview',
+    imageId: 'recheios-secretos'
   },
   {
     id: '6',
@@ -204,7 +205,8 @@ export let allCourseContent: CourseDetails[] = [
             id: 'm2-1',
             title: 'Módulo 1: Introdução',
             lessons: [
-                { id: 'l2-1', title: 'Introdução aos Recheios', videoId: 'eARk67BNF4w', duration: '05:00' },
+                { id: 'l2-2', title: 'Introdução', videoId: 'eARk67BNF4w', duration: '05:00' },
+                { id: 'l2-1', title: 'Chantininho de Chocolate', videoId: 'eARk67BNF4w', duration: '05:00' },
             ]
         }
     ],
@@ -263,7 +265,6 @@ export type Offer = {
   salePrice: number;
   imageId: string;
   link: string;
-  imageUrl?: string;
   courseId?: string;
 };
 
