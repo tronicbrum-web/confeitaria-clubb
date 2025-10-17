@@ -19,7 +19,8 @@ type PdfViewerProps = {
 };
 
 export function PdfViewer({ driveUrl, title, children }: PdfViewerProps) {
-  if (driveUrl === '#') {
+  // If the link is a folder or not a preview, open in a new tab
+  if (!driveUrl.includes('/preview')) {
     return (
       <a href={driveUrl} target="_blank" rel="noopener noreferrer">
         {children}

@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "driver-all-books",
+      "description": "A digital library with many books.",
+      "imageUrl": "https://i.imgur.com/sH2vnct.jpg",
+      "imageHint": "digital library"
+    },
+    {
       "id": "cake-decorated",
       "description": "A beautifully decorated cake with floral arrangements.",
       "imageUrl": "https://picsum.photos/seed/cakedecorated/600/600",
