@@ -32,6 +32,9 @@ export function PdfViewer({ driveUrl, title, children }: PdfViewerProps) {
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="max-w-full w-full h-full max-h-full flex flex-col p-0 sm:p-4">
+         <DialogHeader className="sr-only">
+          <DialogTitle>{title}</DialogTitle>
+        </DialogHeader>
         <DialogClose asChild>
           <Button variant="ghost" size="icon" className="absolute top-2 right-2 z-50 bg-background/50 hover:bg-background rounded-full">
             <X className="h-5 w-5" />
