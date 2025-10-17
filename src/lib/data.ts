@@ -1,4 +1,5 @@
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -99,7 +100,7 @@ export let ebooksData: Ebook[] = [
     title: 'Bônus Mini Pudim',
     description: 'Aprenda a fazer mini pudins deliciosos e perfeitos para vender.',
     imageUrl: 'https://i.imgur.com/pSxkQNY.jpg',
-    driveUrl: '#',
+    driveUrl: 'https://drive.google.com/file/d/1CMTZvNfWatzlyr6N_qscahFHZDeGOz5f/preview',
     imageId: 'mini-pudim'
   }
 ];
