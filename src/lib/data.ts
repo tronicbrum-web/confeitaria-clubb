@@ -75,7 +75,7 @@ export let ebooksData: Ebook[] = [
     title: 'Tortas Geladas',
     description: 'Deliciosas receitas de tortas geladas para encantar a todos.',
     imageUrl: 'https://i.imgur.com/6BesUXT.jpg',
-    driveUrl: '#',
+    driveUrl: 'https://drive.google.com/file/d/1PPUCiVB8ZY2PHVKIu-17G-8ggKglQZr0/preview',
     imageId: 'tortas-geladas'
   },
   {
