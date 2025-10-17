@@ -3,6 +3,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -123,6 +124,7 @@ export type Module = { id:string; title: string; lessons: Lesson[] };
 export type CourseDetails = {
   courseId: string;
   welcomeVideoId: string;
+  welcomeText: string;
   modules: Module[];
 };
 
@@ -157,19 +159,60 @@ export let coursesData: Course[] = [
 ];
 
 // Use 'let' to make the array mutable across modules
-export let courseContent: CourseDetails = {
-  courseId: '1',
-  welcomeVideoId: 'L-2kIay9yYk', // Placeholder video
-  modules: [
-    {
-        id: 'm1',
-        title: 'Módulo 1: Começando do Zero',
-        lessons: [
-            { id: 'l1-1', title: 'Calda Base (Receita Universal)', videoId: '_8h4M0-P0c0', duration: '10:35' },
-        ]
-    }
-  ],
-};
+export let allCourseContent: CourseDetails[] = [
+  {
+    courseId: '1',
+    welcomeVideoId: 'L-2kIay9yYk', // Placeholder video
+    welcomeText: `<p className="font-semibold">Seja bem-vindo(a) ao incrível universo do Geladinhos Gourmet Lucrativos! Estamos empolgados em tê-lo(a) a bordo, pronto(a) para explorar e aprimorar suas habilidades culinárias de maneira deliciosa e lucrativa.</p>
+                <h3 className="text-foreground">Descubra seu Potencial Empreendedor: Geladinhos que Encantam e Lucram!</h3>
+                <p>Este curso foi cuidadosamente elaborado para transformar sua paixão por geladinhos em uma jornada de sucesso. Seja você um entusiasta da culinária ou um empreendedor em busca de uma nova oportunidade, o Geladinho Gourmet é uma escolha incrível.</p>
+                <h3 className="text-foreground">Possibilidades Ilimitadas para Renda Extra ou Principal</h3>
+                <p>Você já imaginou transformar sua paixão por fazer geladinhos em uma fonte de renda extra ou mesmo torná-la sua atividade principal? Com as habilidades que você desenvolverá ao longo deste curso, as possibilidades são verdadeiramente ilimitadas.</p>
+                <h3 className="text-foreground">O Que Você Encontrará no Curso:</h3>
+                <ul>
+                  <li><strong>Receitas Exclusivas:</strong> Desde os clássicos até versões especiais como alcoólicas, diet, low carb e sem lactose, você aprenderá receitas que encantarão todos os gostos.</li>
+                  <li><strong>Técnicas Avançadas:</strong> Dominar as técnicas certas é crucial no mundo dos geladinhos gourmet. Vamos guiá-lo(a) por cada passo, garantindo que seus produtos se destaquem.</li>
+                  <li><strong>Dicas de Negócio:</strong> Descubra estratégias para iniciar seu próprio negócio de geladinhos, desde a produção até a comercialização. Transforme sua paixão em lucro!</li>
+                </ul>
+                <h3 className="text-foreground">Seu Sucesso Começa Agora!</h3>
+                <p>Estamos animados para acompanhar sua jornada e ver o crescimento do seu negócio. Lembre-se, cada geladinho é uma oportunidade de encantar seus clientes e impulsionar sua renda.</p>
+                <p>Vamos começar essa jornada de sabor, empreendedorismo e sucesso juntos!</p>
+                <p><strong>Seja bem-vindo(a) ao Curso de Geladinho Gourmet Lucrativos.</strong></p>
+                <p><em>Atenciosamente,<br/>Equipe Geladinhos Gourmet.</em></p>`,
+    modules: [
+      {
+          id: 'm1',
+          title: 'Módulo 1: Começando do Zero',
+          lessons: [
+              { id: 'l1-1', title: 'Calda Base (Receita Universal)', videoId: '_8h4M0-P0c0', duration: '10:35' },
+          ]
+      }
+    ],
+  },
+  {
+    courseId: '2',
+    welcomeVideoId: 'eARk67BNF4w',
+    welcomeText: `<p className="font-semibold">Olá! Seja muito bem-vindo(a) ao curso "Recheios que não vão ao fogo"! Primeiramente, quero agradecer por você ter adquirido este material, que foi feito com muito carinho e dedicação.</p>
+                <p>Aqui você vai aprender receitas de recheios que são super práticos, pois não precisam ir ao fogo. Isso vai economizar seu tempo na cozinha e te permitir criar doces incríveis de forma muito mais rápida.</p>
+                <h3 className="text-foreground">O que você vai aprender</h3>
+                <p>Neste curso, vamos explorar diversas receitas de recheios versáteis que podem ser usados em bolos, tortas, cones trufados e muito mais. Prepare-se para soltar a imaginação!</p>
+                <p>Vamos começar?</p>
+                <p><em>Atenciosamente,<br/>Equipe Confeitaria Premium.</em></p>`,
+    modules: [
+        {
+            id: 'm2-1',
+            title: 'Módulo 1: Introdução',
+            lessons: [
+                { id: 'l2-1', title: 'Introdução aos Recheios', videoId: 'eARk67BNF4w', duration: '05:00' },
+            ]
+        }
+    ],
+  }
+];
+
+// This remains for admin module editing compatibility
+// Consider refactoring admin pages to use `allCourseContent`
+export let courseContent: CourseDetails = allCourseContent.find(c => c.courseId === '1')!;
 
 
 // Store Products

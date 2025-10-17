@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { notFound, useParams } from 'next/navigation';
 import { Check, ArrowLeft, ArrowRight, Video } from 'lucide-react';
-import { coursesData, courseContent, type Lesson } from '@/lib/course-data';
+import { coursesData, allCourseContent, type Lesson, type CourseDetails } from '@/lib/data';
 
 import {
   Collapsible,
@@ -15,7 +15,6 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { FullScreenLoader } from '@/components/shared/FullScreenLoader';
 
-// --- Dados agora são importados de @/lib/course-data ---
 type Course = typeof coursesData[0];
 
 export default function CourseDetailPage() {
@@ -23,9 +22,10 @@ export default function CourseDetailPage() {
   const id = params.id as string;
   
   const [course, setCourse] = React.useState<Course | null>(null);
+  const [content, setContent] = React.useState<CourseDetails | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
   const [selectedLesson, setSelectedLesson] = React.useState<Lesson | null>(null);
-  const [isWelcome, setIsWelcome] = React.useState(true); // Estado para controlar a tela de boas-vindas
+  const [isWelcome, setIsWelcome] = React.useState(true);
   const [activeModuleId, setActiveModuleId] = React.useState<string | null>(null);
   const [completedLessons, setCompletedLessons] = React.useState<Set<string>>(() => {
     if (typeof window !== 'undefined') {
@@ -37,9 +37,11 @@ export default function CourseDetailPage() {
 
   React.useEffect(() => {
     const foundCourse = coursesData.find(c => c.id === id);
-    if (foundCourse && courseContent.courseId === id) {
+    const foundContent = allCourseContent.find(c => c.courseId === id);
+
+    if (foundCourse && foundContent) {
       setCourse(foundCourse);
-      // A página agora começa na tela de boas-vindas por padrão (isWelcome = true)
+      setContent(foundContent);
     }
     setIsLoading(false);
   }, [id]);
@@ -51,8 +53,8 @@ export default function CourseDetailPage() {
   }, [completedLessons, id]);
 
   const allLessons: Lesson[] = React.useMemo(
-    () => courseContent.modules.flatMap(module => module.lessons),
-    []
+    () => content?.modules.flatMap(module => module.lessons) || [],
+    [content]
   );
 
   const totalLessons = allLessons.length;
@@ -61,7 +63,7 @@ export default function CourseDetailPage() {
   const handleLessonClick = (lesson: Lesson, moduleId: string) => {
     setSelectedLesson(lesson);
     setActiveModuleId(moduleId);
-    setIsWelcome(false); // Sai da tela de boas-vindas ao selecionar uma aula
+    setIsWelcome(false);
   };
   
   const goToNextLesson = () => {
@@ -69,7 +71,7 @@ export default function CourseDetailPage() {
     const currentIndex = allLessons.findIndex(l => l.id === selectedLesson.id);
     if (currentIndex < allLessons.length - 1) {
       const nextLesson = allLessons[currentIndex + 1];
-      const nextModule = courseContent.modules.find(m => m.lessons.some(l => l.id === nextLesson.id));
+      const nextModule = content?.modules.find(m => m.lessons.some(l => l.id === nextLesson.id));
       setSelectedLesson(nextLesson);
       if (nextModule) {
         setActiveModuleId(nextModule.id);
@@ -82,7 +84,7 @@ export default function CourseDetailPage() {
     const currentIndex = allLessons.findIndex(l => l.id === selectedLesson.id);
     if (currentIndex > 0) {
        const prevLesson = allLessons[currentIndex - 1];
-       const prevModule = courseContent.modules.find(m => m.lessons.some(l => l.id === prevLesson.id));
+       const prevModule = content?.modules.find(m => m.lessons.some(l => l.id === prevLesson.id));
        setSelectedLesson(prevLesson);
        if (prevModule) {
         setActiveModuleId(prevModule.id);
@@ -98,7 +100,6 @@ export default function CourseDetailPage() {
       newCompletedLessons.delete(selectedLesson.id);
     } else {
       newCompletedLessons.add(selectedLesson.id);
-       // Auto-avança para a próxima lição ao completar
       goToNextLesson();
     }
     setCompletedLessons(newCompletedLessons);
@@ -117,9 +118,9 @@ export default function CourseDetailPage() {
   const isCurrentLessonCompleted = selectedLesson ? completedLessons.has(selectedLesson.id) : false;
 
   const startCourse = () => {
-    if (courseContent.modules.length > 0 && courseContent.modules[0].lessons.length > 0) {
-      const firstLesson = courseContent.modules[0].lessons[0];
-      handleLessonClick(firstLesson, courseContent.modules[0].id);
+    if (content && content.modules.length > 0 && content.modules[0].lessons.length > 0) {
+      const firstLesson = content.modules[0].lessons[0];
+      handleLessonClick(firstLesson, content.modules[0].id);
     }
   }
 
@@ -127,16 +128,15 @@ export default function CourseDetailPage() {
     return <FullScreenLoader />;
   }
 
-  if (!course) {
+  if (!course || !content) {
     notFound();
   }
 
-  const displayedVideoId = isWelcome ? courseContent.welcomeVideoId : selectedLesson?.videoId;
+  const displayedVideoId = isWelcome ? content.welcomeVideoId : selectedLesson?.videoId;
   const displayedTitle = isWelcome ? 'Bem-vindo(a)!' : selectedLesson?.title;
 
   return (
     <div className="flex h-full min-h-[calc(100vh-4rem)] bg-muted/40">
-      {/* Sidebar de Módulos */}
       <aside className="hidden md:flex flex-col w-80 min-w-80 border-r bg-background">
         <div className="p-4 border-b">
           <h2 className="text-lg font-semibold truncate">{course.title}</h2>
@@ -145,7 +145,7 @@ export default function CourseDetailPage() {
         </div>
         <div className="flex-1 overflow-y-auto">
           <div className="p-2">
-            {courseContent.modules.map((module) => (
+            {content.modules.map((module) => (
               <Collapsible key={module.id} defaultOpen className="mb-2">
                 <CollapsibleTrigger className={cn(
                     "w-full text-left p-2 font-semibold text-sm hover:bg-muted rounded-md",
@@ -189,7 +189,6 @@ export default function CourseDetailPage() {
         </div>
       </aside>
 
-      {/* Conteúdo Principal */}
       <main className="flex-1 p-4 md:p-8 flex flex-col pb-24">
         <div className="max-w-4xl mx-auto flex-grow w-full">
           {displayedVideoId ? (
@@ -227,24 +226,10 @@ export default function CourseDetailPage() {
                    )}
               </div>
               {isWelcome && (
-               <div className="mt-6 prose prose-stone dark:prose-invert max-w-none text-muted-foreground">
-                <p className="font-semibold">Seja bem-vindo(a) ao incrível universo do Geladinhos Gourmet Lucrativos! Estamos empolgados em tê-lo(a) a bordo, pronto(a) para explorar e aprimorar suas habilidades culinárias de maneira deliciosa e lucrativa.</p>
-                <h3 className="text-foreground">Descubra seu Potencial Empreendedor: Geladinhos que Encantam e Lucram!</h3>
-                <p>Este curso foi cuidadosamente elaborado para transformar sua paixão por geladinhos em uma jornada de sucesso. Seja você um entusiasta da culinária ou um empreendedor em busca de uma nova oportunidade, o Geladinho Gourmet é uma escolha incrível.</p>
-                <h3 className="text-foreground">Possibilidades Ilimitadas para Renda Extra ou Principal</h3>
-                <p>Você já imaginou transformar sua paixão por fazer geladinhos em uma fonte de renda extra ou mesmo torná-la sua atividade principal? Com as habilidades que você desenvolverá ao longo deste curso, as possibilidades são verdadeiramente ilimitadas.</p>
-                <h3 className="text-foreground">O Que Você Encontrará no Curso:</h3>
-                <ul>
-                  <li><strong>Receitas Exclusivas:</strong> Desde os clássicos até versões especiais como alcoólicas, diet, low carb e sem lactose, você aprenderá receitas que encantarão todos os gostos.</li>
-                  <li><strong>Técnicas Avançadas:</strong> Dominar as técnicas certas é crucial no mundo dos geladinhos gourmet. Vamos guiá-lo(a) por cada passo, garantindo que seus produtos se destaquem.</li>
-                  <li><strong>Dicas de Negócio:</strong> Descubra estratégias para iniciar seu próprio negócio de geladinhos, desde a produção até a comercialização. Transforme sua paixão em lucro!</li>
-                </ul>
-                <h3 className="text-foreground">Seu Sucesso Começa Agora!</h3>
-                <p>Estamos animados para acompanhar sua jornada e ver o crescimento do seu negócio. Lembre-se, cada geladinho é uma oportunidade de encantar seus clientes e impulsionar sua renda.</p>
-                <p>Vamos começar essa jornada de sabor, empreendedorismo e sucesso juntos!</p>
-                <p><strong>Seja bem-vindo(a) ao Curso de Geladinho Gourmet Lucrativos.</strong></p>
-                <p><em>Atenciosamente,<br/>Equipe Geladinhos Gourmet.</em></p>
-              </div>
+               <div
+                  className="mt-6 prose prose-stone dark:prose-invert max-w-none text-muted-foreground"
+                  dangerouslySetInnerHTML={{ __html: content.welcomeText }}
+                />
               )}
               {!isWelcome && (
                 <div className="mt-8 pt-6 border-t flex justify-between items-center">
