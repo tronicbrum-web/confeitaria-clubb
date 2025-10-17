@@ -4,6 +4,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -191,7 +192,7 @@ export let allCourseContent: CourseDetails[] = [
   },
   {
     courseId: '2',
-    welcomeVideoId: 'eARk67BNF4w',
+    welcomeVideoId: '',
     welcomeText: `<p className="font-semibold">Olá! Seja muito bem-vindo(a) ao curso "Recheios que não vão ao fogo"! Primeiramente, quero agradecer por você ter adquirido este material, que foi feito com muito carinho e dedicação.</p>
                 <p>Aqui você vai aprender receitas de recheios que são super práticos, pois não precisam ir ao fogo. Isso vai economizar seu tempo na cozinha e te permitir criar doces incríveis de forma muito mais rápida.</p>
                 <h3 className="text-foreground">O que você vai aprender</h3>
