@@ -2,6 +2,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -17,14 +18,6 @@ export type Ebook = {
 
 // Use 'let' to make the array mutable across modules
 export let ebooksData: Ebook[] = [
-  {
-    id: 'driver-all',
-    title: 'Driver Todos os Livros',
-    description: 'Acesse todos os livros em um só lugar.',
-    imageUrl: 'https://i.imgur.com/sH2vnct.jpg',
-    driveUrl: 'https://drive.google.com/drive/folders/1GO3X7OsTc28jRAH4TbJMhix4iveaO9Dl',
-    imageId: 'driver-all-books'
-  },
   {
     id: '5',
     title: 'Recheios Secretos',
@@ -112,6 +105,14 @@ export let ebooksData: Ebook[] = [
     imageUrl: 'https://i.imgur.com/pSxkQNY.jpg',
     driveUrl: 'https://drive.google.com/file/d/1CMTZvNfWatzlyr6N_qscahFHZDeGOz5f/preview',
     imageId: 'mini-pudim'
+  },
+  {
+    id: 'driver-all',
+    title: 'Driver Todos os Livros',
+    description: 'Acesse todos os livros em um só lugar.',
+    imageUrl: 'https://i.imgur.com/sH2vnct.jpg',
+    driveUrl: 'https://drive.google.com/drive/folders/1GO3X7OsTc28jRAH4TbJMhix4iveaO9Dl',
+    imageId: 'driver-all-books'
   }
 ];
 
