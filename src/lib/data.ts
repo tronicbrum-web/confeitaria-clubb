@@ -43,7 +43,7 @@ export let ebooksData: Ebook[] = [
     title: 'Donuts Magnífico',
     description: 'Descubra os segredos para fazer donuts perfeitos, fofinhos e deliciosos.',
     imageUrl: 'https://i.imgur.com/4ICYISi.jpg',
-    driveUrl: '#',
+    driveUrl: 'https://drive.google.com/file/d/1JBs6-_RyAjuh8ZNtwRmL9AcTRUHM1msW/preview',
     imageId: 'donuts'
   },
   {
