@@ -104,7 +104,7 @@ export default function OffersPage() {
                         </div>
                         <div className='p-6 w-full'>
                             <h3 className="text-lg font-semibold">{offer.title}</h3>
-                            <p className="text-sm text-muted-foreground mt-2 mb-4 h-10">{offer.description}</p>
+                            <p className="text-sm text-muted-foreground mt-2 mb-4 min-h-[40px]">{offer.description}</p>
                             <div className="flex items-center gap-2 mb-4">
                               <span className="text-xl font-bold text-primary">{formatPrice(offer.salePrice)}</span>
                               <span className="text-sm text-muted-foreground line-through">{formatPrice(offer.originalPrice)}</span>
