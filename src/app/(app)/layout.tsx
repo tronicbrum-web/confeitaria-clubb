@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, type ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { useUser } from '@/firebase';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -10,6 +10,7 @@ import { FullScreenLoader } from '@/components/shared/FullScreenLoader';
 export default function AppLayout({ children }: { children: ReactNode }) {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -21,10 +22,13 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     return <FullScreenLoader />;
   }
 
+  const noHeaderPaths = ['/courses', '/store', '/offers'];
+  const showHeader = !noHeaderPaths.includes(pathname);
+
   return (
     <div className="flex min-h-screen flex-col">
-      <Header />
-      <main className="flex-1 animate-fade-in pt-16">{children}</main>
+      {showHeader && <Header />}
+      <main className={`flex-1 animate-fade-in ${showHeader ? 'pt-16' : ''}`}>{children}</main>
       <Footer />
     </div>
   );
