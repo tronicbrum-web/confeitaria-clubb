@@ -27,29 +27,29 @@ export function ManageOffers() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    let newFormData = { ...formData, [name]: value };
+    
+    setFormData(prev => {
+        let newFormData = { ...prev, [name]: value };
 
-    if (name === 'originalPrice' || name === 'discount') {
-        const original = parseFloat(newFormData.originalPrice);
-        const disc = parseFloat(newFormData.discount);
-        if (!isNaN(original) && !isNaN(disc) && disc >= 0 && disc <= 100) {
-            const sale = original * (1 - disc / 100);
-            newFormData = { ...newFormData, salePrice: sale.toFixed(2) };
-        }
-    } else if (name === 'salePrice') {
-        const original = parseFloat(newFormData.originalPrice);
-        const sale = parseFloat(value);
-        if (!isNaN(original) && !isNaN(sale) && original > 0) {
-            const disc = ((original - sale) / original) * 100;
-             if (disc >= 0 && disc <= 100) {
-                newFormData = { ...newFormData, discount: disc.toFixed(0) };
+        if (name === 'originalPrice' || name === 'discount') {
+            const original = parseFloat(newFormData.originalPrice);
+            const disc = parseFloat(newFormData.discount);
+            if (!isNaN(original) && !isNaN(disc) && disc >= 0 && disc <= 100) {
+                const sale = original * (1 - disc / 100);
+                newFormData.salePrice = sale.toFixed(2);
+            }
+        } else if (name === 'salePrice') {
+            const original = parseFloat(newFormData.originalPrice);
+            const sale = parseFloat(value);
+            if (!isNaN(original) && !isNaN(sale) && original > 0 && sale <= original) {
+                const disc = ((original - sale) / original) * 100;
+                newFormData.discount = disc.toFixed(0);
             } else {
-                newFormData = { ...newFormData, discount: '' };
+                newFormData.discount = '';
             }
         }
-    }
-    
-    setFormData(newFormData);
+        return newFormData;
+    });
   };
 
   const showForm = (offer: Offer | null = null) => {
@@ -60,7 +60,7 @@ export function ManageOffers() {
     if (originalPrice && salePrice) {
         const original = parseFloat(originalPrice);
         const sale = parseFloat(salePrice);
-        if(original > 0) {
+        if(original > 0 && sale < original) {
             discount = (((original - sale) / original) * 100).toFixed(0);
         }
     }
