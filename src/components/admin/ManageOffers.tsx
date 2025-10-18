@@ -25,36 +25,31 @@ export function ManageOffers() {
     link: '',
   });
 
-  // Effect to calculate salePrice when originalPrice or discount changes
-  useEffect(() => {
-    const original = parseFloat(formData.originalPrice);
-    const disc = parseFloat(formData.discount);
-
-    if (!isNaN(original) && !isNaN(disc) && disc >= 0 && disc <= 100) {
-      const sale = original * (1 - disc / 100);
-      setFormData(prev => ({ ...prev, salePrice: sale.toFixed(2) }));
-    }
-  }, [formData.originalPrice, formData.discount]);
-
-  // Effect to calculate discount when originalPrice or salePrice changes
-  useEffect(() => {
-    const original = parseFloat(formData.originalPrice);
-    const sale = parseFloat(formData.salePrice);
-
-    if (!isNaN(original) && !isNaN(sale) && original > 0) {
-      const disc = ((original - sale) / original) * 100;
-      if (disc >= 0 && disc <= 100) {
-        setFormData(prev => ({ ...prev, discount: disc.toFixed(0) }));
-      } else {
-        setFormData(prev => ({ ...prev, discount: '' }));
-      }
-    }
-  }, [formData.originalPrice, formData.salePrice]);
-
-
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    let newFormData = { ...formData, [name]: value };
+
+    if (name === 'originalPrice' || name === 'discount') {
+        const original = parseFloat(newFormData.originalPrice);
+        const disc = parseFloat(newFormData.discount);
+        if (!isNaN(original) && !isNaN(disc) && disc >= 0 && disc <= 100) {
+            const sale = original * (1 - disc / 100);
+            newFormData = { ...newFormData, salePrice: sale.toFixed(2) };
+        }
+    } else if (name === 'salePrice') {
+        const original = parseFloat(newFormData.originalPrice);
+        const sale = parseFloat(value);
+        if (!isNaN(original) && !isNaN(sale) && original > 0) {
+            const disc = ((original - sale) / original) * 100;
+             if (disc >= 0 && disc <= 100) {
+                newFormData = { ...newFormData, discount: disc.toFixed(0) };
+            } else {
+                newFormData = { ...newFormData, discount: '' };
+            }
+        }
+    }
+    
+    setFormData(newFormData);
   };
 
   const showForm = (offer: Offer | null = null) => {
