@@ -41,7 +41,7 @@ export default function StorePage() {
                 <div className="p-1">
                   <Card className="overflow-hidden">
                     <CardContent className="flex flex-col items-center justify-center p-0">
-                      <div className="relative aspect-video w-full">
+                      <div className="relative aspect-[3/2] w-full">
                         {imageUrl ? (
                           <Image
                             src={imageUrl}
