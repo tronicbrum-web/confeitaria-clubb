@@ -2,6 +2,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -286,11 +287,12 @@ export let offersData: Offer[] = [
   },
   {
     id: '3',
-    title: 'Apostila Bolos Caseiros',
+    title: 'morangos do amor',
     description: 'As melhores receitas de bolos fofinhos para o café da tarde.',
     originalPrice: 97.0,
     salePrice: 27.0,
     imageId: 'cake-decorated',
     link: '#',
+    imageUrl: 'https://i.imgur.com/A1X5FRD.jpg'
   },
 ];
