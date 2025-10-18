@@ -243,7 +243,7 @@ export let productsData: Product[] = [
     description: 'Placa para porcionar doces e brigadeiros. 45 furos de 13g.',
     imageId: 'baking-tools',
     link: '#',
-    imageUrl: 'https://imgur.com/j5duGwh',
+    imageUrl: 'https://imgur.com/Go3AQbZ',
   }
 ];
 
@@ -257,18 +257,20 @@ export type Offer = {
   imageId: string;
   link: string;
   courseId?: string;
+  imageUrl?: string;
 };
 
 export let offersData: Offer[] = [
   {
     id: '1',
-    title: 'Curso de Páscoa 2024',
+    title: 'Curso de Páscoa 2025',
     description: 'Aprenda a fazer os ovos de colher que são tendência e fature alto.',
     originalPrice: 147.0,
     salePrice: 47.0,
     imageId: 'exclusive-course',
     link: '#',
     courseId: '2',
+    imageUrl: 'https://imgur.com/TnXFoU3'
   },
   {
     id: '2',
