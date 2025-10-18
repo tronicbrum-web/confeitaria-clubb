@@ -1,5 +1,6 @@
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -243,7 +244,7 @@ export let productsData: Product[] = [
     description: 'Placa para porcionar doces e brigadeiros. 45 furos de 13g.',
     imageId: 'baking-tools',
     link: '#',
-    imageUrl: 'https://imgur.com/Go3AQbZ',
+    imageUrl: 'https://i.imgur.com/j5duGwh.jpg',
   }
 ];
 
@@ -270,7 +271,7 @@ export let offersData: Offer[] = [
     imageId: 'exclusive-course',
     link: '#',
     courseId: '2',
-    imageUrl: 'https://imgur.com/TnXFoU3'
+    imageUrl: 'https://i.imgur.com/TnXFoU3.jpg'
   },
   {
     id: '2',
