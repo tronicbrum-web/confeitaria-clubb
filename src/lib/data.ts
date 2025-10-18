@@ -1,14 +1,4 @@
 
-
-
-
-
-
-
-
-
-
-
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -294,7 +284,7 @@ export let offersData: Offer[] = [
   {
     id: '3',
     title: 'morangos do amor',
-    description: 'As melhores receitas de bolos fofinhos para o café da tarde.',
+    description: 'Mergulhe em uma paixão de sabor com nossos morangos do amor, a combinação perfeita de doçura e romance.',
     originalPrice: 97.0,
     salePrice: 27.0,
     imageId: 'cake-decorated',
@@ -302,8 +292,3 @@ export let offersData: Offer[] = [
     imageUrl: 'https://i.imgur.com/A1X5FRD.jpg'
   },
 ];
-
-
-
-
-
