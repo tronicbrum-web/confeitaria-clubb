@@ -243,7 +243,7 @@ export let productsData: Product[] = [
     description: 'Placa para porcionar doces e brigadeiros. 45 furos de 13g.',
     imageId: 'baking-tools',
     link: '#',
-    imageUrl: 'https://picsum.photos/seed/doceplaca/600/400',
+    imageUrl: 'https://imgur.com/j5duGwh',
   }
 ];
 
