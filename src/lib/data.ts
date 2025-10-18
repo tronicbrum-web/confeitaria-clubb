@@ -5,6 +5,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -281,7 +282,7 @@ export let offersData: Offer[] = [
     id: '2',
     title: 'Doces Caramelizados, a bala baiana',
     description: 'Balas de coco caramelizadas, também conhecidas como bala baiana.',
-    originalPrice: 299.0,
+    originalPrice: 247.0,
     salePrice: 247.0,
     imageId: 'premium-ingredients',
     link: '#',
@@ -298,4 +299,5 @@ export let offersData: Offer[] = [
     imageUrl: 'https://i.imgur.com/A1X5FRD.jpg'
   },
 ];
+
 
