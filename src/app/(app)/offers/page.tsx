@@ -87,7 +87,7 @@ export default function OffersPage() {
                         <Badge className="absolute top-2 right-2 z-10 text-base">
                           {discount}% OFF
                         </Badge>
-                        <div className="relative aspect-video w-full">
+                        <div className="relative aspect-[3/4] w-full">
                           {imageUrl ? (
                             <Image
                               src={imageUrl}
