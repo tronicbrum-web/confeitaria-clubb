@@ -54,14 +54,6 @@ export let ebooksData: Ebook[] = [
     driveUrl: 'https://drive.google.com/file/d/195zilbvoxUSudXblc23sbijxT58YzVtm/preview',
     imageId: 'recheios-secretos'
   },
-    {
-    id: '12',
-    title: 'Receitas que não vão ao fogo',
-    description: 'Aprenda a fazer recheios deliciosos e práticos que não precisam ir ao fogo.',
-    imageUrl: 'https://i.imgur.com/9Y6x2g2.jpg',
-    driveUrl: '#',
-    imageId: 'no-bake-recipes'
-  },
   {
     id: '6',
     title: 'Brigadeiros Magnífico',
@@ -263,4 +255,5 @@ export let offersData: Offer[] = [
     imageUrl: 'https://i.imgur.com/A1X5FRD.jpg'
   },
 ];
+
 
