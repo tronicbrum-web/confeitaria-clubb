@@ -4,6 +4,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -297,3 +298,4 @@ export let offersData: Offer[] = [
     imageUrl: 'https://i.imgur.com/A1X5FRD.jpg'
   },
 ];
+
