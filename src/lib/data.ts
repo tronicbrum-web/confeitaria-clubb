@@ -54,6 +54,14 @@ export let ebooksData: Ebook[] = [
     driveUrl: 'https://drive.google.com/file/d/195zilbvoxUSudXblc23sbijxT58YzVtm/preview',
     imageId: 'recheios-secretos'
   },
+    {
+    id: '12',
+    title: 'Receitas que não vão ao fogo',
+    description: 'Aprenda a fazer recheios deliciosos e práticos que não precisam ir ao fogo.',
+    imageUrl: 'https://i.imgur.com/9Y6x2g2.jpg',
+    driveUrl: '#',
+    imageId: 'no-bake-recipes'
+  },
   {
     id: '6',
     title: 'Brigadeiros Magnífico',
@@ -276,7 +284,7 @@ export let offersData: Offer[] = [
     title: 'Doces Caramelizados',
     description: 'Transforme coco em luxo! Aprenda a criar a irresistível bala baiana e adicione um toque crocante de ouro ao seu menu.',
     originalPrice: 247.0,
-    salePrice: 49.40,
+    salePrice: 49.4,
     imageId: 'premium-ingredients',
     link: '#',
     imageUrl: 'https://i.imgur.com/EHhc5BO.jpg'
