@@ -2,6 +2,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -138,14 +139,14 @@ export type Course = {
 
 // Use 'let' to make the array mutable across modules
 export let coursesData: Course[] = [
-    {
+  {
     id: '2',
     title: 'Curso de Recheios que não vão ao fogo',
     description: 'Receitas práticas de recheios que economizam seu tempo na cozinha.',
     imageId: 'fine-pastry',
     imageUrl: 'https://i.imgur.com/9Y6x2g2.jpg',
     link: '/courses/2',
-  }
+  },
 ];
 
 // Use 'let' to make the array mutable across modules
@@ -251,10 +252,10 @@ export let offersData: Offer[] = [
     id: '3',
     title: 'morangos do amor',
     description: 'Mergulhe em uma paixão de sabor com nossos morangos do amor, a combinação perfeita de doçura e romance.',
-    originalPrice: 97.0,
+    originalPrice: 48.90,
     salePrice: 27.0,
     imageId: 'cake-decorated',
-    link: '#',
+    link: 'https://pay.kiwify.com.br/Pyt8agm',
     imageUrl: 'https://imgur.com/A1X5FRD.jpg'
   },
   {
