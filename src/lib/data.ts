@@ -1,4 +1,5 @@
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -163,6 +164,14 @@ export let allCourseContent: CourseDetails[] = [
             lessons: [
                 { id: 'l2-1-1', title: 'Chantininho de Chocolate', videoId: 'eARk67BNF4w', duration: '08:15' },
                 { id: 'l2-1-2', title: 'Ganache Creme de Avelã', videoId: '9h8p0o3QOdk', duration: '10:00' },
+                { id: 'l2-1-3', title: 'Ganache de Maracujá', videoId: 'UtxTdfroi70', duration: '' },
+                { id: 'l2-1-4', title: 'Ganache para Blindagem de Bolo', videoId: 'hgMv9RvnywY', duration: '' },
+                { id: 'l2-1-5', title: 'Recheio de Chocolate 01', videoId: 'mHj4paaIPh8', duration: '' },
+                { id: 'l2-1-6', title: 'Recheio de Chocolate 02', videoId: 'QAGlOu3opOU', duration: '' },
+                { id: 'l2-1-7', title: 'Recheio de Chocolate Branco', videoId: 'IVOZDk_z9ks', duration: '' },
+                { id: 'l2-1-8', title: 'Recheio de Doce de Leite', videoId: 'HQp25xU_nes', duration: '' },
+                { id: 'l2-1-9', title: 'Recheio de Mousse de Morango', videoId: 'ji5vQX2wkW0', duration: '' },
+                { id: 'l2-1-10', title: 'Recheio para Bolo', videoId: 'M7V__yyrLJU', duration: '' },
             ]
         }
     ],
