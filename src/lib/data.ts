@@ -170,7 +170,7 @@ export let allCourseContent: CourseDetails[] = [
 
 // This remains for admin module editing compatibility
 // Consider refactoring admin pages to use `allCourseContent`
-export let courseContent: CourseDetails = allCourseContent.find(c => c.courseId === '2')!;
+export let courseContent: CourseDetails | undefined = allCourseContent.length > 0 ? allCourseContent[0] : undefined;
 
 
 // Store Products
@@ -226,17 +226,6 @@ export type Offer = {
 
 export let offersData: Offer[] = [
   {
-    id: '1',
-    title: 'Curso de Páscoa 2025',
-    description: 'Aprenda a fazer os ovos de colher que são tendência e fature alto.',
-    originalPrice: 147.0,
-    salePrice: 47.0,
-    imageId: 'exclusive-course',
-    link: '#',
-    courseId: '2',
-    imageUrl: 'https://i.imgur.com/TnXFoU3.jpg'
-  },
-  {
     id: '2',
     title: 'Doces Caramelizados',
     description: 'Transforme coco em luxo! Aprenda a criar a irresistível bala baiana e adicione um toque crocante de ouro ao seu menu.',
@@ -257,6 +246,3 @@ export let offersData: Offer[] = [
     imageUrl: 'https://imgur.com/A1X5FRD.jpg'
   },
 ];
-
-
-

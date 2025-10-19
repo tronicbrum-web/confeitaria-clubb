@@ -10,4 +10,4 @@ export const coursesData: Course[] = initialCourses;
 
 // This remains for admin module editing compatibility
 // Consider refactoring admin pages to use `allCourseContent`
-export let courseContent: CourseDetails = allCourseContent.find(c => c.courseId === '1')!;
+export let courseContent: CourseDetails | undefined = allCourseContent.find(c => c.courseId === coursesData[0]?.id);

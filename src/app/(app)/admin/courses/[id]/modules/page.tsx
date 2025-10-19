@@ -27,7 +27,7 @@ import {
   CollapsibleTrigger,
 } from '@/components/ui/collapsible';
 import { FullScreenLoader } from '@/components/shared/FullScreenLoader';
-import { coursesData, courseContent, type Module, type Lesson } from '@/lib/course-data';
+import { coursesData, allCourseContent, type Module, type Lesson } from '@/lib/data';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -63,7 +63,8 @@ export default function ManageModulesPage() {
     const foundCourse = coursesData.find((c) => c.id === id);
     if (foundCourse) {
       setCourse(foundCourse);
-      const content = courseContent.courseId === id ? courseContent.modules : [];
+      const courseDetails = allCourseContent.find(c => c.courseId === id);
+      const content = courseDetails ? courseDetails.modules : [];
       setModules(content);
     }
     setIsLoading(false);
@@ -94,18 +95,21 @@ export default function ManageModulesPage() {
 
   const handleSave = () => {
     if (!modalType) return;
+
+    const courseDetails = allCourseContent.find(c => c.courseId === id);
+    if (!courseDetails) return;
     
     // This is where you would update Firestore. For now, we update the mock data.
     if (modalType === 'module') {
       if (editingItem) { // Editing a module
         const updatedModules = modules.map(m => m.id === editingItem.id ? { ...m, title: formData.title } : m);
         setModules(updatedModules);
-        courseContent.modules = updatedModules; // Update shared data
+        courseDetails.modules = updatedModules; // Update shared data
       } else { // Adding a new module
         const newModule: Module = { id: `m${Date.now()}`, title: formData.title, lessons: [] };
         const updatedModules = [...modules, newModule];
         setModules(updatedModules);
-        courseContent.modules = updatedModules; // Update shared data
+        courseDetails.modules = updatedModules; // Update shared data
       }
     } else if (modalType === 'lesson' && parentModuleId) {
        if (editingItem) { // Editing a lesson
@@ -117,7 +121,7 @@ export default function ManageModulesPage() {
           return m;
         });
         setModules(updatedModules);
-        courseContent.modules = updatedModules; // Update shared data
+        courseDetails.modules = updatedModules; // Update shared data
       } else { // Adding a new lesson
         const newLesson: Lesson = { id: `l${Date.now()}`, ...formData };
         const updatedModules = modules.map(m => {
@@ -127,18 +131,21 @@ export default function ManageModulesPage() {
             return m;
         });
         setModules(updatedModules);
-        courseContent.modules = updatedModules; // Update shared data
+        courseDetails.modules = updatedModules; // Update shared data
       }
     }
     closeModal();
   };
   
   const handleDelete = (type: 'module' | 'lesson', itemId: string, parentId?: string) => {
+    const courseDetails = allCourseContent.find(c => c.courseId === id);
+    if (!courseDetails) return;
+
     // This is where you'd delete from Firestore.
     if (type === 'module') {
       const updatedModules = modules.filter(m => m.id !== itemId);
       setModules(updatedModules);
-      courseContent.modules = updatedModules; // Update shared data
+      courseDetails.modules = updatedModules; // Update shared data
     } else if (type === 'lesson' && parentId) {
       const updatedModules = modules.map(m => {
         if (m.id === parentId) {
@@ -148,7 +155,7 @@ export default function ManageModulesPage() {
         return m;
       });
       setModules(updatedModules);
-      courseContent.modules = updatedModules; // Update shared data
+      courseDetails.modules = updatedModules; // Update shared data
     }
   };
 
