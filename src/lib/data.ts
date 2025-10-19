@@ -6,6 +6,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -214,7 +215,7 @@ export let productsData: Product[] = [
     title: 'Envasadora de Geladinho Gourmet',
     description: 'Encha seus saquinhos de geladinho de forma rápida, prática e sem sujeira.',
     imageId: 'geladinho-filler',
-    link: '#',
+    link: 'https://www.mercadolivre.com.br/up/MLBU3080731022?pdp_filters=item_id:MLB5323346988#origin=share&sid=share&wid=MLB5323346988&action=copy',
     imageUrl: 'https://i.imgur.com/qJJ4pJI.jpg',
   },
   {
