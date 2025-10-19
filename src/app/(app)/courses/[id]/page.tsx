@@ -17,13 +17,6 @@ import { FullScreenLoader } from '@/components/shared/FullScreenLoader';
 
 type Course = typeof coursesData[0];
 
-export async function generateStaticParams() {
-  // Gera os caminhos para todas as páginas de curso existentes
-  return coursesData.map((course) => ({
-    id: course.id,
-  }));
-}
-
 export default function CourseDetailPage() {
   const params = useParams();
   const id = params.id as string;
