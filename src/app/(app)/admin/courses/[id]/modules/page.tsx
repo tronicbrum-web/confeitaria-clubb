@@ -42,6 +42,13 @@ import {
 
 type Course = typeof coursesData[0];
 
+export async function generateStaticParams() {
+  // Gera os caminhos para todas as páginas de gerenciamento de módulos de cursos existentes
+  return coursesData.map((course) => ({
+    id: course.id,
+  }));
+}
+
 export default function ManageModulesPage() {
   const params = useParams();
   const router = useRouter();
