@@ -7,6 +7,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -223,7 +224,7 @@ export let productsData: Product[] = [
     title: 'PLACA PORCIONADORA DE DOCES E BRIGADEIRO',
     description: 'Placa para porcionar doces e brigadeiros. 45 furos de 13g.',
     imageId: 'baking-tools',
-    link: '#',
+    link: 'https://www.mercadolivre.com.br/up/MLBU677022483?pdp_filters=item_id:MLB3383786271#origin=share&sid=share&wid=MLB3383786271&action=copy',
     imageUrl: 'https://i.imgur.com/j5duGwh.jpg',
   },
   {
