@@ -3,6 +3,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -265,7 +266,7 @@ export let offersData: Offer[] = [
     originalPrice: 97.0,
     salePrice: 47.0,
     imageId: 'easter-eggs',
-    link: 'https://kiwify.app/4SNF3Nq',
+    link: 'https://pay.kiwify.com.br/6zIcJMq',
     imageUrl: 'https://imgur.com/dHGdhGR.jpg'
   }
 ];
