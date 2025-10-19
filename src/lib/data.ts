@@ -4,6 +4,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -154,7 +155,7 @@ export let coursesData: Course[] = [
 export let allCourseContent: CourseDetails[] = [
   {
     courseId: '2',
-    welcomeVideoId: '',
+    welcomeVideoId: 'eARk67BNF4w',
     welcomeText: `<p className="font-semibold">Olá! Seja muito bem-vindo(a) ao curso "Recheios que não vão ao fogo"! Primeiramente, quero agradecer por você ter adquirido este material, que foi feito com muito carinho e dedicação.</p>
                 <p>Aqui você vai aprender receitas de recheios que são super práticos, pois não precisam ir ao fogo. Isso vai economizar seu tempo na cozinha e te permitir criar doces incríveis de forma muito mais rápida.</p>
                 <h3 className="text-foreground">O que você vai aprender</h3>
@@ -229,7 +230,7 @@ export let productsData: Product[] = [
     description: 'panela para meche massas de doces que vão ao fogo.',
     imageId: 'cooking-pan',
     link: '#',
-    imageUrl: 'https://imgur.com/kVTfTDM.jpg',
+    imageUrl: 'https://imgur.com/bFlO9xM.jpg',
   }
 ];
 
@@ -262,7 +263,7 @@ export let offersData: Offer[] = [
     title: 'morangos do amor',
     description: 'Mergulhe em uma paixão de sabor com nossos morangos do amor, a combinação perfeita de doçura e romance.',
     originalPrice: 48.9,
-    salePrice: 27.0,
+    salePrice: 27,
     imageId: 'cake-decorated',
     link: 'https://pay.kiwify.com.br/Pyt8agm',
     imageUrl: 'https://imgur.com/A1X5FRD.jpg'
