@@ -155,6 +155,12 @@
       "description": "Delicious spoonable Easter eggs.",
       "imageUrl": "https://imgur.com/dHGdhGR.jpg",
       "imageHint": "easter eggs"
+    },
+    {
+      "id": "cooking-pan",
+      "description": "A large aluminum pan for cooking sweets.",
+      "imageUrl": "https://imgur.com/kVTfTDM.jpg",
+      "imageHint": "cooking pan"
     }
   ]
 }

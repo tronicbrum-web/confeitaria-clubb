@@ -222,6 +222,14 @@ export let productsData: Product[] = [
     imageId: 'baking-tools',
     link: '#',
     imageUrl: 'https://i.imgur.com/j5duGwh.jpg',
+  },
+  {
+    id: '4',
+    title: 'Panela Para Mexer Doces Alumínio 10 Litros Aço Carbono',
+    description: 'panela para meche massas de doces que vão ao fogo.',
+    imageId: 'cooking-pan',
+    link: '#',
+    imageUrl: 'https://imgur.com/kVTfTDM.jpg',
   }
 ];
 
@@ -253,7 +261,7 @@ export let offersData: Offer[] = [
     id: '3',
     title: 'morangos do amor',
     description: 'Mergulhe em uma paixão de sabor com nossos morangos do amor, a combinação perfeita de doçura e romance.',
-    originalPrice: 48.90,
+    originalPrice: 48.9,
     salePrice: 27.0,
     imageId: 'cake-decorated',
     link: 'https://pay.kiwify.com.br/Pyt8agm',
@@ -263,8 +271,8 @@ export let offersData: Offer[] = [
     id: '4',
     title: 'Ovos de Páscoa de Colher',
     description: 'Transforme sua Páscoa em um negócio lucrativo! Aprenda a fazer os mais deliciosos e cobiçados ovos de colher, com recheios cremosos e decorações que encantam os olhos e o paladar. Surpreenda seus clientes e sua família!',
-    originalPrice: 97.0,
-    salePrice: 47.0,
+    originalPrice: 97,
+    salePrice: 47,
     imageId: 'easter-eggs',
     link: 'https://pay.kiwify.com.br/6zIcJMq',
     imageUrl: 'https://imgur.com/dHGdhGR.jpg'
