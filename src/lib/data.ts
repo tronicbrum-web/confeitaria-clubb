@@ -134,16 +134,7 @@ export type Course = {
 
 
 // Use 'let' to make the array mutable across modules
-export let coursesData: Course[] = [
-  {
-    id: '2',
-    title: 'Recheios que não vão ao fogo',
-    description: 'Aprenda a fazer recheios deliciosos e práticos que não precisam ir ao fogo.',
-    imageId: 'recheios-secretos',
-    imageUrl: 'https://i.imgur.com/ujt6ZcE.jpg',
-    link: '/courses/2'
-  }
-];
+export let coursesData: Course[] = [];
 
 // Use 'let' to make the array mutable across modules
 export let allCourseContent: CourseDetails[] = [
@@ -162,6 +153,7 @@ export let allCourseContent: CourseDetails[] = [
             title: 'Módulo 1: Introdução',
             lessons: [
                 { id: 'l2-1-1', title: 'Chantininho de Chocolate', videoId: 'eARk67BNF4w', duration: '08:15' },
+                { id: 'l2-1-2', title: 'Ganache Creme de Avelã', videoId: '9h8p0o3QOdk', duration: '10:00' },
             ]
         }
     ],
