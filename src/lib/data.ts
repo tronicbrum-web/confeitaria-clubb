@@ -8,6 +8,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -232,7 +233,7 @@ export let productsData: Product[] = [
     title: 'Panela Para Mexer Doces Alumínio 10 Litros Aço Carbono',
     description: 'panela para meche massas de doces que vão ao fogo.',
     imageId: 'cooking-pan',
-    link: '#',
+    link: 'https://www.mercadolivre.com.br/p/MLB19165946?pdp_filters=item_id:MLB4258624591#origin=share&sid=share&wid=MLB4258624591&action=copy',
     imageUrl: 'https://imgur.com/bFlO9xM.jpg',
   }
 ];
