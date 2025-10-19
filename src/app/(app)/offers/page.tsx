@@ -33,7 +33,12 @@ export default function OffersPage() {
     }
   }, []);
   
-  const handlePurchase = (courseId: string | undefined) => {
+  const handlePurchase = (courseId: string | undefined, link: string) => {
+    if (link && link !== '#') {
+      window.open(link, '_blank');
+      return;
+    }
+
     if (!courseId) {
       toast({
         title: 'Oferta Inválida',
@@ -104,12 +109,12 @@ export default function OffersPage() {
                         </div>
                         <div className='p-6 w-full'>
                             <h3 className="text-lg font-semibold">{offer.title}</h3>
-                            <p className="text-sm text-muted-foreground mt-2 mb-4 min-h-[40px]">{offer.description}</p>
+                            <p className="text-sm text-muted-foreground mt-2 mb-4">{offer.description}</p>
                             <div className="flex items-center gap-2 mb-4">
                               <span className="text-xl font-bold text-primary">{formatPrice(offer.salePrice)}</span>
                               <span className="text-sm text-muted-foreground line-through">{formatPrice(offer.originalPrice)}</span>
                             </div>
-                            <Button onClick={() => handlePurchase(offer.courseId)} className='w-full'>
+                            <Button onClick={() => handlePurchase(offer.courseId, offer.link)} className='w-full'>
                                 Aproveitar oferta
                             </Button>
                         </div>

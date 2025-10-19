@@ -1,5 +1,6 @@
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -110,7 +111,15 @@ export let ebooksData: Ebook[] = [
     imageUrl: 'https://i.imgur.com/sH2vnct.jpg',
     driveUrl: 'https://drive.google.com/drive/folders/1GO3X7OsTc28jRAH4TbJMhix4iveaO9Dl',
     imageId: 'driver-all-books'
-  }
+  },
+  {
+    id: '12',
+    title: 'Recheios que não vão ao fogo',
+    description: 'Aprenda a fazer recheios deliciosos e práticos que não precisam ir ao fogo.',
+    imageUrl: 'https://imgur.com/9Y6x2g2.jpg',
+    driveUrl: '/courses/2',
+    imageId: 'fine-pastry'
+  },
 ];
 
 
@@ -238,11 +247,11 @@ export let offersData: Offer[] = [
   {
     id: '2',
     title: 'Doces Caramelizados',
-    description: 'Transforme ingredientes simples em criações de luxo! Com este curso, você aprenderá o segredo da irresistível bala baiana, adicionando um toque de ouro e crocância ao seu cardápio. Uma oportunidade única para elevar seu menu e encantar seus clientes.',
+    description: 'Desvende os segredos da confeitaria de luxo! Com este curso, você aprenderá a técnica da irresistível bala baiana, transformando doces simples em criações caramelizadas e crocantes. Uma chance de ouro para elevar seu cardápio e conquistar clientes com um toque de sofisticação.',
     originalPrice: 247.0,
     salePrice: 49.4,
     imageId: 'premium-ingredients',
-    link: '#',
+    link: 'https://pay.kiwify.com.br/C35tc1S',
     imageUrl: 'https://imgur.com/EHhc5BO.jpg'
   },
   {
