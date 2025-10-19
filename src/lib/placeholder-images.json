@@ -9,19 +9,19 @@
     {
       "id": "cake-decorated",
       "description": "A beautifully decorated cake with floral arrangements.",
-      "imageUrl": "https://picsum.photos/seed/cakedecorated/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1582391123539-3b4fec0c2232?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGVjb3JhdGVkJTIwY2FrZXxlbnwwfHx8fDE3NjA3OTQ2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "decorated cake"
     },
     {
       "id": "macarons-colorful",
       "description": "A variety of colorful macarons stacked neatly.",
-      "imageUrl": "https://picsum.photos/seed/macarons/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1702745572608-0253abd0e852?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb2xvcmZ1bCUyMG1hY2Fyb25zfGVufDB8fHx8MTc2MDc0NzQzNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "colorful macarons"
     },
     {
       "id": "brownie-stack",
       "description": "A stack of rich, fudgy brownies with a glossy, cracked top.",
-      "imageUrl": "https://picsum.photos/seed/brownies/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1608732221156-40cb3ed65b9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmdWRneSUyMGJyb3duaWVzfGVufDB8fHx8MTc2MDgzNDg2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "fudgy brownies"
     },
     {
@@ -33,61 +33,61 @@
     {
       "id": "planetary-mixer",
       "description": "A stylish planetary mixer for baking.",
-      "imageUrl": "https://picsum.photos/seed/mixer/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1603915830073-02454f470fcb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxraXRjaGVuJTIwbWl4ZXJ8ZW58MHx8fHwxNzYwNzQ1NTczfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "kitchen mixer"
     },
     {
       "id": "geladinho-filler",
       "description": "A machine to easily fill ice pop bags.",
-      "imageUrl": "https://picsum.photos/seed/filler/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1721060581545-692f3cfa932f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsaXF1aWQlMjBmaWxsZXJ8ZW58MHx8fHwxNzYwODM0ODY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "liquid filler"
     },
     {
       "id": "baking-kit",
       "description": "A complete kit for beginner bakers.",
-      "imageUrl": "https://picsum.photos/seed/bakingkit/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1760447528518-56bcd4720266?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiYWtpbmclMjB0b29sc3xlbnwwfHx8fDE3NjA4MzQ4Njd8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "baking tools"
     },
     {
       "id": "silicone-molds",
       "description": "A set of various silicone molds for creative baking.",
-      "imageUrl": "https://picsum.photos/seed/molds/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1732305477117-cb5eb0f9fda9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzaWxpY29uZSUyMG1vbGRzfGVufDB8fHx8MTc2MDgzNDg2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "silicone molds"
     },
     {
       "id": "exclusive-course",
       "description": "An exclusive baking course with a famous chef.",
-      "imageUrl": "https://picsum.photos/seed/course/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1623169495444-2a2793212500?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxiYWtpbmclMjBjb3Vyc2V8ZW58MHx8fHwxNzYwODM0ODY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "baking course"
     },
     {
       "id": "premium-ingredients",
       "description": "A bundle of premium baking ingredients.",
-      "imageUrl": "https://picsum.photos/seed/ingredients/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1590394072807-12f9869e3907?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiYWtpbmclMjBpbmdyZWRpZW50c3xlbnwwfHx8fDE3NjA3OTQ2MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "baking ingredients"
     },
     {
       "id": "fine-pastry",
       "description": "Assortment of fine pastries on a display.",
-      "imageUrl": "https://picsum.photos/seed/finepastry/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1759277513461-41fde7d24083?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmaW5lJTIwcGFzdHJ5fGVufDB8fHx8MTc2MDgzNDg2N3ww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "fine pastry"
     },
     {
       "id": "buttercream-cake",
       "description": "A cake being decorated with white buttercream frosting.",
-      "imageUrl": "https://picsum.photos/seed/buttercream/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXR0ZXJjcmVhbSUyMGNha2V8ZW58MHx8fHwxNzYwODM0ODY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "buttercream cake"
     },
     {
       "id": "croissants",
       "description": "Golden brown croissants on a baking tray.",
-      "imageUrl": "https://picsum.photos/seed/croissants/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1733997926032-74c2dbe7c77e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmcmVzaCUyMGNyb2lzc2FudHN8ZW58MHx8fHwxNzYwNzk5MDYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "fresh croissants"
     },
     {
       "id": "chocolate-art",
       "description": "A chocolatier working on a piece of chocolate art.",
-      "imageUrl": "https://picsum.photos/seed/chocoart/600/600",
+      "imageUrl": "https://images.unsplash.com/photo-1740261934283-b6367571ed3f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaG9jb2xhdGUlMjBhcnR8ZW58MHx8fHwxNzYwODM0ODY3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "chocolate art"
     },
     {
@@ -149,6 +149,12 @@
       "description": "A delicious mini pudding.",
       "imageUrl": "https://i.imgur.com/pSxkQNY.jpg",
       "imageHint": "mini pudding"
+    },
+    {
+      "id": "easter-eggs",
+      "description": "Delicious spoonable Easter eggs.",
+      "imageUrl": "https://imgur.com/dHGdhGR.jpg",
+      "imageHint": "easter eggs"
     }
   ]
 }

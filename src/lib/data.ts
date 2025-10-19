@@ -1,6 +1,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -111,14 +112,6 @@ export let ebooksData: Ebook[] = [
     imageUrl: 'https://i.imgur.com/sH2vnct.jpg',
     driveUrl: 'https://drive.google.com/drive/folders/1GO3X7OsTc28jRAH4TbJMhix4iveaO9Dl',
     imageId: 'driver-all-books'
-  },
-  {
-    id: '12',
-    title: 'Recheios que não vão ao fogo',
-    description: 'Aprenda a fazer recheios deliciosos e práticos que não precisam ir ao fogo.',
-    imageUrl: 'https://imgur.com/9Y6x2g2.jpg',
-    driveUrl: '/courses/2',
-    imageId: 'fine-pastry'
   },
 ];
 
@@ -264,4 +257,14 @@ export let offersData: Offer[] = [
     link: '#',
     imageUrl: 'https://imgur.com/A1X5FRD.jpg'
   },
+  {
+    id: '4',
+    title: 'Ovos de Páscoa de Colher',
+    description: 'Transforme sua Páscoa em um negócio lucrativo! Aprenda a fazer os mais deliciosos e cobiçados ovos de colher, com recheios cremosos e decorações que encantam os olhos e o paladar. Surpreenda seus clientes e sua família!',
+    originalPrice: 97.0,
+    salePrice: 47.0,
+    imageId: 'easter-eggs',
+    link: 'https://kiwify.app/4SNF3Nq',
+    imageUrl: 'https://imgur.com/dHGdhGR.jpg'
+  }
 ];
