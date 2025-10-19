@@ -5,6 +5,7 @@
 
 
 
+
 // --- MOCK DATA ---
 // This file acts as a temporary, shared database for course content.
 
@@ -205,7 +206,7 @@ export let productsData: Product[] = [
     title: 'Batedeira Planetária SuperChef',
     description: 'A batedeira ideal para massas pesadas e delicadas. Potência e design no seu balcão.',
     imageId: 'planetary-mixer',
-    link: '#',
+    link: 'https://www.mercadolivre.com.br/p/MLB9299258?pdp_filters=item_id:MLB5060573246&attributes=COLOR:Empire_red_vpp#origin=share&sid=share&wid=MLB5060573246&action=copy',
     imageUrl: 'https://i.imgur.com/jOdRmVe.jpg',
   },
   {
