@@ -160,7 +160,9 @@ export let allCourseContent: CourseDetails[] = [
         {
             id: 'm2-1',
             title: 'Módulo 1: Introdução',
-            lessons: []
+            lessons: [
+                { id: 'l2-1-1', title: 'Chantininho de Chocolate', videoId: 'eARk67BNF4w', duration: '08:15' },
+            ]
         }
     ],
   }
@@ -242,7 +244,7 @@ export let offersData: Offer[] = [
     salePrice: 49.4,
     imageId: 'premium-ingredients',
     link: '#',
-    imageUrl: 'https://i.imgur.com/EHhc5BO.jpg'
+    imageUrl: 'https://imgur.com/EHhc5BO.jpg'
   },
   {
     id: '3',
@@ -252,8 +254,9 @@ export let offersData: Offer[] = [
     salePrice: 27.0,
     imageId: 'cake-decorated',
     link: '#',
-    imageUrl: 'https://i.imgur.com/A1X5FRD.jpg'
+    imageUrl: 'https://imgur.com/A1X5FRD.jpg'
   },
 ];
+
 
 
