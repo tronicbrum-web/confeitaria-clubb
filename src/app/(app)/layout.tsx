@@ -22,8 +22,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     return <FullScreenLoader />;
   }
 
-  const noHeaderPaths = ['/courses', '/store', '/offers'];
-  const showHeader = !noHeaderPaths.includes(pathname);
+  const noHeaderPaths = ['/store', '/offers'];
+  const showHeader = !noHeaderPaths.some(path => pathname.startsWith(path)) && !pathname.startsWith('/courses/');
 
   return (
     <div className="flex min-h-screen flex-col">
