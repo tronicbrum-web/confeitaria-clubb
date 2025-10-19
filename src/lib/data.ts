@@ -134,7 +134,16 @@ export type Course = {
 
 
 // Use 'let' to make the array mutable across modules
-export let coursesData: Course[] = [];
+export let coursesData: Course[] = [
+    {
+    id: '2',
+    title: 'Curso de Recheios que não vão ao fogo',
+    description: 'Receitas práticas de recheios que economizam seu tempo na cozinha.',
+    imageId: 'fine-pastry',
+    imageUrl: 'https://i.imgur.com/9Y6x2g2.jpg',
+    link: '/courses/2',
+  }
+];
 
 // Use 'let' to make the array mutable across modules
 export let allCourseContent: CourseDetails[] = [
@@ -220,7 +229,7 @@ export let offersData: Offer[] = [
   {
     id: '2',
     title: 'Doces Caramelizados',
-    description: 'Transforme coco em luxo! Aprenda a criar a irresistível bala baiana e adicione um toque crocante de ouro ao seu menu.',
+    description: 'Transforme ingredientes simples em criações de luxo! Com este curso, você aprenderá o segredo da irresistível bala baiana, adicionando um toque de ouro e crocância ao seu cardápio. Uma oportunidade única para elevar seu menu e encantar seus clientes.',
     originalPrice: 247.0,
     salePrice: 49.4,
     imageId: 'premium-ingredients',
