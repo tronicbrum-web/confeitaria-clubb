@@ -1,4 +1,3 @@
-
 # Prompt Detalhado para Criação do Aplicativo "Confeitaria Club"
 
 ## Visão Geral
@@ -135,5 +134,3 @@ O design deve ser limpo, moderno e convidativo, usando as especificações de te
         }
         ```
     * Com esta configuração, os comandos `npm run build` e `npm run export` gerarão a pasta `dist` pronta para deploy na Netlify.
-
-    
